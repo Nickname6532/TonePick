@@ -6300,36 +6300,6 @@
   "verification": "verified"
  },
  {
-  "id": "gibson-gibson-les-paul-standard-60s",
-  "brand": "Gibson",
-  "brandTier": "해외 대기업",
-  "model": "Les Paul Standard 60s",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "priceUsd": 2599,
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/LPS6P25BTNH3_1_Body.png?v=1759434998",
-  "officialUrl": "https://www.gibson.com/products/gibson-les-paul-standard-60s-british-racing-green",
-  "colorName": "British Racing Green, Exclusive",
-  "colorOptions": [
-   "British Racing Green, Exclusive",
-   "Dark Purple Burst, Exclusive"
-  ],
-  "bodyShape": "Les Paul",
-  "verifiedAt": "2026-11-27",
-  "sourceNote": "gibson.com 공식 상점 · Gibson",
-  "bodyWood": "Mahogany",
-  "neckWood": "Mahogany",
-  "frets": "22F",
-  "scaleMm": 629,
-  "scaleLength": "24.75\"",
-  "bridgeType": "ABR-1 Tune-O-Matic",
-  "nutType": "Graph Tech",
-  "positionMark": "Acrylic Trapezoid",
-  "pickguardStyle": "Cream",
-  "pickupConfig": "HH",
-  "verification": "verified"
- },
- {
   "id": "gibson-gibson-les-paul-standard-50s-p-90",
   "brand": "Gibson",
   "brandTier": "해외 대기업",
@@ -8393,20 +8363,6 @@
   "priceUsd": 10999,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/GCVP0217_1_Body.png?v=1790274916",
   "officialUrl": "https://www.gibson.com/products/gibson-certified-vintage-1959-gibson-country-western-natural-sn-s22384",
-  "verifiedAt": "2026-11-27",
-  "sourceNote": "gibson.com 공식 인증 빈티지(중고)",
-  "verification": "verified"
- },
- {
-  "id": "gibson-cv-gibson-certified-vintage-1962-gibson-les-paul-sg-junior-cherry-sn-42120",
-  "brand": "Gibson",
-  "brandTier": "해외 대기업",
-  "model": "Certified Vintage 1962 Gibson Les Paul SG Junior, Cherry",
-  "dataStatus": "official",
-  "saleStatus": "중고존재",
-  "priceUsd": 10999,
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0659/3966/9171/files/GCVP0201_1_Body.png?v=1790261679",
-  "officialUrl": "https://www.gibson.com/products/gibson-certified-vintage-1962-gibson-les-paul-sg-junior-cherry-sn-42120",
   "verifiedAt": "2026-11-27",
   "sourceNote": "gibson.com 공식 인증 빈티지(중고)",
   "verification": "verified"

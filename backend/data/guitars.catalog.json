@@ -1255,17 +1255,6 @@
   "verification": "partial"
  },
  {
-  "id": "catalog-charvel-pro-mod-dk24-hh-2",
-  "brand": "Charvel",
-  "brandTier": "해외 대기업",
-  "model": "Pro-Mod DK24 HH",
-  "dataStatus": "catalog",
-  "saleStatus": "정보 없음",
-  "officialUrl": "https://www.google.com/search?q=Charvel%20Pro-Mod%20DK24%20HH+official",
-  "dealerSearchUrl": "https://www.mule.co.kr/bbs/market/sell?qf=title&qs=Charvel%20Pro-Mod%20DK24%20HH",
-  "sourceNote": "공식 확인 전 모델명 색인 — 공식 사이트 접속이 불가해 사양·가격·이미지를 확인하지 못함"
- },
- {
   "id": "catalog-charvel-pro-mod-so-cal",
   "brand": "Charvel",
   "brandTier": "해외 대기업",

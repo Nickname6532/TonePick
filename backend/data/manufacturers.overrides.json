@@ -70,5 +70,11 @@
   "source": "market-research",
   "checkedAt": "2026-11-27",
   "nameEn": "Gopherwood"
+ },
+ "스윙": {
+  "source": "market-research",
+  "checkedAt": "2026-12-07",
+  "nameEn": "Swing",
+  "note": "국내 기타 브랜드 Swing 영문 정규명 매핑"
  }
 }

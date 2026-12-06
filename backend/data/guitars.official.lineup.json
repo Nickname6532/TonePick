@@ -43,44 +43,6 @@
  },
  {
   "brand": "B.C Rich",
-  "model": "B.C. Rich Aluminum Hat Knob",
-  "brandTier": "해외 중소·부티크",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "verifiedAt": "2026-11-27",
-  "origin": "lineup",
-  "sourceNote": "official B.C. Rich product page (Shopify feed)",
-  "colorOptions": [
-   "Black"
-  ],
-  "officialUrl": "https://www.bcrich.com/products/b-c-rich-aluminum-hat-knob",
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0676/2971/1447/files/Designer-38-800x1200.png?v=1791209957",
-  "verification": "verified",
-  "id": "lineup-b-c-rich-b-c-rich-aluminum-hat-knob"
- },
- {
-  "brand": "B.C Rich",
-  "model": "B.C. Rich Quad Bridge",
-  "brandTier": "해외 중소·부티크",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "verifiedAt": "2026-11-27",
-  "origin": "lineup",
-  "sourceNote": "official B.C. Rich product page (Shopify feed)",
-  "colorOptions": [
-   "Black",
-   "Chrome",
-   "Gold"
-  ],
-  "officialUrl": "https://www.bcrich.com/products/b-c-rich-quad-bridge",
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0676/2971/1447/files/3d27d12e-ccfe-419b-8823-d40cd641111b.jpg?v=1793828499",
-  "priceUsd": 79.99,
-  "priceSourceUrl": "https://www.bcrich.com/products/b-c-rich-quad-bridge",
-  "verification": "verified",
-  "id": "lineup-b-c-rich-b-c-rich-quad-bridge"
- },
- {
-  "brand": "B.C Rich",
   "model": "Beast",
   "brandTier": "해외 중소·부티크",
   "dataStatus": "official",
@@ -1468,35 +1430,6 @@
   "scaleMm": 648,
   "verification": "partial",
   "id": "lineup-cort-g300-glam"
- },
- {
-  "brand": "Cort",
-  "model": "G300 Pro",
-  "brandTier": "국내 대기업",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "verifiedAt": "2026-11-27",
-  "origin": "lineup",
-  "sourceNote": "official product page spec table",
-  "colorOptions": [
-   "Metallic Gold",
-   "Vivid Burgundy",
-   "Black"
-  ],
-  "officialUrl": "https://www.cortguitars.com/dp/g300-pro/",
-  "imageUrl": "https://www.cortguitars.com/wp-content/uploads/2024/02/cort-g-g300-pro-electric-guitar-hero.jpg",
-  "neckWood": "Roasted Maple",
-  "frets": "24F",
-  "scaleLength": "25.5\"",
-  "pickupConfig": "HH (Seymour Duncan SH2N & TB4)",
-  "pickupSelector": "5-Way Super Switch",
-  "bridgeType": "Cort CFA-III Tremolo",
-  "nutType": "Graph Tech Black TUSQ",
-  "positionMark": "Abalone Dots",
-  "activePassive": "Passive",
-  "scaleMm": 648,
-  "verification": "partial",
-  "id": "lineup-cort-g300-pro"
  },
  {
   "brand": "Cort",
@@ -10211,39 +10144,6 @@
  },
  {
   "brand": "Jackson",
-  "model": "JS Series Dinky® Arch Top JS32 DKA",
-  "brandTier": "해외 대기업",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "verifiedAt": "2026-11-27",
-  "origin": "lineup",
-  "bodyShape": "Dinky®",
-  "sourceNote": "Official Jackson product page (specs) + site products.json feed (price/image)",
-  "colorOptions": [
-   "Natural",
-   "Bright Blue",
-   "Neon Orange",
-   "Pavo Purple",
-   "Satin Black"
-  ],
-  "officialUrl": "https://www.jacksonguitars.com/products/js-series-dinky-arch-top-js32-dka",
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0898/1967/6986/files/2910138557_gtr_frt_001_rr.png?v=1740194063",
-  "priceUsd": 449.99,
-  "priceSourceUrl": "https://www.jacksonguitars.com/products/js-series-dinky-arch-top-js32-dka",
-  "neckWood": "Maple",
-  "frets": "24F",
-  "scaleLength": "25.5\"",
-  "headstockDesign": "6-in-Line",
-  "pickupConfig": "HH",
-  "bridgeType": "Floyd Rose® Licensed Jackson® Double-Locking Tremolo",
-  "nutType": "Floyd Rose® Licensed Jackson®",
-  "positionMark": "Pearloid Sharkfin",
-  "scaleMm": 648,
-  "verification": "verified",
-  "id": "lineup-jackson-js-series-dinky-arch-top-js32-dka"
- },
- {
-  "brand": "Jackson",
   "model": "JS Series Dinky® Arch Top JS32 DKAM",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
@@ -18708,34 +18608,6 @@
  },
  {
   "brand": "Suhr",
-  "model": "Classic S Antique",
-  "brandTier": "해외 중소·부티크",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "verifiedAt": "2026-11-27",
-  "origin": "lineup",
-  "sourceNote": "official product page (US street price)",
-  "colorOptions": [
-   "Vintage Yellow",
-   "3 Tone Burst",
-   "Olympic White",
-   "Black",
-   "Surf Green",
-   "Sonic Blue"
-  ],
-  "officialUrl": "https://www.suhr.com/instruments/classic-s-antique/",
-  "imageUrl": "https://www.suhr.com/wp-content/uploads/SKU/01-CSA-0021.jpg",
-  "priceUsd": 3849,
-  "priceSourceUrl": "https://www.suhr.com/instruments/classic-s-antique/",
-  "bodyWood": "Alder",
-  "neckWood": "Extra Tinted Maple",
-  "pickupConfig": "V63 single coils (bridge V63 or SSV)",
-  "bridgeType": "2-Post Tremolo with steel block",
-  "verification": "partial",
-  "id": "lineup-suhr-classic-s-antique"
- },
- {
-  "brand": "Suhr",
   "model": "Classic S Plus",
   "brandTier": "해외 중소·부티크",
   "dataStatus": "official",
@@ -22652,20 +22524,6 @@
   "verifiedAt": "2026-12-01",
   "verification": "partial",
   "sourceNote": "new current Charvel Pro-Mod variant page; specs limited to variant-independent fields",
-  "brandTier": "해외 중소·부티크"
- },
- {
-  "id": "lineup-schecter-omen-extreme-6",
-  "brand": "Schecter",
-  "model": "Omen Extreme-6",
-  "dataStatus": "official",
-  "saleStatus": "판매중",
-  "origin": "lineup",
-  "officialUrl": "https://www.schecterguitars.com/Omen-Extreme-6",
-  "imageUrl": "https://www.schecterguitars.com/images/Omen%20Extreme-6.See-Thru%20Black%20(STBLK).01.png",
-  "verifiedAt": "2026-12-01",
-  "verification": "partial",
-  "sourceNote": "official Schecter product page",
   "brandTier": "해외 중소·부티크"
  }
 ]
