@@ -1,0 +1,243 @@
+# TonePick 아키텍처 및 인터페이스 계약서 (CONTRACT.md)
+
+> 본 문서는 총괄 프로젝트 디렉터(Engineering Manager)가 확정한 절대 기준 계약서입니다.
+> 모든 구현 봇(센쿠·로이드·마린)과 QA 봇(쿠리수)은 본 문서의 스키마·엔드포인트·소유권·원칙을 준수해야 하며, 계약 변경이 필요할 경우 임의로 수정하지 말고 총괄 디렉터에게 먼저 승인을 요청합니다.
+
+---
+
+## 1. 프로젝트 목표 및 완료 기준 (DoD)
+
+### 목표
+1. **전 제조사 기타 모델·가격·리뷰/평가 체계 확장 (방식 A — 단계적 전수 확장)**
+   - 등록된 131개 제조사 전체를 대상으로 모델 커버리지를 대폭 확대하고, 기존 중복 43건 및 부품/액세서리 노이즈를 제거한다.
+   - 공식 출처·공개 접근 가능한 카탈로그/리테일/리뷰 소스 기반으로 원 통화 가격(`priceKrw` / `priceUsd` / `priceForeign`)과 구조화된 리뷰·평점(`reviewSummary`, `reviews`)을 수집·정규화한다.
+   - 봇 차단(403/Cloudflare)·CAPTCHA는 절대 우회하지 않으며, 출처 URL과 검증 상태(`verified` / `partial` / `unverified`)를 정직하게 기록한다.
+2. **Google 공식 디자인 시스템 기반 프론트엔드 고도화**
+   - 프로젝트 루트 `DESIGN.md`를 확정하고, `gemini-frontend-design` / `design-md-system` (Atmospheric Glass 영감) / `modern-web-guidance` / `google-responsive-visual-identity` 기준을 반영한다.
+   - 제조사별 카탈로그 커버리지, 가격, 평점/리뷰 요약 및 출처 표시 UI를 고도화한다.
+   - `a11y-debugging` 기준(명도 대비 WCAG AA, 48×48 클릭·터치 영역, 키보드 포커스 가시성)과 반응형(`375px` / `768px` / `1440px`) 및 다국어(`ko`/`en`/`ja`/`zh`) 무결성을 통과한다.
+3. **Cloudflare Pages / 무료 도메인 테스트 배포 대비 (2주 후 배포 준비)**
+   - 정적 HTML/CSS/Vanilla JS 무빌드 구조를 유지하면서, 백엔드 없이 Cloudflare Pages 단독 배포 시에도 탐색/비교/중고시세/상세·리뷰 화면이 완벽히 동작하는 정적 스냅샷 내보내기(`scripts/export_static_bundle.js` → `frontend/data/`)와 `TPApi` 자동 폴백을 제공한다.
+   - 기존 Java 백엔드(`./scripts/run.sh`) 모드는 100% 그대로 동작한다.
+
+### 완료 기준 (Definition of Done)
+- [ ] `node scripts/audit_catalog.js --no-network` 실행 시 `error: 0` 및 기존 브랜드+모델 중복(`warn` 중 중복 항목) `0`건, 부품 노이즈 제거 완료
+- [ ] 131개 전체 제조사 기준 모델·가격·리뷰 커버리지 대폭 상승 및 수집·검증 리포트 산출
+- [ ] Java 백엔드 컴파일(`javac`) 및 `./scripts/run.sh` 정상 기동, 모든 `/api/*` 엔드포인트 정상 응답
+- [ ] `node scripts/export_static_bundle.js`로 `frontend/data/` 정적 번들 생성 및 백엔드 없는 정적 HTTP 서버(`python3 -m http.server`)에서도 모든 조회 뷰 정상 동작
+- [ ] 루트 `DESIGN.md` 확정 및 `frontend/css/style.css` `:root` 토큰 1:1 동기화
+- [ ] 독립 QA 봇(쿠리수)의 코드 리뷰 + Orca 브라우저 E2E(데스크톱 `1440×900`, 태블릿 `768×1024`, 모바일 `375×812`, `ko`/`en`) + `a11y-debugging` 감사 통과
+
+---
+
+## 2. 디렉터리 구조 및 봇 소유권 (Ownership)
+
+```text
+TonePick/
+├── DESIGN.md                        [소유: 마린] Google DESIGN.md 규격 기반 디자인 명세
+├── docs/
+│   └── CONTRACT.md                  [소유: 총괄 디렉터] 아키텍처·인터페이스 계약서
+├── backend/
+│   ├── src/tonepick/                [소유: 로이드]
+│   │   ├── Main.java                HTTP 서버, 라우팅, CORS, 보안 헤더
+│   │   ├── Store.java               데이터 로드, 중복 제거, 리뷰 병합, 제조사 통계 집계
+│   │   └── Json.java                JSON 파서/직렬화
+│   └── data/                        [소유: 센쿠]
+│       ├── manufacturers.json       나무위키 원본 제조사
+│       ├── manufacturers.extra.json 추가 제조사
+│       ├── manufacturers.overrides.json 제조사 정정
+│       ├── guitars.json             수동 검증 대표 모델
+│       ├── guitars.catalog.json     미검증 색인 (공식 데이터 없을 때 폴백)
+│       ├── guitars.official.*.json  제조사별 공식/공개 검증 라인업
+│       ├── reviews.official.json    모델 ID별 구조화 리뷰·평가 데이터 (신규)
+│       ├── used_market.json         중고 시세 집계
+│       ├── requests.jsonl           사용자 추가 요청
+│       └── audit_report.json        검수 보고서 (스크립트 생성)
+├── scripts/                         [소유: 센쿠]
+│   ├── audit_catalog.js             카탈로그·리뷰·중복·노이즈 검수 스크립트
+│   ├── clean_catalog.js             중복 및 부품 노이즈 정리 스크립트 (신규)
+│   ├── collect_reviews.js           공개 리뷰/평가 수집·정규화 파이프라인 (신규)
+│   ├── expand_manufacturers.js      미수집 제조사 라인업·가격 확장 스크립트 (신규)
+│   ├── export_static_bundle.js      Cloudflare Pages용 정적 JSON 번들 생성기 (신규)
+│   └── run.sh                       로컬 Java + 정적 파일 통합 실행
+└── frontend/                        [소유: 마린]
+    ├── index.html                   시맨틱 6개 뷰 + 모달 + 접근성 속성
+    ├── css/style.css                DESIGN.md 토큰 + Atmospheric Glass + 오프라인 .tp-* 폴백 + 최신 CSS
+    ├── js/config.js                 apiBase / staticFallback 설정
+    ├── js/api.js                    REST + 정적 번들 폴백 클라이언트
+    ├── js/app.js                    상태, 제조사 커버리지, 평점/리뷰 UI, 도면 비교
+    ├── js/i18n.js, i18n-dict.js     4개 언어(ko/en/ja/zh) 번역 및 한영 자판 변환
+    └── data/                        (export_static_bundle.js 생성물, .gitignore 대상 또는 배포용)
+```
+
+> **엄격 규칙**: 어떤 봇도 자신의 소유권 밖 파일을 수정하지 않습니다.
+
+---
+
+## 3. 데이터 모델 계약 (JSON 스키마)
+
+### 3.1 기타 레코드 (`GuitarRecord` — 기존 필드 100% 유지 + 확장)
+기존 `guitars.json`, `guitars.official.*.json`, `guitars.catalog.json`의 모든 필드를 유지하며 아래 필드를 표준화합니다.
+
+```json
+{
+  "id": "string (필수, 고유 slug)",
+  "brand": "string (필수, 제조사 정규명)",
+  "model": "string (필수, 모델명)",
+  "brandTier": "해외 대기업 | 해외 하이엔드 | 해외 중견/부티크 | 국내 브랜드 | 기타",
+  "dataStatus": "'' (검증등록) | 'official' | 'catalog'",
+  "saleStatus": "판매중 | 품절 | 단종 | 중고존재 | 확인전",
+  "verification": "verified | partial | unverified",
+  "verifiedAt": "YYYY-MM-DD",
+  "priceKrw": 2450000,
+  "priceMinKrw": 2350000,
+  "priceMaxKrw": 2590000,
+  "priceUsd": 1699,
+  "priceForeign": { "currency": "EUR|JPY|GBP", "amount": 1599 },
+  "priceSourceUrl": "https://...",
+  "imageUrl": "https://...",
+  "officialUrl": "https://...",
+  "blueprintUrl": "https://... (공식 도면만, 없으면 빈 문자열/생략)",
+  "bodyShape": "string",
+  "bodyWood": "string",
+  "neckWood": "string",
+  "scaleLength": "string",
+  "pickupConfig": "string",
+  "bridgeType": "string",
+  "reviews": {
+    "mule": ["string"],
+    "dc": ["string"],
+    "global": ["string"]
+  },
+  "aiSummary": {
+    "oneLiner": "string",
+    "pros": ["string"],
+    "cons": ["string"],
+    "bestFor": "string"
+  },
+  "reviewSummary": {
+    "avgRating": 4.7,
+    "ratingScale": 5,
+    "reviewCount": 42,
+    "verdict": "한 줄 종합 평가 요약",
+    "pros": ["장점 1", "장점 2"],
+    "cons": ["단점 1"],
+    "bestFor": "추천 연주자 유형",
+    "sources": [
+      {
+        "name": "Sweetwater | Thomann | Reverb | Official | YouTube",
+        "url": "https://...",
+        "rating": 4.8,
+        "reviewCount": 30,
+        "excerpt": "원문/공개 요약 발췌"
+      }
+    ],
+    "verifiedAt": "YYYY-MM-DD"
+  }
+}
+```
+
+### 3.2 분리된 리뷰 파일 계약 (`backend/data/reviews.official.json` 및 `reviews.*.json`)
+`Store.java`와 `scripts/export_static_bundle.js`가 공통으로 읽는 모델별 리뷰 매핑 파일입니다.
+- 루트 형식: **JSON 객체** (`{ "<guitarId>": { "reviews": {...}, "reviewSummary": {...}, "aiSummary": {...} } }`) 또는 **배열** (`[{ "guitarId": "...", "brand": "...", "model": "...", "reviews": {...}, "reviewSummary": {...}, "aiSummary": {...} }]`) 중 **`Store.java`가 배열 형식을 표준으로 파싱**하도록 고정합니다.
+- **확정 형식 (배열)**:
+```json
+[
+  {
+    "guitarId": "fender-ampro2-strat",
+    "brand": "Fender",
+    "model": "American Professional II Stratocaster",
+    "reviews": {
+      "mule": [],
+      "dc": [],
+      "global": ["..."]
+    },
+    "reviewSummary": {
+      "avgRating": 4.8,
+      "ratingScale": 5,
+      "reviewCount": 124,
+      "verdict": "...",
+      "pros": ["..."],
+      "cons": ["..."],
+      "bestFor": "...",
+      "sources": [
+        {
+          "name": "Sweetwater",
+          "url": "https://...",
+          "rating": 4.8,
+          "reviewCount": 124,
+          "excerpt": "..."
+        }
+      ],
+      "verifiedAt": "2026-12-07"
+    }
+  }
+]
+```
+- **병합 우선순위 (`Store.java` 및 `export_static_bundle.js` 동일 규칙)**:
+  1. `guitarId`가 일치하면 병합, 없으면 `norm(brand) + "|" + norm(model)` 일치 시 병합.
+  2. 기존 기타 레코드에 `reviews.mule`/`reviews.dc`가 있으면 보존하고 `reviews.global`을 합친다.
+  3. `reviewSummary`가 있으면 레코드에 부착하고, 기존 `aiSummary.oneLiner`가 비어 있는 경우 `reviewSummary.verdict`/`pros`/`cons`/`bestFor`로 `aiSummary`를 자동 채운다(기존 프론트엔드 코드와 100% 하위 호환).
+
+### 3.3 제조사 응답 계약 (`GET /api/manufacturers`)
+기존 필드(`id`, `nameEn`, `nameKo`, `origin`, `parent`, `namuUrl` 등)를 100% 유지하면서, `Store.java`가 현재 카탈로그 기준 커버리지 통계를 계산해 아래 필드를 추가합니다.
+
+```json
+{
+  "id": "Fender",
+  "nameEn": "Fender",
+  "nameKo": "펜더",
+  "origin": "overseas",
+  "parent": null,
+  "namuUrl": "https://...",
+  "stats": {
+    "modelCount": 42,
+    "officialCount": 38,
+    "pricedCount": 35,
+    "reviewedCount": 18
+  }
+}
+```
+
+---
+
+## 4. 백엔드 REST API & 정적 폴백 계약
+
+### REST API (`Main.java`)
+| Method | Path | 설명 | 변경 사항 |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | 상태 확인 | `{"status":"ok","guitars":N,"manufacturers":M}` 확장 허용 |
+| `GET` | `/api/manufacturers` | 제조사 전체 목록 | 각 제조사에 `stats` (`modelCount`, `officialCount`, `pricedCount`, `reviewedCount`) 포함 |
+| `GET` | `/api/guitars[?brand=...]` | 기타 전체/브랜드별 목록 | `reviews.*.json` 자동 병합, `dedupe` 결과 반환 |
+| `GET` | `/api/used-market` | 중고 시세 집계 | 기존 유지 |
+| `POST` | `/api/guitars` | 기타 등록 (어드민) | 기존 유지 (`X-Admin-Token` 검사) |
+| `GET` | `/api/requests` | 요청 목록 | 기존 유지 |
+| `POST` | `/api/requests` | 요청 제출 | 기존 유지 (`status=pending` 강제) |
+| `PATCH` | `/api/requests/{id}` | 요청 상태 변경 (어드민) | 기존 유지 |
+
+### 정적 배포 폴백 계약 (Cloudflare Pages 대비)
+- `scripts/export_static_bundle.js`는 `Store.java`와 **완전히 동일한 중복 제거·리뷰 병합·제조사 통계 집계 로직**으로 아래 3개 파일을 생성한다:
+  - `frontend/data/guitars.json`
+  - `frontend/data/manufacturers.json`
+  - `frontend/data/used-market.json`
+- `frontend/js/config.js`:
+  ```js
+  window.TP_CONFIG = {
+    apiBase: location.protocol === 'file:' ? 'http://localhost:8080' : '',
+    staticDataBase: './data',
+    staticFallback: true,
+    adminToken: ''
+  };
+  ```
+- `frontend/js/api.js`:
+  - `GET` 요청(`guitars`, `manufacturers`, `usedMarket`)은 먼저 `apiBase + /api/...` 호출 → 실패(404/네트워크 오류/비-JSON 응답) 시 `staticFallback === true`이면 `./data/*.json`으로 자동 폴백한다.
+  - 정적 모드에서는 `requests()`는 빈 배열 `[]`을 반환하고, 쓰기 API(`POST`/`PATCH`)는 명확한 안내 메시지(`정적 테스트 배포 모드에서는 읽기 전용입니다`)를 에러로 반환한다.
+
+---
+
+## 5. 절대 준수 원칙 (위반 시 즉시 반려)
+1. **번들러/프레임워크 도입 금지**: 정적 HTML/CSS/Vanilla JS + Java 무의존성 백엔드 구조 유지.
+2. **가짜 데이터·임의 추정 금지**: 공식/공개 출처 없는 가짜 가격·리뷰·도면 생성 금지, 임의 환율 환산 금지, 봇 차단/CAPTCHA 우회 금지.
+3. **오프라인 안전 CSS 유지**: Tailwind CDN 실패 시에도 `.tp-*` 클래스로 레이아웃이 완전히 유지되어야 함.
+4. **다국어 무결성**: UI 문구 추가/변경 시 `frontend/js/i18n-dict.js` 4개 언어(`ko`/`en`/`ja`/`zh`) 동기화 필수.
+5. **보안**: 비밀키/토큰 하드코딩 금지, XSS 방지를 위해 사용자 입력·외부 리뷰 문자열 DOM 삽입 시 반드시 이스케이프(`escapeHtml`) 적용.
