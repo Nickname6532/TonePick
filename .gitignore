@@ -1,0 +1,7 @@
+.DS_Store
+._*
+backend/out/
+*.class
+node_modules/
+.env
+.env.*

@@ -1,0 +1,6869 @@
+{
+ "checkedAt": "2026-12-01",
+ "files": [
+  "guitars.catalog.json",
+  "guitars.json",
+  "guitars.official.gibson.json",
+  "guitars.official.lineup.json"
+ ],
+ "totals": {
+  "records": 1541,
+  "onSale": 1337,
+  "used": 31,
+  "official": 1418,
+  "catalogOnly": 90,
+  "withImage": 1425,
+  "withBlueprint": 2,
+  "withKrwPrice": 61,
+  "withOverseasPrice": 1011,
+  "onSaleWithoutPrice": 333,
+  "onSaleWithoutImage": 36
+ },
+ "urlStat": {
+  "image": {
+   "ok": 0,
+   "blocked": 0,
+   "fail": 0
+  },
+  "official": {
+   "ok": 0,
+   "blocked": 0,
+   "fail": 0
+  },
+  "blueprint": {
+   "ok": 0,
+   "blocked": 0,
+   "fail": 0
+  }
+ },
+ "bySeverity": {
+  "warn": 43,
+  "info": 810
+ },
+ "issues": [
+  {
+   "id": "catalog-charvel-pro-mod-dk24-hh-2",
+   "brand": "Charvel",
+   "model": "Pro-Mod DK24 HH",
+   "file": "guitars.catalog.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (catalog-charvel-pro-mod-dk24-hh)"
+  },
+  {
+   "id": "gibson-gibson-les-paul-standard-60s",
+   "brand": "Gibson",
+   "model": "Les Paul Standard 60s",
+   "file": "guitars.official.gibson.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (gibson-lp-std-60s)"
+  },
+  {
+   "id": "gibson-cv-gibson-certified-vintage-1962-gibson-les-paul-sg-junior-cherry-sn-42120",
+   "brand": "Gibson",
+   "model": "Certified Vintage 1962 Gibson Les Paul SG Junior, Cherry",
+   "file": "guitars.official.gibson.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (gibson-cv-gibson-certified-vintage-1962-gibson-les-paul-sg-junior-cherry-sn-42118)"
+  },
+  {
+   "id": "lineup-b-c-rich-andy-james-signature-assassin-6",
+   "brand": "B.C Rich",
+   "model": "Andy James Signature Assassin 6",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-andy-james-signature-assassin-7",
+   "brand": "B.C Rich",
+   "model": "Andy James Signature Assassin 7",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-b-c-rich-aluminum-hat-knob",
+   "brand": "B.C Rich",
+   "model": "B.C. Rich Aluminum Hat Knob",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-b-c-rich-b-c-rich-aluminum-hat-knob",
+   "brand": "B.C Rich",
+   "model": "B.C. Rich Aluminum Hat Knob",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-b-c-rich-quad-bridge",
+   "brand": "B.C Rich",
+   "model": "B.C. Rich Quad Bridge",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-beast",
+   "brand": "B.C Rich",
+   "model": "Beast",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-chuck-schuldiner-legacy-stealth",
+   "brand": "B.C Rich",
+   "model": "Chuck Schuldiner Legacy Stealth",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-erik-rutan-signature-ironbird-mkii-7-usa",
+   "brand": "B.C Rich",
+   "model": "Erik Rutan Signature Ironbird MKII 7 USA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-gunslinger-ii-prophecy",
+   "brand": "B.C Rich",
+   "model": "Gunslinger II Prophecy",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-gunslinger-legacy-snakeskin-usa-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Gunslinger Legacy Snakeskin USA with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-gunslinger-legacy-usa-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Gunslinger Legacy USA with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-gunslinger-retro-ii-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Gunslinger Retro II with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-ironbird-7-mkii-extreme-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Ironbird 7 MKII Extreme with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-ironbird-mki-legacy-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Ironbird MKI Legacy with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-ironbird-mki-legacy-with-kahler",
+   "brand": "B.C Rich",
+   "model": "Ironbird MKI Legacy with Kahler",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-ironbird-mkii-extreme-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Ironbird MKII Extreme with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-ironbird-retro-mki-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Ironbird Retro MKI with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-jrv-extreme-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "JRV Extreme with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-extreme-exotic-with-evertune",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Extreme Exotic With Evertune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-extreme-exotic-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Extreme Exotic with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-extreme-with-evertune-bridge",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Extreme with Evertune Bridge",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-legacy-st-koa-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Legacy ST Koa with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-legacy-st-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Legacy ST with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-legacy-st-with-kahler",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Legacy ST with Kahler",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-legacy-st-with-quad-hardtail",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Legacy ST with Quad Hardtail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-legacy-st-with-wraparound-hardtail",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Legacy ST with Wraparound Hardtail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-sl-custom",
+   "brand": "B.C Rich",
+   "model": "Mockingbird SL Custom",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-mockingbird-standard-koa-handcrafted",
+   "brand": "B.C Rich",
+   "model": "Mockingbird Standard Koa Handcrafted",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-rich-b-legacy-with-wraparound-hardtail",
+   "brand": "B.C Rich",
+   "model": "Rich \"B\" Legacy with Wraparound Hardtail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-rich-b-st-legacy-double-neck",
+   "brand": "B.C Rich",
+   "model": "Rich \"B\" ST Legacy Double Neck",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-rich-b-st-legacy-exotic-double-neck",
+   "brand": "B.C Rich",
+   "model": "Rich \"B\" ST Legacy Exotic Double Neck",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-rich-b-10-supreme-handcrafted-usa",
+   "brand": "B.C Rich",
+   "model": "Rich B 10 Supreme Handcrafted USA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-7-prophecy-archtop-with-evertune-ii",
+   "brand": "B.C Rich",
+   "model": "Shredzilla 7 Prophecy Archtop with EverTune II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-7-prophecy-archtop-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Shredzilla 7 Prophecy Archtop with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-8-prophecy-archtop-with-evertune-ii",
+   "brand": "B.C Rich",
+   "model": "Shredzilla 8 Prophecy Archtop with EverTune II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-8-prophecy-archtop-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Shredzilla 8 Prophecy Archtop with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-extreme-7-exotic",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Extreme 7 Exotic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-extreme-8-exotic",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Extreme 8 Exotic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-extreme-exotic",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Extreme Exotic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-prophecy-archtop-with-evertune",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Prophecy Archtop with EverTune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-prophecy-archtop-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Prophecy Archtop with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-prophecy-exotic-archtop-with-evertune",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Prophecy Exotic Archtop with EverTune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-prophecy-exotic-archtop-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Prophecy Exotic Archtop with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-shredzilla-z6-prophecy-exotic-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Shredzilla Z6 Prophecy Exotic with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-st-legacy-24-usa",
+   "brand": "B.C Rich",
+   "model": "ST Legacy 24 USA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-st-legacy-usa",
+   "brand": "B.C Rich",
+   "model": "ST Legacy USA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-stealth-7-prophecy-with-evertune",
+   "brand": "B.C Rich",
+   "model": "Stealth 7 Prophecy with EverTune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-stealth-7-prophecy-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Stealth 7 Prophecy with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-stealth-legacy",
+   "brand": "B.C Rich",
+   "model": "Stealth Legacy",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-stealth-legacy-exotic",
+   "brand": "B.C Rich",
+   "model": "Stealth Legacy Exotic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-stealth-legacy-series-with-kahler",
+   "brand": "B.C Rich",
+   "model": "Stealth Legacy Series with Kahler",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-stiii-retro-ii-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "STIII Retro II with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warbeast-extreme-exotic-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warbeast Extreme Exotic with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warbeast-extreme-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warbeast Extreme with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-7-extreme-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warlock 7 Extreme with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-extreme-exotic-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warlock Extreme Exotic with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-extreme-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warlock Extreme with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-legacy-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warlock Legacy with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-legacy-with-kahler",
+   "brand": "B.C Rich",
+   "model": "Warlock Legacy with Kahler",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-prophecy-with-quad-bridge",
+   "brand": "B.C Rich",
+   "model": "Warlock Prophecy with Quad Bridge",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-b-c-rich-warlock-standard-handcrafted-with-floyd-rose",
+   "brand": "B.C Rich",
+   "model": "Warlock Standard Handcrafted with Floyd Rose",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-core-ga-formosan-koa",
+   "brand": "Cort",
+   "model": "Core-GA Formosan Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-core-ga-formosan-koa",
+   "brand": "Cort",
+   "model": "Core-GA Formosan Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-cr100",
+   "brand": "Cort",
+   "model": "CR100",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-cr300",
+   "brand": "Cort",
+   "model": "CR300",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-cr300",
+   "brand": "Cort",
+   "model": "CR300",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-g100-hh",
+   "brand": "Cort",
+   "model": "G100 HH",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g110",
+   "brand": "Cort",
+   "model": "G110",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g280-select",
+   "brand": "Cort",
+   "model": "G280 Select",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g280-select",
+   "brand": "Cort",
+   "model": "G280 Select",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-g290-fat-ii",
+   "brand": "Cort",
+   "model": "G290 FAT II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g290-fat-ii",
+   "brand": "Cort",
+   "model": "G290 FAT II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-g290-modern",
+   "brand": "Cort",
+   "model": "G290 Modern",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g300-glam",
+   "brand": "Cort",
+   "model": "G300 Glam",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g300-glam",
+   "brand": "Cort",
+   "model": "G300 Glam",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-g300-pro",
+   "brand": "Cort",
+   "model": "G300 Pro",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (cort-g300-pro)"
+  },
+  {
+   "id": "lineup-cort-g300-pro",
+   "brand": "Cort",
+   "model": "G300 Pro",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-g300-pro",
+   "brand": "Cort",
+   "model": "G300 Pro",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-gold-a6",
+   "brand": "Cort",
+   "model": "Gold-A6",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-gold-a6",
+   "brand": "Cort",
+   "model": "Gold-A6",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-kx100",
+   "brand": "Cort",
+   "model": "KX100",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx300",
+   "brand": "Cort",
+   "model": "KX300",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx300",
+   "brand": "Cort",
+   "model": "KX300",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-kx307-multi-scale",
+   "brand": "Cort",
+   "model": "KX307 Multi Scale",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx307-multi-scale",
+   "brand": "Cort",
+   "model": "KX307 Multi Scale",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-kx500-etched",
+   "brand": "Cort",
+   "model": "KX500 Etched",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx500-etched",
+   "brand": "Cort",
+   "model": "KX500 Etched",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-kx508-multi-scale-ii",
+   "brand": "Cort",
+   "model": "KX508 Multi Scale II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx508-multi-scale-ii",
+   "brand": "Cort",
+   "model": "KX508 Multi Scale II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-kx600-infinite",
+   "brand": "Cort",
+   "model": "KX600 Infinite",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx700-evertune",
+   "brand": "Cort",
+   "model": "KX700 EverTune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-kx700-evertune",
+   "brand": "Cort",
+   "model": "KX700 EverTune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-m600",
+   "brand": "Cort",
+   "model": "M600",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-m600",
+   "brand": "Cort",
+   "model": "M600",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-cort-mbm-2h",
+   "brand": "Cort",
+   "model": "MBM-2H",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-modern-black",
+   "brand": "Cort",
+   "model": "Modern Black",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-x100",
+   "brand": "Cort",
+   "model": "X100",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-x700-triality",
+   "brand": "Cort",
+   "model": "X700 Triality",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-cort-x700-triality",
+   "brand": "Cort",
+   "model": "X700 Triality",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-57-guitar",
+   "brand": "Danelectro",
+   "model": "’57 Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-57-guitar",
+   "brand": "Danelectro",
+   "model": "’57 Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-59-divine",
+   "brand": "Danelectro",
+   "model": "’59 Divine",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-59-divine",
+   "brand": "Danelectro",
+   "model": "’59 Divine",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-59-nos",
+   "brand": "Danelectro",
+   "model": "’59 NOS+",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-59-nos",
+   "brand": "Danelectro",
+   "model": "’59 NOS+",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-59-resonator",
+   "brand": "Danelectro",
+   "model": "’59 Resonator",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-59-resonator",
+   "brand": "Danelectro",
+   "model": "’59 Resonator",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-59m-nos-metalflake",
+   "brand": "Danelectro",
+   "model": "’59M NOS+Metalflake",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-59m-nos-metalflake",
+   "brand": "Danelectro",
+   "model": "’59M NOS+Metalflake",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-64xt",
+   "brand": "Danelectro",
+   "model": "’64XT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-64xt",
+   "brand": "Danelectro",
+   "model": "’64XT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-66-12-string",
+   "brand": "Danelectro",
+   "model": "’66 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-66-12-string",
+   "brand": "Danelectro",
+   "model": "’66 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-66bt",
+   "brand": "Danelectro",
+   "model": "’66BT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-66bt",
+   "brand": "Danelectro",
+   "model": "’66BT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-67-dano",
+   "brand": "Danelectro",
+   "model": "‘67 Dano",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-67-dano",
+   "brand": "Danelectro",
+   "model": "‘67 Dano",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-12-string",
+   "brand": "Danelectro",
+   "model": "12 STRING",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-12-string",
+   "brand": "Danelectro",
+   "model": "12 STRING",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-59x12",
+   "brand": "Danelectro",
+   "model": "59X12",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-59x12",
+   "brand": "Danelectro",
+   "model": "59X12",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-59xt",
+   "brand": "Danelectro",
+   "model": "59XT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-59xt",
+   "brand": "Danelectro",
+   "model": "59XT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-66t",
+   "brand": "Danelectro",
+   "model": "66T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-66t",
+   "brand": "Danelectro",
+   "model": "66T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-baby-sitar",
+   "brand": "Danelectro",
+   "model": "Baby Sitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-baby-sitar",
+   "brand": "Danelectro",
+   "model": "Baby Sitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-big-sitar",
+   "brand": "Danelectro",
+   "model": "Big Sitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-big-sitar",
+   "brand": "Danelectro",
+   "model": "Big Sitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-blackout-59",
+   "brand": "Danelectro",
+   "model": "Blackout ’59",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-blackout-59",
+   "brand": "Danelectro",
+   "model": "Blackout ’59",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-dan-o-cool",
+   "brand": "Danelectro",
+   "model": "Dan O. Cool",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-dan-o-cool",
+   "brand": "Danelectro",
+   "model": "Dan O. Cool",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-dan-o-cool-baritone-12-string",
+   "brand": "Danelectro",
+   "model": "Dan O. Cool Baritone & 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-dan-o-cool-baritone-12-string",
+   "brand": "Danelectro",
+   "model": "Dan O. Cool Baritone & 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-dan-o-mano",
+   "brand": "Danelectro",
+   "model": "Dan O. Mano",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-dan-o-mano",
+   "brand": "Danelectro",
+   "model": "Dan O. Mano",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-doubleneck",
+   "brand": "Danelectro",
+   "model": "Doubleneck",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-doubleneck",
+   "brand": "Danelectro",
+   "model": "Doubleneck",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-fifty-niner",
+   "brand": "Danelectro",
+   "model": "Fifty Niner",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-fifty-niner",
+   "brand": "Danelectro",
+   "model": "Fifty Niner",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-fifty-niner-12-string",
+   "brand": "Danelectro",
+   "model": "Fifty Niner 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-fifty-niner-12-string",
+   "brand": "Danelectro",
+   "model": "Fifty Niner 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-glitter-59",
+   "brand": "Danelectro",
+   "model": "Glitter ’59",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-glitter-59",
+   "brand": "Danelectro",
+   "model": "Glitter ’59",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-golden-50-s",
+   "brand": "Danelectro",
+   "model": "Golden 50’s",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-golden-50-s",
+   "brand": "Danelectro",
+   "model": "Golden 50’s",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-longhorn-baritone",
+   "brand": "Danelectro",
+   "model": "Longhorn Baritone",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-longhorn-baritone",
+   "brand": "Danelectro",
+   "model": "Longhorn Baritone",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-pro-maroon-with-silver-glitter",
+   "brand": "Danelectro",
+   "model": "Pro Maroon with Silver Glitter",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-pro-maroon-with-silver-glitter",
+   "brand": "Danelectro",
+   "model": "Pro Maroon with Silver Glitter",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-red-hot-longhorn",
+   "brand": "Danelectro",
+   "model": "Red Hot Longhorn",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-red-hot-longhorn",
+   "brand": "Danelectro",
+   "model": "Red Hot Longhorn",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-sitar",
+   "brand": "Danelectro",
+   "model": "Sitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-sitar",
+   "brand": "Danelectro",
+   "model": "Sitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-stock-59",
+   "brand": "Danelectro",
+   "model": "Stock ’59",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-stock-59",
+   "brand": "Danelectro",
+   "model": "Stock ’59",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-triple-divine",
+   "brand": "Danelectro",
+   "model": "Triple Divine",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-triple-divine",
+   "brand": "Danelectro",
+   "model": "Triple Divine",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-vintage-12-string",
+   "brand": "Danelectro",
+   "model": "VINTAGE 12 STRING",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-vintage-12-string",
+   "brand": "Danelectro",
+   "model": "VINTAGE 12 STRING",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-danelectro-vintage-baritone",
+   "brand": "Danelectro",
+   "model": "VINTAGE BARITONE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-danelectro-vintage-baritone",
+   "brand": "Danelectro",
+   "model": "VINTAGE BARITONE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-axe-exotic-cutaway-a-e",
+   "brand": "Dean",
+   "model": "AXE Exotic Cutaway A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-axs-exotic-cutaway-a-e",
+   "brand": "Dean",
+   "model": "AXS Exotic Cutaway A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-axs-exotic-cutaway-a-e-12-string",
+   "brand": "Dean",
+   "model": "AXS Exotic Cutaway A/E 12 String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-cadillac-1980",
+   "brand": "Dean",
+   "model": "Cadillac 1980",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-cadillac-1980-flame-maple",
+   "brand": "Dean",
+   "model": "Cadillac 1980 Flame Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-cadillac-select-quilt-top",
+   "brand": "Dean",
+   "model": "Cadillac Select Quilt Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-cadillac-x-floyd",
+   "brand": "Dean",
+   "model": "Cadillac X Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-cadillac-x-quilt-maple",
+   "brand": "Dean",
+   "model": "Cadillac X Quilt Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-doyle-annihilator-x",
+   "brand": "Dean",
+   "model": "Doyle Annihilator X",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-exhibition-a-e",
+   "brand": "Dean",
+   "model": "Exhibition A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-exile-jon-donais",
+   "brand": "Dean",
+   "model": "Exile Jon Donais",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-exile-select-7-floyd-fluence",
+   "brand": "Dean",
+   "model": "Exile Select 7 Floyd Fluence",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-exile-select-floyd-fluence",
+   "brand": "Dean",
+   "model": "Exile Select Floyd Fluence",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-exile-x-floyd",
+   "brand": "Dean",
+   "model": "Exile X Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-exotica-quilt-ash-a-e",
+   "brand": "Dean",
+   "model": "Exotica Quilt Ash A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-kerry-king-overlord-x",
+   "brand": "Dean",
+   "model": "Kerry King Overlord X",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-kerry-king-vx",
+   "brand": "Dean",
+   "model": "Kerry King VX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-mako-valor-a-e",
+   "brand": "Dean",
+   "model": "Mako Valor A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-michael-amott-tyrant-x",
+   "brand": "Dean",
+   "model": "Michael Amott Tyrant X",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-79",
+   "brand": "Dean",
+   "model": "ML 79",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-79-flame-maple-floyd",
+   "brand": "Dean",
+   "model": "ML 79 Flame Maple Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-79-floyd",
+   "brand": "Dean",
+   "model": "ML 79 Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-79-floyd-flame-top",
+   "brand": "Dean",
+   "model": "ML 79 Floyd Flame Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-79-floyd-fm",
+   "brand": "Dean",
+   "model": "ML 79 Floyd FM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-select-flame-top",
+   "brand": "Dean",
+   "model": "ML Select Flame Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-ml-select-floyd-quilt-top",
+   "brand": "Dean",
+   "model": "ML Select Floyd Quilt Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-mlx",
+   "brand": "Dean",
+   "model": "MLX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-mlx-floyd",
+   "brand": "Dean",
+   "model": "MLX Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-mlx-quilt-maple",
+   "brand": "Dean",
+   "model": "MLX Quilt Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-morningstar-classic-floyd",
+   "brand": "Dean",
+   "model": "Morningstar Classic Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-nv-select-floyd-roasted-maple",
+   "brand": "Dean",
+   "model": "NV Select Floyd Roasted Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-razorback-x",
+   "brand": "Dean",
+   "model": "Razorback X",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-razorback-x-floyd",
+   "brand": "Dean",
+   "model": "Razorback X Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-st-augustine-dread-caw-a-e",
+   "brand": "Dean",
+   "model": "St Augustine Dread CAW A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-st-augustine-dreadnought",
+   "brand": "Dean",
+   "model": "St Augustine Dreadnought",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-st-augustine-folk-a-e",
+   "brand": "Dean",
+   "model": "St Augustine Folk A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-st-augustine-elite-solid-top-dread-a-e",
+   "brand": "Dean",
+   "model": "St. Augustine Elite Solid Top Dread A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-st-augustine-elite-solid-top-grand-auditorium-a-e",
+   "brand": "Dean",
+   "model": "St. Augustine Elite Solid Top Grand Auditorium A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-st-augustine-elite-solid-top-parlor-a-e",
+   "brand": "Dean",
+   "model": "St. Augustine Elite Solid Top Parlor A/E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-classic-floyd-fm",
+   "brand": "Dean",
+   "model": "Thoroughbred Classic Floyd FM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-john-connolly",
+   "brand": "Dean",
+   "model": "Thoroughbred John Connolly",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-select",
+   "brand": "Dean",
+   "model": "Thoroughbred Select",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-select-flame-top",
+   "brand": "Dean",
+   "model": "Thoroughbred Select Flame Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-select-floyd-quilt-maple-top",
+   "brand": "Dean",
+   "model": "Thoroughbred Select Floyd Quilt Maple Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-select-quilt-top",
+   "brand": "Dean",
+   "model": "Thoroughbred Select Quilt Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-wayne-lozinak",
+   "brand": "Dean",
+   "model": "Thoroughbred Wayne Lozinak",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-wayne-lozinak-floyd",
+   "brand": "Dean",
+   "model": "Thoroughbred Wayne Lozinak Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-thoroughbred-x-flame-maple",
+   "brand": "Dean",
+   "model": "Thoroughbred X Flame Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-kerry-king-overlord",
+   "brand": "Dean",
+   "model": "USA Kerry King Overlord",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-morningstar-flame-top-floyd",
+   "brand": "Dean",
+   "model": "USA Morningstar Flame Top Floyd",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-razorback-floyd-flame-top",
+   "brand": "Dean",
+   "model": "USA Razorback Floyd Flame Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-razorback-v-floyd-flame-top",
+   "brand": "Dean",
+   "model": "USA Razorback V Floyd Flame Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-zero-evertune-custom",
+   "brand": "Dean",
+   "model": "USA Zero Evertune Custom",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-zero-floyd-custom",
+   "brand": "Dean",
+   "model": "USA Zero Floyd Custom",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-usa-zero-floyd-fluence-flame-top",
+   "brand": "Dean",
+   "model": "USA Zero Floyd Fluence Flame Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-vengeance-greg-tribbett",
+   "brand": "Dean",
+   "model": "Vengeance Greg Tribbett",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-vengeance-select-evertune-fluence",
+   "brand": "Dean",
+   "model": "Vengeance Select Evertune Fluence",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-vengeance-select-fluence",
+   "brand": "Dean",
+   "model": "Vengeance Select Fluence",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-zero-select-evertune-fluence",
+   "brand": "Dean",
+   "model": "Zero Select Evertune Fluence",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-dean-zero-select-fluence",
+   "brand": "Dean",
+   "model": "Zero Select Fluence",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-backlund-breadliner",
+   "brand": "Eastwood",
+   "model": "Backlund Breadliner",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-backlund-model-100-dlx",
+   "brand": "Eastwood",
+   "model": "Backlund Model 100 DLX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-backlund-model-400-dlx",
+   "brand": "Eastwood",
+   "model": "Backlund Model 400 DLX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-backlund-model-800",
+   "brand": "Eastwood",
+   "model": "Backlund Model 800",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-backlund-neptune",
+   "brand": "Eastwood",
+   "model": "Backlund Neptune",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-backlund-super-vee",
+   "brand": "Eastwood",
+   "model": "Backlund Super Vee",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-eastwood-etb1000",
+   "brand": "Eastwood",
+   "model": "Eastwood ETB1000",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-eastwood-jh-1200",
+   "brand": "Eastwood",
+   "model": "Eastwood JH 1200",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-eastwood-lizard-mt-electric-microtonal-guitar",
+   "brand": "Eastwood",
+   "model": "Eastwood Lizard MT Electric Microtonal Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-eastwood-mad-cat-mb63",
+   "brand": "Eastwood",
+   "model": "Eastwood Mad Cat MB63",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-ew-781-scroll-guitar",
+   "brand": "Eastwood",
+   "model": "EW-781 Scroll Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-combinata-classico-p90",
+   "brand": "Eastwood",
+   "model": "Rivolta Combinata Classico P90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-combinata-deluxe-ltd",
+   "brand": "Eastwood",
+   "model": "Rivolta Combinata Deluxe LTD",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-combinata-deluxe-t-ltd",
+   "brand": "Eastwood",
+   "model": "Rivolta Combinata Deluxe-T LTD",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-combinata-jr-midnight-ltd",
+   "brand": "Eastwood",
+   "model": "Rivolta Combinata Jr. Midnight LTD",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-combinata-vii-limited-reissue",
+   "brand": "Eastwood",
+   "model": "Rivolta Combinata VII - Limited Reissue",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-combinata-xvii-limited-reissue",
+   "brand": "Eastwood",
+   "model": "Rivolta Combinata XVII - Limited Reissue",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-duocata-classico-2024",
+   "brand": "Eastwood",
+   "model": "Rivolta Duocata Classico 2024",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-mondata-cc",
+   "brand": "Eastwood",
+   "model": "Rivolta Mondata CC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-rivolta-mondata-jr-midnight-ltd",
+   "brand": "Eastwood",
+   "model": "Rivolta Mondata Jr. Midnight LTD",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-sd-40-hound-dog",
+   "brand": "Eastwood",
+   "model": "SD-40 Hound Dog",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-eastwood-sg2c-flying-banana-mt-electric-microtonal-guitar",
+   "brand": "Eastwood",
+   "model": "SG2C Flying Banana MT Electric Microtonal Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-esp-e-ii-horizon-fr-ii",
+   "brand": "ESP",
+   "model": "E-II HORIZON FR-II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-clf-research-doheny-v12",
+   "brand": "G&L",
+   "model": "CLF Research DOHENY V12",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-clf-research-espada",
+   "brand": "G&L",
+   "model": "CLF Research ESPADA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-clf-research-espada-hh",
+   "brand": "G&L",
+   "model": "CLF Research ESPADA HH",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-clf-research-espada-hh-active",
+   "brand": "G&L",
+   "model": "CLF Research ESPADA HH Active",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-clf-research-s500",
+   "brand": "G&L",
+   "model": "CLF Research S500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-clf-research-skyhawk",
+   "brand": "G&L",
+   "model": "CLF Research SKYHAWK",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-classic",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Classic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-classic-alnico",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Classic Alnico",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-classic-bluesboy",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Classic Bluesboy",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-classic-bluesboy",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Classic Bluesboy",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-classic-bluesboy-90",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Classic Bluesboy 90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-classic-bluesboy-90",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Classic Bluesboy 90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-special",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Special",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-asat-z-3",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe ASAT Z-3",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-comanche",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe COMANCHE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-doheny",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe DOHENY",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-doheny-hh",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe DOHENY HH",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-fallout",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe FALLOUT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-legacy",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe LEGACY",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-legacy-hss",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe LEGACY HSS",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-rampage-24",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe Rampage 24",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-s500",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe S500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-s500",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe S500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-skyhawk",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe SKYHAWK",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-deluxe-skyhawk-hh",
+   "brand": "G&L",
+   "model": "Fullerton Deluxe SKYHAWK HH",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-fullerton-standard-asat-classic-alnico",
+   "brand": "G&L",
+   "model": "Fullerton Standard ASAT Classic Alnico",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-classic",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT CLASSIC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-classic",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT CLASSIC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-classic-bluesboy",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT CLASSIC BLUESBOY",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-classic-bluesboy-semi-hollow",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT CLASSIC BLUESBOY SEMI-HOLLOW",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-classic-bluesboy-semi-hollow",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT CLASSIC BLUESBOY SEMI-HOLLOW",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-deluxe-carved-top",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT DELUXE CARVED TOP",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-asat-special",
+   "brand": "G&L",
+   "model": "Tribute Series ASAT SPECIAL",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-comanche",
+   "brand": "G&L",
+   "model": "Tribute Series COMANCHE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-doheny",
+   "brand": "G&L",
+   "model": "Tribute Series DOHENY",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-fallout",
+   "brand": "G&L",
+   "model": "Tribute Series FALLOUT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-legacy",
+   "brand": "G&L",
+   "model": "Tribute Series LEGACY",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-legacy-hss",
+   "brand": "G&L",
+   "model": "Tribute Series LEGACY HSS",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-legacy-hss",
+   "brand": "G&L",
+   "model": "Tribute Series LEGACY HSS",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-s-500",
+   "brand": "G&L",
+   "model": "Tribute Series S-500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-g-l-tribute-series-s-500",
+   "brand": "G&L",
+   "model": "Tribute Series S-500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-ave-tl-kingpin-p90",
+   "brand": "Godin",
+   "model": "5th Ave TL Kingpin P90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-ave-uptown-custom",
+   "brand": "Godin",
+   "model": "5th Ave Uptown Custom",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-ave-uptown-t-armond",
+   "brand": "Godin",
+   "model": "5th Ave Uptown T-Armond",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-avenue-cw-kingpin-ii-hb",
+   "brand": "Godin",
+   "model": "5th Avenue CW Kingpin II HB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-avenue-jumbo-hb",
+   "brand": "Godin",
+   "model": "5th Avenue Jumbo HB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-avenue-jumbo-p-rail",
+   "brand": "Godin",
+   "model": "5th Avenue Jumbo P-Rail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-avenue-jumbo-p90",
+   "brand": "Godin",
+   "model": "5th Avenue Jumbo P90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-5th-avenue-kingpin-ii-dlx",
+   "brand": "Godin",
+   "model": "5th Avenue Kingpin II DLX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-arena-pro-cw-eq",
+   "brand": "Godin",
+   "model": "Arena Pro CW EQ",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-arena-pro-ltd-cw-eq",
+   "brand": "Godin",
+   "model": "Arena Pro Ltd CW EQ",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-artisan-st-ii",
+   "brand": "Godin",
+   "model": "Artisan ST-II",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-artisan-st-iii",
+   "brand": "Godin",
+   "model": "Artisan ST-III",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-century-maho-eq",
+   "brand": "Godin",
+   "model": "Century Maho EQ",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-radiator",
+   "brand": "Godin",
+   "model": "Radiator",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-redline-85",
+   "brand": "Godin",
+   "model": "Redline-85",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-session-ht",
+   "brand": "Godin",
+   "model": "Session HT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-session-r-ht-pro",
+   "brand": "Godin",
+   "model": "Session R-HT Pro",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-godin-stadium-ht",
+   "brand": "Godin",
+   "model": "Stadium HT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-c100",
+   "brand": "Gopherwood",
+   "model": "C100",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-es-classic-x-vintage-sunburst",
+   "brand": "Gopherwood",
+   "model": "ES Classic X Vintage Sunburst",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-g110",
+   "brand": "Gopherwood",
+   "model": "G110",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-i1040rce",
+   "brand": "Gopherwood",
+   "model": "i1040RCE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-i160c-slim",
+   "brand": "Gopherwood",
+   "model": "i160C slim",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-i365rc",
+   "brand": "Gopherwood",
+   "model": "i365RC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-i940rce-rhomb",
+   "brand": "Gopherwood",
+   "model": "i940RCE RHOMB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-k330rce-na",
+   "brand": "Gopherwood",
+   "model": "K330RCE NA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-k830rce",
+   "brand": "Gopherwood",
+   "model": "K830RCE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-k930rce",
+   "brand": "Gopherwood",
+   "model": "K930RCE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-s-classic-iii-s-3-2",
+   "brand": "Gopherwood",
+   "model": "S classic III (S클래식3 2세대)",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-s-modern-ii-s-2",
+   "brand": "Gopherwood",
+   "model": "S modern II (S모던2)",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gopherwood-tw-modern-x-tw-10",
+   "brand": "Gopherwood",
+   "model": "TW modern X (TW 모던10)",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-d-120",
+   "brand": "Guild",
+   "model": "D-120",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-120ce",
+   "brand": "Guild",
+   "model": "D-120CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-1212",
+   "brand": "Guild",
+   "model": "D-1212",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-1212",
+   "brand": "Guild",
+   "model": "D-1212",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-d-140",
+   "brand": "Guild",
+   "model": "D-140",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-140ce",
+   "brand": "Guild",
+   "model": "D-140CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-150ce",
+   "brand": "Guild",
+   "model": "D-150CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-20",
+   "brand": "Guild",
+   "model": "D-20",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-240e",
+   "brand": "Guild",
+   "model": "D-240E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-240e-limited-flamed-mahogany",
+   "brand": "Guild",
+   "model": "D-240E Limited Flamed Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-2612ce-deluxe",
+   "brand": "Guild",
+   "model": "D-2612CE Deluxe",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-2612ce-deluxe",
+   "brand": "Guild",
+   "model": "D-2612CE Deluxe",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-d-320",
+   "brand": "Guild",
+   "model": "D-320",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-340",
+   "brand": "Guild",
+   "model": "D-340",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-40-standard",
+   "brand": "Guild",
+   "model": "D-40 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-40-traditional",
+   "brand": "Guild",
+   "model": "D-40 Traditional",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-50-standard",
+   "brand": "Guild",
+   "model": "D-50 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-55",
+   "brand": "Guild",
+   "model": "D-55",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-d-55e",
+   "brand": "Guild",
+   "model": "D-55E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-ds-240",
+   "brand": "Guild",
+   "model": "DS-240",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-ds-240",
+   "brand": "Guild",
+   "model": "DS-240",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-ds-240e",
+   "brand": "Guild",
+   "model": "DS-240E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-ds-240e",
+   "brand": "Guild",
+   "model": "DS-240E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-f-150ce",
+   "brand": "Guild",
+   "model": "F-150CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-1512",
+   "brand": "Guild",
+   "model": "F-1512",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-1512",
+   "brand": "Guild",
+   "model": "F-1512",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-f-240e",
+   "brand": "Guild",
+   "model": "F-240E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-250ce-deluxe-maple",
+   "brand": "Guild",
+   "model": "F-250CE Deluxe Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-250e-deluxe",
+   "brand": "Guild",
+   "model": "F-250E Deluxe",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-2512e-deluxe",
+   "brand": "Guild",
+   "model": "F-2512E Deluxe",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-2512e-maple",
+   "brand": "Guild",
+   "model": "F-2512E Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-40-standard",
+   "brand": "Guild",
+   "model": "F-40 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-40-traditional",
+   "brand": "Guild",
+   "model": "F-40 Traditional",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-412-standard",
+   "brand": "Guild",
+   "model": "F-412 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-412-standard",
+   "brand": "Guild",
+   "model": "F-412 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-f-512",
+   "brand": "Guild",
+   "model": "F-512",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-f-512",
+   "brand": "Guild",
+   "model": "F-512",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-f-55",
+   "brand": "Guild",
+   "model": "F-55",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-jumbo-junior-mahogany",
+   "brand": "Guild",
+   "model": "Jumbo Junior Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-jumbo-junior-reserve-maple",
+   "brand": "Guild",
+   "model": "Jumbo Junior Reserve Maple",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-m-120",
+   "brand": "Guild",
+   "model": "M-120",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-m-20",
+   "brand": "Guild",
+   "model": "M-20",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-m-240e",
+   "brand": "Guild",
+   "model": "M-240E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-m-260e-deluxe",
+   "brand": "Guild",
+   "model": "M-260E Deluxe",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-m-40-standard",
+   "brand": "Guild",
+   "model": "M-40 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-m-50-standard",
+   "brand": "Guild",
+   "model": "M-50 Standard",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-120",
+   "brand": "Guild",
+   "model": "OM-120",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-140ce",
+   "brand": "Guild",
+   "model": "OM-140CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-150ce",
+   "brand": "Guild",
+   "model": "OM-150CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-240ce",
+   "brand": "Guild",
+   "model": "OM-240CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-240e",
+   "brand": "Guild",
+   "model": "OM-240E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-320",
+   "brand": "Guild",
+   "model": "OM-320",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-om-340",
+   "brand": "Guild",
+   "model": "OM-340",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-p-240-memoir",
+   "brand": "Guild",
+   "model": "P-240 Memoir",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-p-240-memoir",
+   "brand": "Guild",
+   "model": "P-240 Memoir",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-guild-travel-mahogany",
+   "brand": "Guild",
+   "model": "Travel Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-travel-spruce",
+   "brand": "Guild",
+   "model": "Travel Spruce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-guild-vr1-f-40",
+   "brand": "Guild",
+   "model": "VR1 F-40",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-hex-d500ce-g",
+   "brand": "HEX",
+   "model": "D500CE G",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-e500",
+   "brand": "HEX",
+   "model": "E500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-e70",
+   "brand": "HEX",
+   "model": "E70",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-f300-m-slim",
+   "brand": "HEX",
+   "model": "F300 M SLIM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-f70-m",
+   "brand": "HEX",
+   "model": "F70 M",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-m100-m",
+   "brand": "HEX",
+   "model": "M100 M",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-n400",
+   "brand": "HEX",
+   "model": "N400",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-n500",
+   "brand": "HEX",
+   "model": "N500",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-n600",
+   "brand": "HEX",
+   "model": "N600",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-n700",
+   "brand": "HEX",
+   "model": "N700",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-ns100",
+   "brand": "HEX",
+   "model": "NS100",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-nt100",
+   "brand": "HEX",
+   "model": "NT100",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-vf300e",
+   "brand": "HEX",
+   "model": "VF300E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-vf500e",
+   "brand": "HEX",
+   "model": "VF500E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-hex-vg500e",
+   "brand": "HEX",
+   "model": "VG500E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-a528",
+   "brand": "Ibanez",
+   "model": "A528",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-a528",
+   "brand": "Ibanez",
+   "model": "A528",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-af55",
+   "brand": "Ibanez",
+   "model": "AF55",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-af55",
+   "brand": "Ibanez",
+   "model": "AF55",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-af75",
+   "brand": "Ibanez",
+   "model": "AF75",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-af75",
+   "brand": "Ibanez",
+   "model": "AF75",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-af95",
+   "brand": "Ibanez",
+   "model": "AF95",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-af95",
+   "brand": "Ibanez",
+   "model": "AF95",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-ag95qa",
+   "brand": "Ibanez",
+   "model": "AG95QA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-ag95qa",
+   "brand": "Ibanez",
+   "model": "AG95QA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-am93qa",
+   "brand": "Ibanez",
+   "model": "AM93QA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-am93qa",
+   "brand": "Ibanez",
+   "model": "AM93QA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-amh90",
+   "brand": "Ibanez",
+   "model": "AMH90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-amh90",
+   "brand": "Ibanez",
+   "model": "AMH90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-as113",
+   "brand": "Ibanez",
+   "model": "AS113",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-as113",
+   "brand": "Ibanez",
+   "model": "AS113",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-as53",
+   "brand": "Ibanez",
+   "model": "AS53",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-as53",
+   "brand": "Ibanez",
+   "model": "AS53",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-as73",
+   "brand": "Ibanez",
+   "model": "AS73",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-as73",
+   "brand": "Ibanez",
+   "model": "AS73",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-as93fm",
+   "brand": "Ibanez",
+   "model": "AS93FM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-as93fm",
+   "brand": "Ibanez",
+   "model": "AS93FM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-ash300",
+   "brand": "Ibanez",
+   "model": "ASH300",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-ash300",
+   "brand": "Ibanez",
+   "model": "ASH300",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-az2203nt",
+   "brand": "Ibanez",
+   "model": "AZ2203NT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az2204",
+   "brand": "Ibanez",
+   "model": "AZ2204",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az2204ag",
+   "brand": "Ibanez",
+   "model": "AZ2204AG",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az2204ag",
+   "brand": "Ibanez",
+   "model": "AZ2204AG",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-az2402",
+   "brand": "Ibanez",
+   "model": "AZ2402",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az24027",
+   "brand": "Ibanez",
+   "model": "AZ24027",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az26p1",
+   "brand": "Ibanez",
+   "model": "AZ26P1",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az42p1",
+   "brand": "Ibanez",
+   "model": "AZ42P1",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-az47p2k",
+   "brand": "Ibanez",
+   "model": "AZ47P2K",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-azes31",
+   "brand": "Ibanez",
+   "model": "AZES31",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-azes40",
+   "brand": "Ibanez",
+   "model": "AZES40",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-azs2209",
+   "brand": "Ibanez",
+   "model": "AZS2209",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-grg121dx",
+   "brand": "Ibanez",
+   "model": "GRG121DX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-grg220pa1",
+   "brand": "Ibanez",
+   "model": "GRG220PA1",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-grg7221",
+   "brand": "Ibanez",
+   "model": "GRG7221",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-grx70qa",
+   "brand": "Ibanez",
+   "model": "GRX70QA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-ic420",
+   "brand": "Ibanez",
+   "model": "IC420",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-ictb721",
+   "brand": "Ibanez",
+   "model": "ICTB721",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-q52pb",
+   "brand": "Ibanez",
+   "model": "Q52PB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-q54",
+   "brand": "Ibanez",
+   "model": "Q54",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-qx54qm",
+   "brand": "Ibanez",
+   "model": "QX54QM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg421",
+   "brand": "Ibanez",
+   "model": "RG421",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg470dx",
+   "brand": "Ibanez",
+   "model": "RG470DX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg5121r",
+   "brand": "Ibanez",
+   "model": "RG5121R",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg5320r",
+   "brand": "Ibanez",
+   "model": "RG5320R",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg550",
+   "brand": "Ibanez",
+   "model": "RG550",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg652ahm",
+   "brand": "Ibanez",
+   "model": "RG652AHM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg7421",
+   "brand": "Ibanez",
+   "model": "RG7421",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg8",
+   "brand": "Ibanez",
+   "model": "RG8",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg8870",
+   "brand": "Ibanez",
+   "model": "RG8870",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rg9pb",
+   "brand": "Ibanez",
+   "model": "RG9PB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rga42ex",
+   "brand": "Ibanez",
+   "model": "RGA42EX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rga42fm",
+   "brand": "Ibanez",
+   "model": "RGA42FM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rga742fm",
+   "brand": "Ibanez",
+   "model": "RGA742FM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rgd61",
+   "brand": "Ibanez",
+   "model": "RGD61",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rgd61alet",
+   "brand": "Ibanez",
+   "model": "RGD61ALET",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rgd71alms",
+   "brand": "Ibanez",
+   "model": "RGD71ALMS",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rgd71alms",
+   "brand": "Ibanez",
+   "model": "RGD71ALMS",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-rgms7",
+   "brand": "Ibanez",
+   "model": "RGMS7",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-rgms7",
+   "brand": "Ibanez",
+   "model": "RGMS7",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-rgt1220pb",
+   "brand": "Ibanez",
+   "model": "RGT1220PB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-s521",
+   "brand": "Ibanez",
+   "model": "S521",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-s561",
+   "brand": "Ibanez",
+   "model": "S561",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-s670qm",
+   "brand": "Ibanez",
+   "model": "S670QM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-s770",
+   "brand": "Ibanez",
+   "model": "S770",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-sml721",
+   "brand": "Ibanez",
+   "model": "SML721",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-ibanez-sml721",
+   "brand": "Ibanez",
+   "model": "SML721",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ibanez-xpt420dx",
+   "brand": "Ibanez",
+   "model": "XPT420DX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-jackson-js-series-dinky-arch-top-js32-dka",
+   "brand": "Jackson",
+   "model": "JS Series Dinky® Arch Top JS32 DKA",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (jackson-js32-dinky)"
+  },
+  {
+   "id": "lineup-kiesel-a2",
+   "brand": "Kiesel",
+   "model": "A2",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-a2-neck-through",
+   "brand": "Kiesel",
+   "model": "A2 Neck-Through",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-a2-neck-through",
+   "brand": "Kiesel",
+   "model": "A2 Neck-Through",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-al-joseph-signature",
+   "brand": "Kiesel",
+   "model": "Al Joseph Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-allan-holdsworth-signature",
+   "brand": "Kiesel",
+   "model": "Allan Holdsworth Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-antares",
+   "brand": "Kiesel",
+   "model": "Antares",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-antares",
+   "brand": "Kiesel",
+   "model": "Antares",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-aries-bolt-on",
+   "brand": "Kiesel",
+   "model": "Aries Bolt-On",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-aries-neck-through",
+   "brand": "Kiesel",
+   "model": "Aries Neck-Through",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-aries-neck-through",
+   "brand": "Kiesel",
+   "model": "Aries Neck-Through",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-crescent",
+   "brand": "Kiesel",
+   "model": "Crescent",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-cs6",
+   "brand": "Kiesel",
+   "model": "CS6",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-david-maxim-dana",
+   "brand": "Kiesel",
+   "model": "David Maxim Dana",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-dc",
+   "brand": "Kiesel",
+   "model": "DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-dino-cazares-signature",
+   "brand": "Kiesel",
+   "model": "Dino Cazares Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-eric-gales-signature",
+   "brand": "Kiesel",
+   "model": "Eric Gales Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-frank-gambale-1-signature",
+   "brand": "Kiesel",
+   "model": "Frank Gambale 1 Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-greg-howe-signature",
+   "brand": "Kiesel",
+   "model": "Greg Howe Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-hyperdrive",
+   "brand": "Kiesel",
+   "model": "Hyperdrive",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-josh-meader-signature",
+   "brand": "Kiesel",
+   "model": "Josh Meader Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-k-series",
+   "brand": "Kiesel",
+   "model": "K-Series",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-kira",
+   "brand": "Kiesel",
+   "model": "Kira",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-kyber",
+   "brand": "Kiesel",
+   "model": "Kyber",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-kyber-headless",
+   "brand": "Kiesel",
+   "model": "Kyber Headless",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-kyber-headless",
+   "brand": "Kiesel",
+   "model": "Kyber Headless",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-lightspeed",
+   "brand": "Kiesel",
+   "model": "Lightspeed",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-mark-66",
+   "brand": "Kiesel",
+   "model": "Mark 66",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-neo-om",
+   "brand": "Kiesel",
+   "model": "Neo OM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-o2",
+   "brand": "Kiesel",
+   "model": "O2",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-paul-masvidal-masvidalien-miii",
+   "brand": "Kiesel",
+   "model": "Paul Masvidal Masvidalien MIII",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-paul-masvidal-masvidalien-miii",
+   "brand": "Kiesel",
+   "model": "Paul Masvidal Masvidalien MIII",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-retro-solo",
+   "brand": "Kiesel",
+   "model": "Retro Solo",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-scott-carstairs-signature-2",
+   "brand": "Kiesel",
+   "model": "Scott Carstairs Signature 2",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-solo",
+   "brand": "Kiesel",
+   "model": "Solo",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-solo",
+   "brand": "Kiesel",
+   "model": "Solo",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-sophie-lloyd-signature",
+   "brand": "Kiesel",
+   "model": "Sophie Lloyd Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-stef-carpenter-camo",
+   "brand": "Kiesel",
+   "model": "Stef Carpenter Camo",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-tim-miller-signature",
+   "brand": "Kiesel",
+   "model": "Tim Miller Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-vader-neck-through",
+   "brand": "Kiesel",
+   "model": "Vader Neck-Through",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-vader-neck-through",
+   "brand": "Kiesel",
+   "model": "Vader Neck-Through",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-kiesel-will-swan-signature",
+   "brand": "Kiesel",
+   "model": "Will Swan Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-kiesel-z2",
+   "brand": "Kiesel",
+   "model": "Z2",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lag-bluewave-1",
+   "brand": "LAG",
+   "model": "Bluewave 1",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-bluewave-2",
+   "brand": "LAG",
+   "model": "Bluewave 2",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-escapade",
+   "brand": "LAG",
+   "model": "Escapade",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-hyvibe-10",
+   "brand": "LAG",
+   "model": "Hyvibe 10",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-hyvibe-30",
+   "brand": "LAG",
+   "model": "Hyvibe 30",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-hyvibe-50",
+   "brand": "LAG",
+   "model": "Hyvibe 50",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-sauvage",
+   "brand": "LAG",
+   "model": "Sauvage",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-tramontane-118",
+   "brand": "LAG",
+   "model": "Tramontane 118",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-tramontane-218",
+   "brand": "LAG",
+   "model": "Tramontane 218",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-tramontane-70",
+   "brand": "LAG",
+   "model": "Tramontane 70",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-tramontane-88",
+   "brand": "LAG",
+   "model": "Tramontane 88",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-tramontane-98",
+   "brand": "LAG",
+   "model": "Tramontane 98",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lag-tramontane-special",
+   "brand": "LAG",
+   "model": "Tramontane Special",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-32-se-stage-edition",
+   "brand": "Lowden",
+   "model": "32-SE Stage Edition",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-32-se-stage-edition",
+   "brand": "Lowden",
+   "model": "32-SE Stage Edition",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-ancient-bog-oak",
+   "brand": "Lowden",
+   "model": "35 Series Ancient Bog Oak",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-cocobolo",
+   "brand": "Lowden",
+   "model": "35 Series Cocobolo",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-cocobolo",
+   "brand": "Lowden",
+   "model": "35 Series Cocobolo",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-east-indian-rosewood",
+   "brand": "Lowden",
+   "model": "35 Series East Indian Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-east-indian-rosewood",
+   "brand": "Lowden",
+   "model": "35 Series East Indian Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-ebony",
+   "brand": "Lowden",
+   "model": "35 Series Ebony",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-ebony",
+   "brand": "Lowden",
+   "model": "35 Series Ebony",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-guatemalan-rosewood",
+   "brand": "Lowden",
+   "model": "35 Series Guatemalan Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-guatemalan-rosewood",
+   "brand": "Lowden",
+   "model": "35 Series Guatemalan Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-koa",
+   "brand": "Lowden",
+   "model": "35 Series Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-koa",
+   "brand": "Lowden",
+   "model": "35 Series Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-mahogany",
+   "brand": "Lowden",
+   "model": "35 Series Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-mahogany",
+   "brand": "Lowden",
+   "model": "35 Series Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-35-series-walnut",
+   "brand": "Lowden",
+   "model": "35 Series Walnut",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-35-series-walnut",
+   "brand": "Lowden",
+   "model": "35 Series Walnut",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-african-blackwood",
+   "brand": "Lowden",
+   "model": "50 Series African Blackwood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-african-blackwood",
+   "brand": "Lowden",
+   "model": "50 Series African Blackwood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-ancient-bog-oak",
+   "brand": "Lowden",
+   "model": "50 Series Ancient Bog Oak",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-ancient-bog-oak",
+   "brand": "Lowden",
+   "model": "50 Series Ancient Bog Oak",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-brazilian-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Brazilian Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-brazilian-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Brazilian Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-cocobolo",
+   "brand": "Lowden",
+   "model": "50 Series Cocobolo",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-cocobolo",
+   "brand": "Lowden",
+   "model": "50 Series Cocobolo",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-east-indian-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series East Indian Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-east-indian-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series East Indian Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-guatemalan-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Guatemalan Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-guatemalan-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Guatemalan Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-honduran-mahogany",
+   "brand": "Lowden",
+   "model": "50 Series Honduran Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-honduran-mahogany",
+   "brand": "Lowden",
+   "model": "50 Series Honduran Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-honduran-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Honduran Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-honduran-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Honduran Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-jazz",
+   "brand": "Lowden",
+   "model": "50 Series Jazz",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-jazz",
+   "brand": "Lowden",
+   "model": "50 Series Jazz",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-koa",
+   "brand": "Lowden",
+   "model": "50 Series Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-koa",
+   "brand": "Lowden",
+   "model": "50 Series Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-macassar-ebony",
+   "brand": "Lowden",
+   "model": "50 Series Macassar Ebony",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-macassar-ebony",
+   "brand": "Lowden",
+   "model": "50 Series Macassar Ebony",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-madagascan-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Madagascan Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-madagascan-rosewood",
+   "brand": "Lowden",
+   "model": "50 Series Madagascan Rosewood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-tasmanian-blackwood",
+   "brand": "Lowden",
+   "model": "50 Series Tasmanian Blackwood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-tasmanian-blackwood",
+   "brand": "Lowden",
+   "model": "50 Series Tasmanian Blackwood",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-50-series-walnut",
+   "brand": "Lowden",
+   "model": "50 Series Walnut",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-50-series-walnut",
+   "brand": "Lowden",
+   "model": "50 Series Walnut",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-f-10",
+   "brand": "Lowden",
+   "model": "F-10",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-f-10",
+   "brand": "Lowden",
+   "model": "F-10",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-f-12",
+   "brand": "Lowden",
+   "model": "F-12",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-f-12",
+   "brand": "Lowden",
+   "model": "F-12",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-gl-10",
+   "brand": "Lowden",
+   "model": "GL-10",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-gl-10",
+   "brand": "Lowden",
+   "model": "GL-10",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-gl-j",
+   "brand": "Lowden",
+   "model": "GL-J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-gl-j",
+   "brand": "Lowden",
+   "model": "GL-J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-model-20",
+   "brand": "Lowden",
+   "model": "Model 20",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-model-22",
+   "brand": "Lowden",
+   "model": "Model 22",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-model-23",
+   "brand": "Lowden",
+   "model": "Model 23",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-model-25",
+   "brand": "Lowden",
+   "model": "Model 25",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-model-32",
+   "brand": "Lowden",
+   "model": "Model 32",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-s-25j",
+   "brand": "Lowden",
+   "model": "S-25J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-s-25j",
+   "brand": "Lowden",
+   "model": "S-25J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-s-32j",
+   "brand": "Lowden",
+   "model": "S-32J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-s-32j",
+   "brand": "Lowden",
+   "model": "S-32J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-s-35j",
+   "brand": "Lowden",
+   "model": "S-35J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-s-35j",
+   "brand": "Lowden",
+   "model": "S-35J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-lowden-wl-35j",
+   "brand": "Lowden",
+   "model": "WL-35J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-lowden-wl-35j",
+   "brand": "Lowden",
+   "model": "WL-35J",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ltd-aw-xj7-baritone-evertune",
+   "brand": "LTD",
+   "model": "AW-XJ7 BARITONE EVERTUNE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ltd-ec-01ft",
+   "brand": "LTD",
+   "model": "EC-01FT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ltd-ec-200dx",
+   "brand": "LTD",
+   "model": "EC-200DX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ltd-m-1007-baritone-evertune",
+   "brand": "LTD",
+   "model": "M-1007 BARITONE EVERTUNE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ltd-m-201ht-baritone",
+   "brand": "LTD",
+   "model": "M-201HT BARITONE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ltd-sc-608-baritone",
+   "brand": "LTD",
+   "model": "SC-608 BARITONE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-manson-gc-1-graham-coxon",
+   "brand": "Manson",
+   "model": "GC-1 Graham Coxon",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-gc-3-graham-coxon",
+   "brand": "Manson",
+   "model": "GC-3 Graham Coxon",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-manson-md-3-mikey-demus",
+   "brand": "Manson",
+   "model": "MD-3 Mikey Demus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-md-3-mikey-demus",
+   "brand": "Manson",
+   "model": "MD-3 Mikey Demus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-manson-origin-ma",
+   "brand": "Manson",
+   "model": "Origin MA",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-oryx-gt-edition",
+   "brand": "Manson",
+   "model": "Oryx GT Edition",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-oryx-rhythm-machine",
+   "brand": "Manson",
+   "model": "Oryx Rhythm Machine",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-oryx-vi",
+   "brand": "Manson",
+   "model": "Oryx VI",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-oryx-vi-nebula-gt",
+   "brand": "Manson",
+   "model": "Oryx VI Nebula GT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-oryx-vii",
+   "brand": "Manson",
+   "model": "Oryx VII",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-oryx-vii",
+   "brand": "Manson",
+   "model": "Oryx VII",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-manson-standard-mb-1-sufu",
+   "brand": "Manson",
+   "model": "Standard MB-1 SuFu",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-manson-verona-mb",
+   "brand": "Manson",
+   "model": "Verona MB",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-martin-000-jr-e-sapele",
+   "brand": "Martin",
+   "model": "000 Jr E Sapele",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-10e-retro",
+   "brand": "Martin",
+   "model": "000-10E Retro",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-10e-shawn-mendes",
+   "brand": "Martin",
+   "model": "000-10E Shawn Mendes",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-12e-retro",
+   "brand": "Martin",
+   "model": "000-12E Retro",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-17",
+   "brand": "Martin",
+   "model": "000-17",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-18",
+   "brand": "Martin",
+   "model": "000-18",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-28",
+   "brand": "Martin",
+   "model": "000-28",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-42",
+   "brand": "Martin",
+   "model": "000-42",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-x2e",
+   "brand": "Martin",
+   "model": "000-X2E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000-x2e-brazilian-burst-special",
+   "brand": "Martin",
+   "model": "000-X2E Brazilian Burst Special",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-000c-jr-e",
+   "brand": "Martin",
+   "model": "000C Jr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-d-jr-e",
+   "brand": "Martin",
+   "model": "D Jr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-d-jr-e-streetlegend-burst",
+   "brand": "Martin",
+   "model": "D Jr E StreetLegend Burst",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-d-jr-e-streetmaster",
+   "brand": "Martin",
+   "model": "D Jr E StreetMaster",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-gpc-x1e",
+   "brand": "Martin",
+   "model": "GPC-X1E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-gpc-x2e",
+   "brand": "Martin",
+   "model": "GPC-X2E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-grand-j-28e-dn",
+   "brand": "Martin",
+   "model": "Grand J-28E DN",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-m-28",
+   "brand": "Martin",
+   "model": "M-28",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-om-13e-john-mayer",
+   "brand": "Martin",
+   "model": "OM-13E John Mayer",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-om-28",
+   "brand": "Martin",
+   "model": "OM-28",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-om-28e",
+   "brand": "Martin",
+   "model": "OM-28E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-om-42",
+   "brand": "Martin",
+   "model": "OM-42",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-om-45",
+   "brand": "Martin",
+   "model": "OM-45",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-sc-10e-modern",
+   "brand": "Martin",
+   "model": "SC-10E Modern",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-sc-13e-modern",
+   "brand": "Martin",
+   "model": "SC-13E Modern",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-sc-18e",
+   "brand": "Martin",
+   "model": "SC-18E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-sc-28e",
+   "brand": "Martin",
+   "model": "SC-28E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-super-d-18",
+   "brand": "Martin",
+   "model": "Super D-18",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-martin-super-hd-28",
+   "brand": "Martin",
+   "model": "Super HD-28",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-austen-retro-live-12-string",
+   "brand": "Orangewood",
+   "model": "Austen Retro Live 12-String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-ava-jr",
+   "brand": "Orangewood",
+   "model": "Ava Jr.",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-ava-jr-live",
+   "brand": "Orangewood",
+   "model": "Ava Jr. Live",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-ava-nylon-string",
+   "brand": "Orangewood",
+   "model": "Ava Nylon-String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-dylan-retro-live",
+   "brand": "Orangewood",
+   "model": "Dylan Retro Live",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-echo-live-12-string",
+   "brand": "Orangewood",
+   "model": "Echo Live 12-String",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-greta-retro-live-baritone",
+   "brand": "Orangewood",
+   "model": "Greta Retro Live Baritone",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-juniper-ii-live-baritone-rubber-bridge",
+   "brand": "Orangewood",
+   "model": "Juniper II Live Baritone Rubber Bridge",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-oliver-jr",
+   "brand": "Orangewood",
+   "model": "Oliver Jr.",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-oliver-jr-live",
+   "brand": "Orangewood",
+   "model": "Oliver Jr. Live",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-sierra-torrefied-spruce",
+   "brand": "Orangewood",
+   "model": "Sierra (Torrefied Spruce)",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-orangewood-sierra-live",
+   "brand": "Orangewood",
+   "model": "Sierra Live",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ovation-pro-series-viper-iv-1-g",
+   "brand": "Ovation",
+   "model": "Pro Series Viper IV-1-G",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-ovation-pro-series-viper-iv-dtd-g",
+   "brand": "Ovation",
+   "model": "Pro Series Viper IV-DTD-G",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-steinberger-gt-pro-deluxe-outfit",
+   "brand": "STEINBERGER",
+   "model": "GT-PRO Deluxe Outfit",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-steinberger-gt-pro-quilt-top-deluxe-outfit",
+   "brand": "STEINBERGER",
+   "model": "GT-PRO Quilt Top Deluxe Outfit",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-strictly-7-guitars-cobra-standard-7",
+   "brand": "Strictly 7 Guitars",
+   "model": "Cobra Standard 7",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-suhr-alt-t",
+   "brand": "Suhr",
+   "model": "Alt T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-jm",
+   "brand": "Suhr",
+   "model": "Classic JM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-jm-antique-funk",
+   "brand": "Suhr",
+   "model": "Classic JM Antique Funk",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-s",
+   "brand": "Suhr",
+   "model": "Classic S",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-s-antique",
+   "brand": "Suhr",
+   "model": "Classic S Antique",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (suhr-classic-s-antique)"
+  },
+  {
+   "id": "lineup-suhr-classic-s-antique",
+   "brand": "Suhr",
+   "model": "Classic S Antique",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-s-plus",
+   "brand": "Suhr",
+   "model": "Classic S Plus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-t",
+   "brand": "Suhr",
+   "model": "Classic T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-classic-t-antique",
+   "brand": "Suhr",
+   "model": "Classic T Antique",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-modern-antique-limited-edition",
+   "brand": "Suhr",
+   "model": "Modern Antique Limited Edition",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-modern-plus",
+   "brand": "Suhr",
+   "model": "Modern Plus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-oso",
+   "brand": "Suhr",
+   "model": "Oso",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-suhr-pete-thorn-signature",
+   "brand": "Suhr",
+   "model": "Pete Thorn Signature",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-suhr-standard-plus",
+   "brand": "Suhr",
+   "model": "Standard Plus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-takamine-dh90",
+   "brand": "Takamine",
+   "model": "DH90",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-dh90",
+   "brand": "Takamine",
+   "model": "DH90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-dh90",
+   "brand": "Takamine",
+   "model": "DH90",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-takamine-gd30",
+   "brand": "Takamine",
+   "model": "GD30",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-gd30",
+   "brand": "Takamine",
+   "model": "GD30",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-gd34ce",
+   "brand": "Takamine",
+   "model": "GD34CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-gd34ce",
+   "brand": "Takamine",
+   "model": "GD34CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-gf30ce",
+   "brand": "Takamine",
+   "model": "GF30CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-gf30ce",
+   "brand": "Takamine",
+   "model": "GF30CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-gn30ce",
+   "brand": "Takamine",
+   "model": "GN30CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-gn30ce",
+   "brand": "Takamine",
+   "model": "GN30CE",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p3dc",
+   "brand": "Takamine",
+   "model": "P3DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p3dc",
+   "brand": "Takamine",
+   "model": "P3DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p3ny",
+   "brand": "Takamine",
+   "model": "P3NY",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p3ny",
+   "brand": "Takamine",
+   "model": "P3NY",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p4dc",
+   "brand": "Takamine",
+   "model": "P4DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p4dc",
+   "brand": "Takamine",
+   "model": "P4DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p5dc",
+   "brand": "Takamine",
+   "model": "P5DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p5dc",
+   "brand": "Takamine",
+   "model": "P5DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p6n",
+   "brand": "Takamine",
+   "model": "P6N",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p6n",
+   "brand": "Takamine",
+   "model": "P6N",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p7dc",
+   "brand": "Takamine",
+   "model": "P7DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p7dc",
+   "brand": "Takamine",
+   "model": "P7DC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-takamine-p7nc",
+   "brand": "Takamine",
+   "model": "P7NC",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-takamine-p7nc",
+   "brand": "Takamine",
+   "model": "P7NC",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-110ce",
+   "brand": "Taylor",
+   "model": "110ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-112ce",
+   "brand": "Taylor",
+   "model": "112ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-117e",
+   "brand": "Taylor",
+   "model": "117e",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-150ce",
+   "brand": "Taylor",
+   "model": "150ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-210ce",
+   "brand": "Taylor",
+   "model": "210ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-212ce",
+   "brand": "Taylor",
+   "model": "212ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-214ce-african-ziricote-plus-special-edition",
+   "brand": "Taylor",
+   "model": "214ce African Ziricote Plus Special Edition",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-214ce-k",
+   "brand": "Taylor",
+   "model": "214ce-K",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-217e-blk-plus",
+   "brand": "Taylor",
+   "model": "217e-BLK Plus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-224ce-k-dlx",
+   "brand": "Taylor",
+   "model": "224ce-K DLX",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-254ce-plus",
+   "brand": "Taylor",
+   "model": "254ce Plus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-312ce",
+   "brand": "Taylor",
+   "model": "312ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-312ce",
+   "brand": "Taylor",
+   "model": "312ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-314ce",
+   "brand": "Taylor",
+   "model": "314ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-314ce",
+   "brand": "Taylor",
+   "model": "314ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-322ce",
+   "brand": "Taylor",
+   "model": "322ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-324ce",
+   "brand": "Taylor",
+   "model": "324ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-324ce",
+   "brand": "Taylor",
+   "model": "324ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-352ce",
+   "brand": "Taylor",
+   "model": "352ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-352ce",
+   "brand": "Taylor",
+   "model": "352ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-354ce",
+   "brand": "Taylor",
+   "model": "354ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-362ce",
+   "brand": "Taylor",
+   "model": "362ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-362ce",
+   "brand": "Taylor",
+   "model": "362ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-412ce",
+   "brand": "Taylor",
+   "model": "412ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-412ce",
+   "brand": "Taylor",
+   "model": "412ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-414ce",
+   "brand": "Taylor",
+   "model": "414ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-taylor-414ce",
+   "brand": "Taylor",
+   "model": "414ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-454ce",
+   "brand": "Taylor",
+   "model": "454ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-academy-10e",
+   "brand": "Taylor",
+   "model": "Academy 10e",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-academy-12e",
+   "brand": "Taylor",
+   "model": "Academy 12e",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-academy-12e-n",
+   "brand": "Taylor",
+   "model": "Academy 12e-N",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-academy-22e",
+   "brand": "Taylor",
+   "model": "Academy 22e",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-bt1e",
+   "brand": "Taylor",
+   "model": "BT1e",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-gs-mini-e-koa",
+   "brand": "Taylor",
+   "model": "GS Mini-e Koa",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-gs-mini-e-mahogany",
+   "brand": "Taylor",
+   "model": "GS Mini-e Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-gs-mini-e-rosewood-plus",
+   "brand": "Taylor",
+   "model": "GS Mini-e Rosewood Plus",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-next-generation-314ce",
+   "brand": "Taylor",
+   "model": "Next Generation 314ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-next-generation-322ce",
+   "brand": "Taylor",
+   "model": "Next Generation 322ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-next-generation-324ce",
+   "brand": "Taylor",
+   "model": "Next Generation 324ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-next-generation-412ce",
+   "brand": "Taylor",
+   "model": "Next Generation 412ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-next-generation-414ce",
+   "brand": "Taylor",
+   "model": "Next Generation 414ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-taylor-next-generation-454ce",
+   "brand": "Taylor",
+   "model": "Next Generation 454ce",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-tom-anderson-cobra-s",
+   "brand": "Tom Anderson",
+   "model": "Cobra S",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-cobra-s-special",
+   "brand": "Tom Anderson",
+   "model": "Cobra S Special",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-cobra-t",
+   "brand": "Tom Anderson",
+   "model": "Cobra T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-cobra-t-special",
+   "brand": "Tom Anderson",
+   "model": "Cobra T Special",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-drop-mongrel",
+   "brand": "Tom Anderson",
+   "model": "Drop Mongrel",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-drop-top",
+   "brand": "Tom Anderson",
+   "model": "Drop Top",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-drop-top-classic",
+   "brand": "Tom Anderson",
+   "model": "Drop Top Classic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-icon-classic",
+   "brand": "Tom Anderson",
+   "model": "Icon Classic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-mongrel",
+   "brand": "Tom Anderson",
+   "model": "Mongrel",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-pro-am",
+   "brand": "Tom Anderson",
+   "model": "Pro Am",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-pro-am-t",
+   "brand": "Tom Anderson",
+   "model": "Pro Am T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-pro-am-t-with-binding",
+   "brand": "Tom Anderson",
+   "model": "Pro Am T with Binding",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-t-classic",
+   "brand": "Tom Anderson",
+   "model": "T Classic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-t-icon",
+   "brand": "Tom Anderson",
+   "model": "T Icon",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-the-classic",
+   "brand": "Tom Anderson",
+   "model": "The Classic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-top-t",
+   "brand": "Tom Anderson",
+   "model": "Top T",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-tom-anderson-top-t-classic",
+   "brand": "Tom Anderson",
+   "model": "Top T Classic",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-washburn-btsc40sce-bella-tono-suprema-acoustic-electric-guitar",
+   "brand": "Washburn",
+   "model": "BTSC40SCE Bella Tono Suprema Acoustic-Electric Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-washburn-wa90cevsb-dreadnought-acoustic-electric-guitar",
+   "brand": "Washburn",
+   "model": "WA90CEVSB Dreadnought Acoustic Electric Guitar",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-yamaha-csf1m",
+   "brand": "Yamaha",
+   "model": "CSF1M",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-fg800",
+   "brand": "Yamaha",
+   "model": "FG800",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-fg850",
+   "brand": "Yamaha",
+   "model": "FG850",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-fs3",
+   "brand": "Yamaha",
+   "model": "FS3",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-fs800",
+   "brand": "Yamaha",
+   "model": "FS800",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-fs850",
+   "brand": "Yamaha",
+   "model": "FS850",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-fsx3",
+   "brand": "Yamaha",
+   "model": "FSX3",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-pac012",
+   "brand": "Yamaha",
+   "model": "PAC012",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-pac112vm",
+   "brand": "Yamaha",
+   "model": "PAC112VM",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-pac112vm",
+   "brand": "Yamaha",
+   "model": "PAC112VM",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-yamaha-pac212vfm",
+   "brand": "Yamaha",
+   "model": "PAC212VFM",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-slg200n",
+   "brand": "Yamaha",
+   "model": "SLG200N",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-yamaha-slg200nw",
+   "brand": "Yamaha",
+   "model": "SLG200NW",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-jr-lx-figured-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® Jr. LX Figured Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-jr-lx-figured-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® Jr. LX Figured Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-tennessean-hollow-body-with-string-thru-bigsby-and-nickel-hardware",
+   "brand": "Gretsch",
+   "model": "Tennessean® Hollow Body with String-Thru Bigsby® and Nickel Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-tennessean-hollow-body-with-string-thru-bigsby-and-nickel-hardware",
+   "brand": "Gretsch",
+   "model": "Tennessean® Hollow Body with String-Thru Bigsby® and Nickel Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-lx-figured-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® LX Figured Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-lx-figured-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® LX Figured Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-lx-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® LX Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-lx-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® LX Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-jr-lx-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® Jr. LX Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-broadkaster-jr-lx-center-block-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "Broadkaster® Jr. LX Center Block with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-cvt",
+   "brand": "Gretsch",
+   "model": "Streamliner™ CVT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-cvt",
+   "brand": "Gretsch",
+   "model": "Streamliner™ CVT",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-premier-jet",
+   "brand": "Gretsch",
+   "model": "Electromatic® Premier Jet®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-premier-jet",
+   "brand": "Gretsch",
+   "model": "Electromatic® Premier Jet®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-club-1-pickup",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® Club 1 Pickup",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-club-1-pickup",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® Club 1 Pickup",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-club",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® Club",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-club",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® Club",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-1-pickup",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® 1 Pickup",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-1-pickup",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® 1 Pickup",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g2420t-streamliner-hollow-body-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G2420T Streamliner™ Hollow Body with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g2420t-streamliner-hollow-body-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G2420T Streamliner™ Hollow Body with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g5420t-electromatic-classic-hollow-body-single-cut-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G5420T Electromatic® Classic Hollow Body Single-Cut with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g5420t-electromatic-classic-hollow-body-single-cut-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G5420T Electromatic® Classic Hollow Body Single-Cut with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g2420-streamliner-hollow-body-with-chromatic-ii-tailpiece",
+   "brand": "Gretsch",
+   "model": "G2420 Streamliner™ Hollow Body with Chromatic II Tailpiece",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g2420-streamliner-hollow-body-with-chromatic-ii-tailpiece",
+   "brand": "Gretsch",
+   "model": "G2420 Streamliner™ Hollow Body with Chromatic II Tailpiece",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g6136tg-players-edition-falcon-hollow-body-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G6136TG Players Edition Falcon™ Hollow Body with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g6136tg-players-edition-falcon-hollow-body-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G6136TG Players Edition Falcon™ Hollow Body with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g6122tg-players-edition-country-gentleman-hollow-body-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G6122TG Players Edition Country Gentleman® Hollow Body with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g6122tg-players-edition-country-gentleman-hollow-body-with-string-thru-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G6122TG Players Edition Country Gentleman® Hollow Body with String-Thru Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-jet-club-1-pickup",
+   "brand": "Gretsch",
+   "model": "Electromatic® Jet® Club 1 Pickup",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-jet-club-1-pickup",
+   "brand": "Gretsch",
+   "model": "Electromatic® Jet® Club 1 Pickup",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-jet-club",
+   "brand": "Gretsch",
+   "model": "Electromatic® Jet® Club",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-jet-club",
+   "brand": "Gretsch",
+   "model": "Electromatic® Jet® Club",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-jet",
+   "brand": "Gretsch",
+   "model": "Electromatic® Jet®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-jet",
+   "brand": "Gretsch",
+   "model": "Electromatic® Jet®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-cvt-double-cut-with-wraparound-tailpiece",
+   "brand": "Gretsch",
+   "model": "Electromatic® CVT Double-Cut with Wraparound Tailpiece",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-electromatic-cvt-double-cut-with-wraparound-tailpiece",
+   "brand": "Gretsch",
+   "model": "Electromatic® CVT Double-Cut with Wraparound Tailpiece",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g2622t-streamliner-center-block-double-cut-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G2622T Streamliner™ Center Block Double-Cut with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g2622t-streamliner-center-block-double-cut-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G2622T Streamliner™ Center Block Double-Cut with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g2622-streamliner-center-block-double-cut-with-v-stoptail",
+   "brand": "Gretsch",
+   "model": "G2622 Streamliner™ Center Block Double-Cut with V-Stoptail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g2622-streamliner-center-block-double-cut-with-v-stoptail",
+   "brand": "Gretsch",
+   "model": "G2622 Streamliner™ Center Block Double-Cut with V-Stoptail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-club-single-cut-with-wraparound",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® Club Single-Cut with Wraparound",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-streamliner-jet-club-single-cut-with-wraparound",
+   "brand": "Gretsch",
+   "model": "Streamliner™ Jet® Club Single-Cut with Wraparound",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g2655-streamliner-center-block-jr-double-cut-with-v-stoptail",
+   "brand": "Gretsch",
+   "model": "G2655 Streamliner™ Center Block Jr. Double-Cut with V-Stoptail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g2655-streamliner-center-block-jr-double-cut-with-v-stoptail",
+   "brand": "Gretsch",
+   "model": "G2655 Streamliner™ Center Block Jr. Double-Cut with V-Stoptail",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g5655tg-electromatic-center-block-jr-single-cut-with-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G5655TG Electromatic® Center Block Jr. Single-Cut with Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g5655tg-electromatic-center-block-jr-single-cut-with-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G5655TG Electromatic® Center Block Jr. Single-Cut with Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g2604t-streamliner-rally-ii-center-block-double-cut-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G2604T Streamliner™ Rally II Center Block Double-Cut with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g2604t-streamliner-rally-ii-center-block-double-cut-with-bigsby",
+   "brand": "Gretsch",
+   "model": "G2604T Streamliner™ Rally II Center Block Double-Cut with Bigsby®",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-gretsch-g6228tg-players-edition-jet-bt-with-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G6228TG Players Edition Jet® BT with Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-gretsch-g6228tg-players-edition-jet-bt-with-bigsby-and-gold-hardware",
+   "brand": "Gretsch",
+   "model": "G6228TG Players Edition Jet® BT with Bigsby® and Gold Hardware",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-ht-e-mahogany-with-poplar-burl",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh Ht E Mahogany With Poplar Burl",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-ht-e-mahogany-with-poplar-burl",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh Ht E Mahogany With Poplar Burl",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-2pt-eb",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh 2Pt Eb",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-2pt-eb",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh 2Pt Eb",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hss-fr-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hss Fr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hss-fr-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hss Fr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hsh-2pt-cm-mahogany",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hsh 2Pt Cm Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hsh-2pt-cm-mahogany",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hsh 2Pt Cm Mahogany",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hsh-2pt-cm",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hsh 2Pt Cm",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hsh-2pt-cm",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hsh 2Pt Cm",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-ht-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh Ht E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-ht-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh Ht E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-2pt-cm-qm",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh 2Pt Cm Qm",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-dk24-hh-2pt-cm-qm",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod Dk24 Hh 2Pt Cm Qm",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hss-fr-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hss Fr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hss-fr-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hss Fr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hh-ht-mpl",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hh Ht Mpl",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hh-ht-mpl",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hh Ht Mpl",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hh-fr-rw",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hh Fr Rw",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hh-fr-rw",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hh Fr Rw",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hss-fr-m",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hss Fr M",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hss-fr-m",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hss Fr M",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hh-fr-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hh Fr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-1-hh-fr-e",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 1 Hh Fr E",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-san-dimas-style-1-hh-fr-rw",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod San Dimas Style 1 Hh Fr Rw",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-san-dimas-style-1-hh-fr-rw",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod San Dimas Style 1 Hh Fr Rw",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-2-24-hh-2pt-cm-ash",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 2 24 Hh 2Pt Cm Ash",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-2-24-hh-2pt-cm-ash",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 2 24 Hh 2Pt Cm Ash",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-2-24-hh-ht-cm",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 2 24 Hh Ht Cm",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-charvel-charvel-pro-mod-so-cal-style-2-24-hh-ht-cm",
+   "brand": "Charvel",
+   "model": "Charvel Pro Mod So Cal Style 2 24 Hh Ht Cm",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "lineup-schecter-omen-extreme-6",
+   "brand": "Schecter",
+   "model": "Omen Extreme-6",
+   "file": "guitars.official.lineup.json",
+   "severity": "warn",
+   "problem": "같은 브랜드+모델 중복 (schecter-omen-extreme-6)"
+  },
+  {
+   "id": "lineup-schecter-omen-extreme-6",
+   "brand": "Schecter",
+   "model": "Omen Extreme-6",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "lineup-schecter-omen-extreme-6",
+   "brand": "Schecter",
+   "model": "Omen Extreme-6",
+   "file": "guitars.official.lineup.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  }
+ ]
+}

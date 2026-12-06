@@ -1,0 +1,74 @@
+{
+ "jackson": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "parent": "Fender",
+  "note": "Jackson 과 Charvel 은 별개 브랜드이며 둘 다 Fender 소유"
+ },
+ "guild": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "parent": "Cordoba",
+  "note": "2014년 Fender 에서 Cordoba Music Group 으로 매각 (이후 Yamaha 인수)"
+ },
+ "ovation": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "parent": null,
+  "note": "Fender 소유는 과거 한때이며 이후 소유 이력은 자료마다 달라 상위 브랜드를 비움"
+ },
+ "sigma": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "parent": "Martin",
+  "note": "C.F. Martin 의 하위 브랜드"
+ },
+ "사이어": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "nameEn": "Sire",
+  "parent": null,
+  "note": "한국에서 출발한 별도 브랜드(Sire). 기존에 Dame 하위로 표기되어 있었으나 독립 브랜드로 취급"
+ },
+ "비욘드": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "parent": "Freebird",
+  "note": "Freebird 의 자체 브랜드 (이전 이름 Hohn)"
+ },
+ "브리티시": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "namuUrl": null,
+  "note": "기존 나무위키 링크가 다른 문서(위키위키 기업)를 가리켜 제거"
+ },
+ "코로나": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "namuUrl": null,
+  "note": "기존 나무위키 링크가 스쿨뮤직 문서를 가리켜 제거"
+ },
+ "플러피-relic-custom-shop": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "nameKo": "플러피",
+  "nameEn": "Fluffy",
+  "note": "표기에 섞여 있던 'Relic Custom shop' 설명을 분리"
+ },
+ "eminence": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "nameKo": "에미넨스"
+ },
+ "볼캔": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "status": "defunct",
+  "note": "나무위키에 폐업으로 표기"
+ },
+ "고퍼우드": {
+  "source": "market-research",
+  "checkedAt": "2026-11-27",
+  "nameEn": "Gopherwood"
+ }
+}

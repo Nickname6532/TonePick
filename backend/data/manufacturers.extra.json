@@ -1,0 +1,585 @@
+[
+ {
+  "id": "gilmour-guitars",
+  "nameEn": "Gilmour Guitars",
+  "nameKo": "길모어",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "http://www.gilmourguitars.com",
+  "evidence": [
+   "https://namu.wiki/w/길모어(기타)",
+   "https://www.inewspeople.co.kr/news/articleView.html?idxno=31694",
+   "https://nafiriguitar.com/collections/gilmour-guitars",
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Electric guitars/basses, custom shop and semi-custom (Paju, Gyeonggi), brand since ~2000-2001",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "edge",
+  "nameEn": "Edge",
+  "nameKo": "엣지기타",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80",
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Custom modern-style electric guitars (custom-order workshop)",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "mutzil-lab",
+  "nameEn": "Mutzil Lab",
+  "nameKo": "뮤질랩",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://www.guitar-list.com/node/45257"
+  ],
+  "note": "Electric guitars with traditional Korean lacquer (옻칠) finish, est. 2018",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "maroo-guitar",
+  "nameEn": "Maroo Guitar",
+  "nameKo": "마루기타",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "http://www.marooguitar.com/shop/eng/index.html",
+  "evidence": [
+   "http://www.marooguitar.com/shop/eng/index.html"
+  ],
+  "note": "Handmade classical and acoustic steel guitars, single luthier shop in Seoul",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "nowide",
+  "nameEn": "Nowide",
+  "nameKo": "나우이드",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13",
+   "https://gall.dcinside.com/mgallery/board/view/?id=electricguitar&no=50299"
+  ],
+  "note": "Custom electric guitar workshop (name transliteration unverified)",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "marvin",
+  "nameEn": "Marvin",
+  "nameKo": "마빈",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Low-price custom electric guitars (factory-outsourced per community view)",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "moog-guitar",
+  "nameEn": "Moog Guitar",
+  "nameKo": "무그기타",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Custom guitar workshop",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "shinil-akgi",
+  "nameEn": "Shinil Akgi",
+  "nameKo": "신일악기",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13",
+   "https://gall.dcinside.com/mgallery/board/view/?id=electricguitar&no=50299"
+  ],
+  "note": "Budget replica-style custom electric guitars",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "craft-house",
+  "nameEn": "Craft House",
+  "nameKo": "크래프트하우스",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13",
+   "https://gall.dcinside.com/mgallery/board/view/?id=electricguitar&no=50299"
+  ],
+  "note": "Low-cost custom guitar builds",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "혼기타",
+  "nameEn": "",
+  "nameKo": "혼기타",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Custom guitar workshop",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "테이강",
+  "nameEn": "",
+  "nameKo": "테이강",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Custom guitar workshop",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "베스트파츠",
+  "nameEn": "",
+  "nameKo": "베스트파츠",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://gall.dcinside.com/mini/board/view/?id=customguitar&no=13"
+  ],
+  "note": "Parts/custom guitar shop",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "mark-james",
+  "nameEn": "Mark James",
+  "nameKo": "마크 제임스",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean electric guitar brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "plug",
+  "nameEn": "Plug",
+  "nameKo": "플러그",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "sean",
+  "nameEn": "Sean",
+  "nameKo": "션",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "seek-music",
+  "nameEn": "Seek Music",
+  "nameKo": "시크뮤직",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "slater",
+  "nameEn": "Slater",
+  "nameKo": "슬레이터",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "sole",
+  "nameEn": "Sole",
+  "nameKo": "솔",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "xenon",
+  "nameEn": "Xenon",
+  "nameKo": "제논",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Korean brand per Namuwiki list",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "paul-geppetto",
+  "nameEn": "Paul Geppetto",
+  "nameKo": "폴 제페토",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "http://www.paulgeppetto.com/",
+  "evidence": [
+   "https://namu.wiki/w/%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD%20%EA%B8%B0%ED%83%80"
+  ],
+  "note": "Guitar brand by a Korean rock guitarist; DEFUNCT (site no longer in service per Namuwiki)",
+  "status": "defunct",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "jeonseol-guitar",
+  "nameEn": "Jeonseol Guitar",
+  "nameKo": "전설기타",
+  "origin": "domestic",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://guitarpro.quv.kr/20",
+  "evidence": [
+   "https://guitarpro.quv.kr/20"
+  ],
+  "note": "Custom electric guitar orders, repairs, mods, lessons; since 2006",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "schecter",
+  "nameEn": "Schecter",
+  "nameKo": "쉑터",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://www.schecterguitars.com/",
+  "evidence": [
+   "https://www.youtube.com/watch?v=9yv9H8iYqnU",
+   "https://www.youtube.com/watch?v=MATRWf0dmyo",
+   "https://www.youtube.com/watch?v=QrQP-J0SG5g",
+   "https://thewiki.kr/w/쉑터"
+  ],
+  "note": "Electric guitars and basses, metal/hard-rock oriented, acoustics",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "harley-benton",
+  "nameEn": "Harley Benton",
+  "nameKo": "하클리벤튼",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://harleybenton.com/",
+  "evidence": [
+   "https://www.youtube.com/watch?v=yrrgASSmZkI",
+   "https://www.youtube.com/watch?v=IXopjHBljNQ",
+   "https://musicradar.com/news/best-harley-benton-guitars"
+  ],
+  "note": "Very low-priced electric/acoustic guitars, basses, amps",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "aria-pro-ii",
+  "nameEn": "Aria Pro II",
+  "nameKo": "아리아 프로 투",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": null,
+  "evidence": [
+   "https://www.youtube.com/watch?v=IvjAkIg8FZ4",
+   "https://www.youtube.com/watch?v=5ufHoao5qOw",
+   "https://www.youtube.com/watch?v=KzWBQkZQLu8",
+   "https://www.youtube.com/watch?v=4vqGw5I0OQY"
+  ],
+  "note": "Electric guitars and basses (Strat/Tele/LP/superstrat style), acoustics",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "cordoba",
+  "nameEn": "Cordoba",
+  "nameKo": "코르도바",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://www.cordobaguitars.com/",
+  "evidence": [
+   "https://www.youtube.com/watch?v=i4FPLqsri_0",
+   "https://www.youtube.com/watch?v=bEZauxflnA4",
+   "https://www.youtube.com/watch?v=i8qLI3P4LIM",
+   "https://www.youtube.com/watch?v=pIDhIaP24HM"
+  ],
+  "note": "Nylon-string classical/flamenco guitars, ukuleles, Stage electric-nylon",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "rickenbacker",
+  "nameEn": "Rickenbacker",
+  "nameKo": "리켄배커",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://www.rickenbacker.com/",
+  "evidence": [
+   "https://www.youtube.com/watch?v=gAk_fwpvRXg",
+   "https://www.rickenbacker.com/"
+  ],
+  "note": "330/360/620 series electrics, 12-string, basses",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "furch",
+  "nameEn": "Furch",
+  "nameKo": "푸르치",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://www.furchguitars.com/",
+  "evidence": [
+   "https://www.youtube.com/watch?v=GZQmT1GCaM8",
+   "https://www.youtube.com/watch?v=YEwbGho7CkY",
+   "https://www.youtube.com/watch?v=TppmQ5SyM_A"
+  ],
+  "note": "Mid-high acoustic guitars",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "tokai",
+  "nameEn": "Tokai",
+  "nameKo": "토카이",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://www.youtube.com/watch?v=f1ukCc9Mbj8"
+  ],
+  "note": "Vintage-style LP/Strat/Tele copies and originals",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "bacchus",
+  "nameEn": "Bacchus",
+  "nameKo": "바커스",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://www.youtube.com/watch?v=L_TTRhO-hmo"
+  ],
+  "note": "Fender/Gibson-style electrics, mid price",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "seagull",
+  "nameEn": "Seagull",
+  "nameKo": "시걸",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://www.seagullguitars.com/",
+  "evidence": [
+   "https://www.youtube.com/watch?v=fYdeD9ff1vg",
+   "https://www.youtube.com/watch?v=gH3TnreZxCw"
+  ],
+  "note": "Acoustic guitars (S6 line)",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "hagstrom",
+  "nameEn": "Hagstrom",
+  "nameKo": "헤그스트롬",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://hagstromguitars.com/",
+  "evidence": [
+   "https://hagstromguitars.com/"
+  ],
+  "note": "Viking/Swede/Ultra Max electric guitars",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "legator",
+  "nameEn": "Legator",
+  "nameKo": "",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://www.legatorguitars.com/",
+  "evidence": [
+   "https://www.legatorguitars.com/products.json?limit=60"
+  ],
+  "note": "Multiscale and extended-range metal guitars",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "ormsby",
+  "nameEn": "Ormsby",
+  "nameKo": "",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "low",
+  "officialSite": null,
+  "evidence": [
+   "https://www.youtube.com/playlist?list=PL5Zaz1zYViRy8RciUbZTSOdQ22qLs-d7H"
+  ],
+  "note": "Multiscale metal guitars",
+  "status": "active",
+  "checkedAt": "2026-11-27"
+ }
+]
