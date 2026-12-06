@@ -1,12 +1,15 @@
 package tonepick;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /** 외부 라이브러리 없이 쓰는 최소 JSON 파서/직렬화기. */
 final class Json {
+    private static final int MAX_DEPTH = 128;
+
     private final String s;
     private int i;
 
@@ -15,7 +18,9 @@ final class Json {
     }
 
     static Object parse(String text) {
+        if (text == null) throw new IllegalArgumentException("JSON input is null");
         Json p = new Json(text);
+        if (p.i < p.s.length() && p.s.charAt(p.i) == '\uFEFF') p.i++;
         p.ws();
         Object v = p.value(0);
         p.ws();
@@ -32,7 +37,7 @@ final class Json {
     }
 
     private Object value(int depth) {
-        if (depth > 64) throw err("too deep");
+        if (depth > MAX_DEPTH) throw err("too deep");
         if (i >= s.length()) throw err("unexpected end");
         char c = s.charAt(i);
         switch (c) {
@@ -54,10 +59,45 @@ final class Json {
 
     private Object number() {
         int st = i;
-        while (i < s.length() && "+-0123456789.eE".indexOf(s.charAt(i)) >= 0) i++;
-        if (st == i) throw err("unexpected character");
+        if (i < s.length() && s.charAt(i) == '-') i++;
+        if (i >= s.length()) throw err("bad number");
+        char c = s.charAt(i);
+        if (c == '0') {
+            i++;
+        } else if (c >= '1' && c <= '9') {
+            i++;
+            while (i < s.length() && s.charAt(i) >= '0' && s.charAt(i) <= '9') i++;
+        } else {
+            throw err("unexpected character");
+        }
+        boolean isFloat = false;
+        if (i < s.length() && s.charAt(i) == '.') {
+            isFloat = true;
+            i++;
+            int fracStart = i;
+            while (i < s.length() && s.charAt(i) >= '0' && s.charAt(i) <= '9') i++;
+            if (i == fracStart) throw err("bad number");
+        }
+        if (i < s.length() && (s.charAt(i) == 'e' || s.charAt(i) == 'E')) {
+            isFloat = true;
+            i++;
+            if (i < s.length() && (s.charAt(i) == '+' || s.charAt(i) == '-')) i++;
+            int expStart = i;
+            while (i < s.length() && s.charAt(i) >= '0' && s.charAt(i) <= '9') i++;
+            if (i == expStart) throw err("bad number");
+        }
+        String raw = s.substring(st, i);
+        if (!isFloat) {
+            try {
+                return Long.parseLong(raw);
+            } catch (NumberFormatException ignored) {
+                // Fall through to Double for integers larger than signed 64-bit.
+            }
+        }
         try {
-            return Double.parseDouble(s.substring(st, i));
+            double d = Double.parseDouble(raw);
+            if (!Double.isFinite(d)) throw err("number out of range");
+            return d;
         } catch (NumberFormatException e) {
             throw err("bad number");
         }
@@ -69,31 +109,42 @@ final class Json {
         while (i < s.length()) {
             char c = s.charAt(i++);
             if (c == '"') return b.toString();
+            if (c < 0x20) throw err("unescaped control character");
             if (c == '\\') {
                 if (i >= s.length()) break;
                 char e = s.charAt(i++);
                 switch (e) {
+                    case '"': b.append('"'); break;
+                    case '\\': b.append('\\'); break;
+                    case '/': b.append('/'); break;
                     case 'n': b.append('\n'); break;
                     case 't': b.append('\t'); break;
                     case 'r': b.append('\r'); break;
                     case 'b': b.append('\b'); break;
                     case 'f': b.append('\f'); break;
-                    case 'u':
-                        if (i + 4 > s.length()) throw err("bad unicode escape");
-                        try {
-                            b.append((char) Integer.parseInt(s.substring(i, i + 4), 16));
-                        } catch (NumberFormatException ex) {
-                            throw err("bad unicode escape");
-                        }
-                        i += 4;
-                        break;
-                    default: b.append(e);
+                    case 'u': b.append(parseHex4()); break;
+                    default: throw err("bad escape");
                 }
             } else {
                 b.append(c);
             }
         }
         throw err("unterminated string");
+    }
+
+    private char parseHex4() {
+        if (i + 4 > s.length()) throw err("bad unicode escape");
+        int code = 0;
+        for (int k = 0; k < 4; k++) {
+            char h = s.charAt(i++);
+            int d;
+            if (h >= '0' && h <= '9') d = h - '0';
+            else if (h >= 'a' && h <= 'f') d = h - 'a' + 10;
+            else if (h >= 'A' && h <= 'F') d = h - 'A' + 10;
+            else throw err("bad unicode escape");
+            code = (code << 4) | d;
+        }
+        return (char) code;
     }
 
     private Map<String, Object> object(int depth) {
@@ -149,39 +200,45 @@ final class Json {
 
     static String write(Object v) {
         StringBuilder b = new StringBuilder();
-        write(v, b);
+        write(v, b, 0);
         return b.toString();
     }
 
-    @SuppressWarnings("unchecked")
-    private static void write(Object v, StringBuilder b) {
+    private static void write(Object v, StringBuilder b, int depth) {
+        if (depth > MAX_DEPTH) throw new IllegalArgumentException("JSON write depth exceeded");
         if (v == null) {
             b.append("null");
         } else if (v instanceof String) {
             quote((String) v, b);
-        } else if (v instanceof Double) {
-            double d = (Double) v;
-            if (d == Math.rint(d) && Math.abs(d) < 1e15) b.append((long) d); else b.append(d);
+        } else if (v instanceof Double || v instanceof Float) {
+            double d = ((Number) v).doubleValue();
+            if (!Double.isFinite(d)) {
+                b.append("null");
+            } else if (d == Math.rint(d) && Math.abs(d) < 1e15) {
+                b.append((long) d);
+            } else {
+                b.append(d);
+            }
         } else if (v instanceof Number || v instanceof Boolean) {
             b.append(v);
-        } else if (v instanceof Map) {
+        } else if (v instanceof Map<?, ?> map) {
             b.append('{');
             boolean first = true;
-            for (Map.Entry<String, Object> e : ((Map<String, Object>) v).entrySet()) {
+            for (Map.Entry<?, ?> e : map.entrySet()) {
                 if (!first) b.append(',');
                 first = false;
-                quote(e.getKey(), b);
+                quote(e.getKey() == null ? "null" : String.valueOf(e.getKey()), b);
                 b.append(':');
-                write(e.getValue(), b);
+                write(e.getValue(), b, depth + 1);
             }
             b.append('}');
-        } else if (v instanceof List) {
+        } else if (v instanceof Collection<?> col) {
             b.append('[');
             boolean first = true;
-            for (Object o : (List<Object>) v) {
+            for (Object o : col) {
                 if (!first) b.append(',');
                 first = false;
-                write(o, b);
+                write(o, b, depth + 1);
             }
             b.append(']');
         } else {
@@ -196,9 +253,13 @@ final class Json {
             switch (c) {
                 case '"': b.append("\\\""); break;
                 case '\\': b.append("\\\\"); break;
+                case '\b': b.append("\\b"); break;
+                case '\f': b.append("\\f"); break;
                 case '\n': b.append("\\n"); break;
                 case '\r': b.append("\\r"); break;
                 case '\t': b.append("\\t"); break;
+                case '\u2028': b.append("\\u2028"); break;
+                case '\u2029': b.append("\\u2029"); break;
                 default:
                     if (c < 0x20) b.append(String.format("\\u%04x", (int) c)); else b.append(c);
             }
