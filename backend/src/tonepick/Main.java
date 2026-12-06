@@ -10,6 +10,8 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executors;
 
@@ -55,6 +57,7 @@ public final class Main {
     private static void api(HttpExchange ex) throws IOException {
         try {
             addCors(ex);
+            addSecurityHeaders(ex);
             String method = ex.getRequestMethod();
             if (method.equals("OPTIONS")) {
                 ex.sendResponseHeaders(204, -1);
@@ -65,7 +68,7 @@ public final class Main {
             String query = ex.getRequestURI().getRawQuery();
 
             if (path.equals("/api/health") && method.equals("GET")) {
-                json(ex, 200, "{\"status\":\"ok\"}");
+                json(ex, 200, healthJson());
             } else if (path.equals("/api/manufacturers") && method.equals("GET")) {
                 json(ex, 200, store.manufacturersJson());
             } else if (path.equals("/api/used-market") && method.equals("GET")) {
@@ -87,7 +90,6 @@ public final class Main {
                 requireText(r, "id", 80);
                 requireText(r, "brand", 80);
                 requireText(r, "model", 160);
-                r.putIfAbsent("status", "pending");
                 r.put("status", "pending"); // 클라이언트가 임의 상태로 등록하지 못하게 함
                 store.addRequest(r);
                 json(ex, 201, "{\"ok\":true}");
@@ -111,6 +113,26 @@ public final class Main {
             e.printStackTrace();
             error(ex, 500, "internal error");
         }
+    }
+
+    private static String healthJson() {
+        Map<String, Object> health = new LinkedHashMap<>();
+        health.put("status", "ok");
+        int guitarCount = 0;
+        int manufacturerCount = 0;
+        try {
+            guitarCount = store.guitars(null).size();
+        } catch (Exception e) {
+            System.err.println("health guitar count error: " + e.getMessage());
+        }
+        try {
+            manufacturerCount = store.manufacturerCount();
+        } catch (Exception e) {
+            System.err.println("health manufacturer count error: " + e.getMessage());
+        }
+        health.put("guitars", guitarCount);
+        health.put("manufacturers", manufacturerCount);
+        return Json.write(health);
     }
 
     private static void requireAdmin(HttpExchange ex) {
@@ -152,6 +174,12 @@ public final class Main {
         h.set("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token");
     }
 
+    private static void addSecurityHeaders(HttpExchange ex) {
+        var h = ex.getResponseHeaders();
+        h.set("X-Content-Type-Options", "nosniff");
+        h.set("Referrer-Policy", "no-referrer-when-downgrade");
+    }
+
     private static void json(HttpExchange ex, int code, String body) throws IOException {
         send(ex, code, "application/json; charset=utf-8", body.getBytes(StandardCharsets.UTF_8));
     }
@@ -161,6 +189,7 @@ public final class Main {
     }
 
     private static void send(HttpExchange ex, int code, String type, byte[] data) throws IOException {
+        addSecurityHeaders(ex);
         ex.getResponseHeaders().set("Content-Type", type);
         ex.sendResponseHeaders(code, data.length);
         try (OutputStream os = ex.getResponseBody()) {
@@ -171,30 +200,44 @@ public final class Main {
     // --------------------------------------------------------------- static
 
     private static void staticFile(HttpExchange ex) throws IOException {
-        if (frontendDir == null || !ex.getRequestMethod().equals("GET")) {
-            error(ex, 404, "not found");
-            return;
+        try {
+            addSecurityHeaders(ex);
+            if (frontendDir == null || !ex.getRequestMethod().equals("GET")) {
+                error(ex, 404, "not found");
+                return;
+            }
+            String p = java.net.URLDecoder.decode(ex.getRequestURI().getPath(), StandardCharsets.UTF_8);
+            if (p.endsWith("/")) p += "index.html";
+            String rel = p.startsWith("/") ? p.substring(1) : p;
+            Path f = frontendDir.resolve(rel).normalize();
+            if (!f.startsWith(frontendDir) || !Files.isRegularFile(f)) {
+                error(ex, 404, "not found");
+                return;
+            }
+            ex.getResponseHeaders().set("Cache-Control", "no-cache");
+            send(ex, 200, mime(f.getFileName().toString()), Files.readAllBytes(f));
+        } catch (IllegalArgumentException e) {
+            error(ex, 400, "invalid path");
+        } catch (Exception e) {
+            e.printStackTrace();
+            error(ex, 500, "internal error");
         }
-        String p = java.net.URLDecoder.decode(ex.getRequestURI().getPath(), StandardCharsets.UTF_8);
-        if (p.endsWith("/")) p += "index.html";
-        Path f = frontendDir.resolve(p.substring(1)).normalize();
-        if (!f.startsWith(frontendDir) || !Files.isRegularFile(f)) {
-            error(ex, 404, "not found");
-            return;
-        }
-        ex.getResponseHeaders().set("Cache-Control", "no-cache");
-        send(ex, 200, mime(f.getFileName().toString()), Files.readAllBytes(f));
     }
 
     private static String mime(String name) {
-        String n = name.toLowerCase();
+        String n = name.toLowerCase(Locale.ROOT);
         if (n.endsWith(".html")) return "text/html; charset=utf-8";
         if (n.endsWith(".css")) return "text/css; charset=utf-8";
-        if (n.endsWith(".js")) return "text/javascript; charset=utf-8";
+        if (n.endsWith(".js") || n.endsWith(".mjs")) return "text/javascript; charset=utf-8";
         if (n.endsWith(".json")) return "application/json; charset=utf-8";
         if (n.endsWith(".svg")) return "image/svg+xml";
         if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "image/jpeg";
         if (n.endsWith(".ico")) return "image/x-icon";
+        if (n.endsWith(".woff2")) return "font/woff2";
+        if (n.endsWith(".woff")) return "font/woff";
+        if (n.endsWith(".ttf")) return "font/ttf";
         return "application/octet-stream";
     }
 
