@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-01",
+ "checkedAt": "2026-12-06",
  "files": [
   "guitars.catalog.json",
   "guitars.json",
@@ -7,16 +7,16 @@
   "guitars.official.lineup.json"
  ],
  "totals": {
-  "records": 1541,
-  "onSale": 1337,
-  "used": 31,
-  "official": 1418,
-  "catalogOnly": 90,
-  "withImage": 1425,
+  "records": 1532,
+  "onSale": 1330,
+  "used": 30,
+  "official": 1410,
+  "catalogOnly": 89,
+  "withImage": 1417,
   "withBlueprint": 2,
   "withKrwPrice": 61,
-  "withOverseasPrice": 1011,
-  "onSaleWithoutPrice": 333,
+  "withOverseasPrice": 1006,
+  "onSaleWithoutPrice": 330,
   "onSaleWithoutImage": 36
  },
  "urlStat": {
@@ -37,34 +37,10 @@
   }
  },
  "bySeverity": {
-  "warn": 43,
-  "info": 810
+  "info": 802,
+  "warn": 36
  },
  "issues": [
-  {
-   "id": "catalog-charvel-pro-mod-dk24-hh-2",
-   "brand": "Charvel",
-   "model": "Pro-Mod DK24 HH",
-   "file": "guitars.catalog.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (catalog-charvel-pro-mod-dk24-hh)"
-  },
-  {
-   "id": "gibson-gibson-les-paul-standard-60s",
-   "brand": "Gibson",
-   "model": "Les Paul Standard 60s",
-   "file": "guitars.official.gibson.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (gibson-lp-std-60s)"
-  },
-  {
-   "id": "gibson-cv-gibson-certified-vintage-1962-gibson-les-paul-sg-junior-cherry-sn-42120",
-   "brand": "Gibson",
-   "model": "Certified Vintage 1962 Gibson Les Paul SG Junior, Cherry",
-   "file": "guitars.official.gibson.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (gibson-cv-gibson-certified-vintage-1962-gibson-les-paul-sg-junior-cherry-sn-42118)"
-  },
   {
    "id": "lineup-b-c-rich-andy-james-signature-assassin-6",
    "brand": "B.C Rich",
@@ -77,30 +53,6 @@
    "id": "lineup-b-c-rich-andy-james-signature-assassin-7",
    "brand": "B.C Rich",
    "model": "Andy James Signature Assassin 7",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "주요 사양 부족"
-  },
-  {
-   "id": "lineup-b-c-rich-b-c-rich-aluminum-hat-knob",
-   "brand": "B.C Rich",
-   "model": "B.C. Rich Aluminum Hat Knob",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "판매중인데 공식 가격 없음"
-  },
-  {
-   "id": "lineup-b-c-rich-b-c-rich-aluminum-hat-knob",
-   "brand": "B.C Rich",
-   "model": "B.C. Rich Aluminum Hat Knob",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "주요 사양 부족"
-  },
-  {
-   "id": "lineup-b-c-rich-b-c-rich-quad-bridge",
-   "brand": "B.C Rich",
-   "model": "B.C. Rich Quad Bridge",
    "file": "guitars.official.lineup.json",
    "severity": "info",
    "problem": "주요 사양 부족"
@@ -661,30 +613,6 @@
    "id": "lineup-cort-g300-glam",
    "brand": "Cort",
    "model": "G300 Glam",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "주요 사양 부족"
-  },
-  {
-   "id": "lineup-cort-g300-pro",
-   "brand": "Cort",
-   "model": "G300 Pro",
-   "file": "guitars.official.lineup.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (cort-g300-pro)"
-  },
-  {
-   "id": "lineup-cort-g300-pro",
-   "brand": "Cort",
-   "model": "G300 Pro",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "판매중인데 공식 가격 없음"
-  },
-  {
-   "id": "lineup-cort-g300-pro",
-   "brand": "Cort",
-   "model": "G300 Pro",
    "file": "guitars.official.lineup.json",
    "severity": "info",
    "problem": "주요 사양 부족"
@@ -3770,14 +3698,6 @@
    "problem": "판매중인데 공식 가격 없음"
   },
   {
-   "id": "lineup-jackson-js-series-dinky-arch-top-js32-dka",
-   "brand": "Jackson",
-   "model": "JS Series Dinky® Arch Top JS32 DKA",
-   "file": "guitars.official.lineup.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (jackson-js32-dinky)"
-  },
-  {
    "id": "lineup-kiesel-a2",
    "brand": "Kiesel",
    "model": "A2",
@@ -5293,22 +5213,6 @@
    "id": "lineup-suhr-classic-s",
    "brand": "Suhr",
    "model": "Classic S",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "주요 사양 부족"
-  },
-  {
-   "id": "lineup-suhr-classic-s-antique",
-   "brand": "Suhr",
-   "model": "Classic S Antique",
-   "file": "guitars.official.lineup.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (suhr-classic-s-antique)"
-  },
-  {
-   "id": "lineup-suhr-classic-s-antique",
-   "brand": "Suhr",
-   "model": "Classic S Antique",
    "file": "guitars.official.lineup.json",
    "severity": "info",
    "problem": "주요 사양 부족"
@@ -6837,30 +6741,6 @@
    "id": "lineup-charvel-charvel-pro-mod-so-cal-style-2-24-hh-ht-cm",
    "brand": "Charvel",
    "model": "Charvel Pro Mod So Cal Style 2 24 Hh Ht Cm",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "주요 사양 부족"
-  },
-  {
-   "id": "lineup-schecter-omen-extreme-6",
-   "brand": "Schecter",
-   "model": "Omen Extreme-6",
-   "file": "guitars.official.lineup.json",
-   "severity": "warn",
-   "problem": "같은 브랜드+모델 중복 (schecter-omen-extreme-6)"
-  },
-  {
-   "id": "lineup-schecter-omen-extreme-6",
-   "brand": "Schecter",
-   "model": "Omen Extreme-6",
-   "file": "guitars.official.lineup.json",
-   "severity": "info",
-   "problem": "판매중인데 공식 가격 없음"
-  },
-  {
-   "id": "lineup-schecter-omen-extreme-6",
-   "brand": "Schecter",
-   "model": "Omen Extreme-6",
    "file": "guitars.official.lineup.json",
    "severity": "info",
    "problem": "주요 사양 부족"
