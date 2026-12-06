@@ -3,21 +3,45 @@
  "files": [
   "guitars.catalog.json",
   "guitars.json",
+  "guitars.official.expanded.json",
   "guitars.official.gibson.json",
   "guitars.official.lineup.json"
  ],
+ "reviewFiles": [
+  "reviews.official.json"
+ ],
  "totals": {
-  "records": 1532,
-  "onSale": 1330,
+  "records": 2052,
+  "onSale": 1764,
   "used": 30,
-  "official": 1410,
-  "catalogOnly": 89,
-  "withImage": 1417,
+  "official": 1844,
+  "catalogOnly": 175,
+  "withImage": 1832,
   "withBlueprint": 2,
-  "withKrwPrice": 61,
-  "withOverseasPrice": 1006,
-  "onSaleWithoutPrice": 330,
-  "onSaleWithoutImage": 36
+  "withKrwPrice": 110,
+  "withOverseasPrice": 1118,
+  "withPrice": 1228,
+  "withReview": 177,
+  "duplicateBrandModel": 0,
+  "onSaleWithoutPrice": 603,
+  "onSaleWithoutImage": 55
+ },
+ "coverage": {
+  "manufacturersTotal": 131,
+  "manufacturersWithModels": 131,
+  "manufacturersWithOfficial": 64,
+  "manufacturersWithPrice": 41,
+  "manufacturersWithReviews": 23,
+  "coveragePercent": 100,
+  "uncoveredManufacturers": []
+ },
+ "reviewAudit": {
+  "reviewFiles": [
+   "reviews.official.json"
+  ],
+  "reviewEntries": 146,
+  "reviewSources": 146,
+  "reviewedModels": 177
  },
  "urlStat": {
   "image": {
@@ -37,10 +61,3314 @@
   }
  },
  "bySeverity": {
-  "info": 802,
-  "warn": 36
+  "info": 1196,
+  "warn": 55
  },
  "issues": [
+  {
+   "id": "exp-aria-pro-ii-212-mk2-bowery",
+   "brand": "Aria Pro II",
+   "model": "212-MK2 -Bowery-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-615-gh-nashville",
+   "brand": "Aria Pro II",
+   "model": "615-GH -Nashville-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-615-mk2-nashville",
+   "brand": "Aria Pro II",
+   "model": "615-MK2 -Nashville-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-615-wj-nashville",
+   "brand": "Aria Pro II",
+   "model": "615-WJ -Nashville-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-714-dg-fullerton",
+   "brand": "Aria Pro II",
+   "model": "714-DG -Fullerton-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-714-mk2-fullerton",
+   "brand": "Aria Pro II",
+   "model": "714-MK2 -Fullerton-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-714-std-fullerton",
+   "brand": "Aria Pro II",
+   "model": "714-STD -Fullerton-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-718-mk2-brooklyn",
+   "brand": "Aria Pro II",
+   "model": "718-MK2 -Brooklyn-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-ad-10",
+   "brand": "Aria Pro II",
+   "model": "AD-10",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-af-10-mini",
+   "brand": "Aria Pro II",
+   "model": "AF-10 mini",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-af-10ce",
+   "brand": "Aria Pro II",
+   "model": "AF-10CE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-ape-100",
+   "brand": "Aria Pro II",
+   "model": "APE-100",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-aria-101",
+   "brand": "Aria Pro II",
+   "model": "ARIA-101",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-aria-101ce",
+   "brand": "Aria Pro II",
+   "model": "ARIA-101CE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-aria-101dp-delta-player",
+   "brand": "Aria Pro II",
+   "model": "ARIA-101DP -Delta Player-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-aria-101up-urban-player",
+   "brand": "Aria Pro II",
+   "model": "ARIA-101UP -Urban Player-",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-aria-111",
+   "brand": "Aria Pro II",
+   "model": "ARIA-111",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-aria-111ce",
+   "brand": "Aria Pro II",
+   "model": "ARIA-111CE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-dm-206jr",
+   "brand": "Aria Pro II",
+   "model": "DM-206JR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-j-1",
+   "brand": "Aria Pro II",
+   "model": "J-1",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-j-2",
+   "brand": "Aria Pro II",
+   "model": "J-2",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-j-b-tone-baritone",
+   "brand": "Aria Pro II",
+   "model": "J-B'tone - Baritone",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-j-b-tone-baritone",
+   "brand": "Aria Pro II",
+   "model": "J-B'tone - Baritone",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-aria-pro-ii-mac-dlx",
+   "brand": "Aria Pro II",
+   "model": "MAC-DLX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-350cst",
+   "brand": "Aria Pro II",
+   "model": "PE-350CST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-350pf",
+   "brand": "Aria Pro II",
+   "model": "PE-350PF",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-350pg",
+   "brand": "Aria Pro II",
+   "model": "PE-350PG",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-350rk",
+   "brand": "Aria Pro II",
+   "model": "PE-350RK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-350rr",
+   "brand": "Aria Pro II",
+   "model": "PE-350RR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-350std",
+   "brand": "Aria Pro II",
+   "model": "PE-350STD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-590std",
+   "brand": "Aria Pro II",
+   "model": "PE-590STD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-f1500",
+   "brand": "Aria Pro II",
+   "model": "PE-F1500",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-pe-r100",
+   "brand": "Aria Pro II",
+   "model": "PE-R100",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-stg-400",
+   "brand": "Aria Pro II",
+   "model": "STG-400",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-ta-tonic",
+   "brand": "Aria Pro II",
+   "model": "TA-TONIC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-aria-pro-ii-teg-400",
+   "brand": "Aria Pro II",
+   "model": "TEG-400",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-bjm-1-rsm-r-lx",
+   "brand": "Bacchus",
+   "model": "BJM-1-RSM/R-LX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-bjm-1-rsm-r-lx",
+   "brand": "Bacchus",
+   "model": "BJM-1-RSM/R-LX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-bst-2-ki-rsm-r-ctm",
+   "brand": "Bacchus",
+   "model": "BST-2 KI-RSM/R-CTM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-bst-2-ki-rsm-r-ctm",
+   "brand": "Bacchus",
+   "model": "BST-2 KI-RSM/R-CTM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-bst-2-rsm-r-lx",
+   "brand": "Bacchus",
+   "model": "BST-2-RSM/R-LX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-bst-2-rsm-r-lx",
+   "brand": "Bacchus",
+   "model": "BST-2-RSM/R-LX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-bte-1-rsm-m-ttpg",
+   "brand": "Bacchus",
+   "model": "BTE-1-RSM/M-TTPG",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-bte-1-rsm-m-ttpg",
+   "brand": "Bacchus",
+   "model": "BTE-1-RSM/M-TTPG",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-bte-1-rsm-r-lx",
+   "brand": "Bacchus",
+   "model": "BTE-1-RSM/R-LX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-bte-1-rsm-r-lx",
+   "brand": "Bacchus",
+   "model": "BTE-1-RSM/R-LX",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-duke-fm-year-of-the-horse-26-hh-r",
+   "brand": "Bacchus",
+   "model": "DUKE-FM-Year of The Horse'26 HH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-skr-year-of-the-horse-wse-26-hh-r",
+   "brand": "Bacchus",
+   "model": "DUKE-SKR-Year of The Horse WSE'26 HH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-skr-year-of-the-horse-wse-26-ph-r",
+   "brand": "Bacchus",
+   "model": "DUKE-SKR-Year of The Horse WSE'26 PH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-tochi-year-of-the-horse-wse-26-hh-r",
+   "brand": "Bacchus",
+   "model": "DUKE-TOCHI-Year of The Horse WSE'26 HH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-tochi-year-of-the-horse-wse-26-ph-r",
+   "brand": "Bacchus",
+   "model": "DUKE-TOCHI-Year of The Horse WSE'26 PH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-year-of-the-horse-wse-26-hh-r",
+   "brand": "Bacchus",
+   "model": "DUKE-Year of The Horse WSE'26 HH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-year-of-the-horse-wse-26-ph-r",
+   "brand": "Bacchus",
+   "model": "DUKE-Year of The Horse WSE'26 PH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-year-of-the-horse-26-hh-r",
+   "brand": "Bacchus",
+   "model": "DUKE-Year of The Horse'26 HH/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-year-of-the-horse-26-mm-r",
+   "brand": "Bacchus",
+   "model": "DUKE-Year of The Horse'26 MM/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-duke-year-of-the-horse-26-pp-r",
+   "brand": "Bacchus",
+   "model": "DUKE-Year of The Horse'26 PP/R",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-empire-premium-em-107372",
+   "brand": "Bacchus",
+   "model": "EMPIRE-Premium/EM #107372",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-empire-premium-ft-107371",
+   "brand": "Bacchus",
+   "model": "EMPIRE-Premium/FT #107371",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-empire-premium-ft-107371",
+   "brand": "Bacchus",
+   "model": "EMPIRE-Premium/FT #107371",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-g-studio-premium-ft-107397",
+   "brand": "Bacchus",
+   "model": "G-STUDIO-Premium/FT #107397",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-g-studio-premium-skr-107392",
+   "brand": "Bacchus",
+   "model": "G-STUDIO-Premium/SKR #107392",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-gs-hollow",
+   "brand": "Bacchus",
+   "model": "GS-HOLLOW",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-gs-hollow-ctm",
+   "brand": "Bacchus",
+   "model": "GS-HOLLOW-CTM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-surf-premium-fk-107369",
+   "brand": "Bacchus",
+   "model": "SURF-Premium/FK #107369",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-surf-premium-fw-107370",
+   "brand": "Bacchus",
+   "model": "SURF-Premium/FW #107370",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-surf-premium-fw-107370",
+   "brand": "Bacchus",
+   "model": "SURF-Premium/FW #107370",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-t-custom-premium-fs-107368",
+   "brand": "Bacchus",
+   "model": "T-CUSTOM-Premium/FS #107368",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-t-custom-premium-fs-107368",
+   "brand": "Bacchus",
+   "model": "T-CUSTOM-Premium/FS #107368",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-bacchus-t-custom-premium-qt-107367",
+   "brand": "Bacchus",
+   "model": "T-CUSTOM-Premium/QT #107367",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-bacchus-t-custom-premium-qt-107367",
+   "brand": "Bacchus",
+   "model": "T-CUSTOM-Premium/QT #107367",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-cole-clark-ccan1e-bm",
+   "brand": "Cole Clark",
+   "model": "CCAN1E-BM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccan1ec-sso",
+   "brand": "Cole Clark",
+   "model": "CCAN1EC-SSO",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccfl1-sso",
+   "brand": "Cole Clark",
+   "model": "CCFL1-SSO",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccfl1e-bm",
+   "brand": "Cole Clark",
+   "model": "CCFL1E-BM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccfl1ec-bm",
+   "brand": "Cole Clark",
+   "model": "CCFL1EC-BM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccfl1ec-sso",
+   "brand": "Cole Clark",
+   "model": "CCFL1EC-SSO",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccll1e-rdm",
+   "brand": "Cole Clark",
+   "model": "CCLL1E-RDM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccll2e-blbl-ae",
+   "brand": "Cole Clark",
+   "model": "CCLL2E-BLBL-AE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccll2e-rdbl-ae",
+   "brand": "Cole Clark",
+   "model": "CCLL2E-RDBL-AE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccran2ec-rdblr",
+   "brand": "Cole Clark",
+   "model": "CCRAN2EC-RDBLR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-ccran2ec-rre",
+   "brand": "Cole Clark",
+   "model": "CCRAN2EC-RRE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-cctl2ec-blbl-ae",
+   "brand": "Cole Clark",
+   "model": "CCTL2EC-BLBL-AE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-cctl2ec-blbl-ae-hh-blk",
+   "brand": "Cole Clark",
+   "model": "CCTL2EC-BLBL-AE-HH-BLK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-cctl2ec-blbl-ae-hh-sun",
+   "brand": "Cole Clark",
+   "model": "CCTL2EC-BLBL-AE-HH-SUN",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-cctl2ec-blbl-ae-hum",
+   "brand": "Cole Clark",
+   "model": "CCTL2EC-BLBL-AE-HUM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cole-clark-cctl2ec-blbl-ae-sun",
+   "brand": "Cole Clark",
+   "model": "CCTL2EC-BLBL-AE-SUN",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c3m",
+   "brand": "Cordoba",
+   "model": "C3M",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c4-ce",
+   "brand": "Cordoba",
+   "model": "C4-CE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5",
+   "brand": "Cordoba",
+   "model": "C5",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5-lefty",
+   "brand": "Cordoba",
+   "model": "C5 Lefty",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5-sp",
+   "brand": "Cordoba",
+   "model": "C5 SP",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5-ce",
+   "brand": "Cordoba",
+   "model": "C5-CE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5-ce-lefty",
+   "brand": "Cordoba",
+   "model": "C5-CE Lefty",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5-ce-sp",
+   "brand": "Cordoba",
+   "model": "C5-CE SP",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-c5-cet-limited",
+   "brand": "Cordoba",
+   "model": "C5-CET Limited",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-12-cinnamon-burst",
+   "brand": "Cordoba",
+   "model": "Fusion 12 Cinnamon Burst",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-12-maple",
+   "brand": "Cordoba",
+   "model": "Fusion 12 Maple",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-12-natural-cd",
+   "brand": "Cordoba",
+   "model": "Fusion 12 Natural CD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-12-rose-ii",
+   "brand": "Cordoba",
+   "model": "Fusion 12 Rose II",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-12-white-sands",
+   "brand": "Cordoba",
+   "model": "Fusion 12 White Sands",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-14-maple",
+   "brand": "Cordoba",
+   "model": "Fusion 14 Maple",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-5",
+   "brand": "Cordoba",
+   "model": "Fusion 5",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-5-edge-burst",
+   "brand": "Cordoba",
+   "model": "Fusion 5 Edge Burst",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-fusion-orchestra-ce",
+   "brand": "Cordoba",
+   "model": "Fusion Orchestra CE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-orchestra-ce-pro",
+   "brand": "Cordoba",
+   "model": "Orchestra CE Pro",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-cordoba-orchestra-ce-tear-drop-burst",
+   "brand": "Cordoba",
+   "model": "Orchestra CE Tear Drop Burst",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-arrow-series",
+   "brand": "E-II",
+   "model": "ARROW Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-arrow-series",
+   "brand": "E-II",
+   "model": "ARROW Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-btl-series",
+   "brand": "E-II",
+   "model": "BTL Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-btl-series",
+   "brand": "E-II",
+   "model": "BTL Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-ec-series",
+   "brand": "E-II",
+   "model": "EC Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-ec-series",
+   "brand": "E-II",
+   "model": "EC Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-ex-series",
+   "brand": "E-II",
+   "model": "EX Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-ex-series",
+   "brand": "E-II",
+   "model": "EX Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-frx-series",
+   "brand": "E-II",
+   "model": "FRX Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-frx-series",
+   "brand": "E-II",
+   "model": "FRX Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-horizon-series",
+   "brand": "E-II",
+   "model": "HORIZON Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-horizon-series",
+   "brand": "E-II",
+   "model": "HORIZON Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-hrf-series",
+   "brand": "E-II",
+   "model": "HRF Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-hrf-series",
+   "brand": "E-II",
+   "model": "HRF Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-m-series",
+   "brand": "E-II",
+   "model": "M Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-m-series",
+   "brand": "E-II",
+   "model": "M Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-maverick-series",
+   "brand": "E-II",
+   "model": "MAVERICK Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-maverick-series",
+   "brand": "E-II",
+   "model": "MAVERICK Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-sn-series",
+   "brand": "E-II",
+   "model": "SN Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-sn-series",
+   "brand": "E-II",
+   "model": "SN Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-st-series",
+   "brand": "E-II",
+   "model": "ST Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-st-series",
+   "brand": "E-II",
+   "model": "ST Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-sv-series",
+   "brand": "E-II",
+   "model": "SV Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-sv-series",
+   "brand": "E-II",
+   "model": "SV Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-t-series",
+   "brand": "E-II",
+   "model": "T Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-t-series",
+   "brand": "E-II",
+   "model": "T Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-e-ii-vp-series",
+   "brand": "E-II",
+   "model": "VP Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-e-ii-vp-series",
+   "brand": "E-II",
+   "model": "VP Series",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-arrow",
+   "brand": "Edwards",
+   "model": "E-ARROW",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-arrow",
+   "brand": "Edwards",
+   "model": "E-ARROW",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-cy",
+   "brand": "Edwards",
+   "model": "E-CY",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-cy",
+   "brand": "Edwards",
+   "model": "E-CY",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-ec",
+   "brand": "Edwards",
+   "model": "E-EC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-ec",
+   "brand": "Edwards",
+   "model": "E-EC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-horizon",
+   "brand": "Edwards",
+   "model": "E-HORIZON",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-horizon",
+   "brand": "Edwards",
+   "model": "E-HORIZON",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-ls",
+   "brand": "Edwards",
+   "model": "E-LS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-ls",
+   "brand": "Edwards",
+   "model": "E-LS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-m-ii",
+   "brand": "Edwards",
+   "model": "E-M-II",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-m-ii",
+   "brand": "Edwards",
+   "model": "E-M-II",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-maverick",
+   "brand": "Edwards",
+   "model": "E-MAVERICK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-maverick",
+   "brand": "Edwards",
+   "model": "E-MAVERICK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-mystique",
+   "brand": "Edwards",
+   "model": "E-MYSTIQUE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-mystique",
+   "brand": "Edwards",
+   "model": "E-MYSTIQUE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-sa",
+   "brand": "Edwards",
+   "model": "E-SA",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-sa",
+   "brand": "Edwards",
+   "model": "E-SA",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-snapper",
+   "brand": "Edwards",
+   "model": "E-SNAPPER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-snapper",
+   "brand": "Edwards",
+   "model": "E-SNAPPER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-st",
+   "brand": "Edwards",
+   "model": "E-ST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-st",
+   "brand": "Edwards",
+   "model": "E-ST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-te",
+   "brand": "Edwards",
+   "model": "E-TE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-te",
+   "brand": "Edwards",
+   "model": "E-TE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-throbber",
+   "brand": "Edwards",
+   "model": "E-THROBBER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-throbber",
+   "brand": "Edwards",
+   "model": "E-THROBBER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-edwards-e-viper",
+   "brand": "Edwards",
+   "model": "E-VIPER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-edwards-e-viper",
+   "brand": "Edwards",
+   "model": "E-VIPER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-fender-brad-paisley-esquire",
+   "brand": "Fender",
+   "model": "Brad Paisley Esquire®",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-fender-limited-edition-california-debut-redondo-desert-sand",
+   "brand": "Fender",
+   "model": "Limited Edition California Debut Redondo™, Desert Sand",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-ac",
+   "brand": "GrassRoots",
+   "model": "G-AC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-ac",
+   "brand": "GrassRoots",
+   "model": "G-AC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-ec",
+   "brand": "GrassRoots",
+   "model": "G-EC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-ec",
+   "brand": "GrassRoots",
+   "model": "G-EC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-horizon",
+   "brand": "GrassRoots",
+   "model": "G-HORIZON",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-horizon",
+   "brand": "GrassRoots",
+   "model": "G-HORIZON",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-lp",
+   "brand": "GrassRoots",
+   "model": "G-LP",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-lp",
+   "brand": "GrassRoots",
+   "model": "G-LP",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-ls",
+   "brand": "GrassRoots",
+   "model": "G-LS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-ls",
+   "brand": "GrassRoots",
+   "model": "G-LS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-m-ii",
+   "brand": "GrassRoots",
+   "model": "G-M-II",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-m-ii",
+   "brand": "GrassRoots",
+   "model": "G-M-II",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-mystique",
+   "brand": "GrassRoots",
+   "model": "G-MYSTIQUE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-mystique",
+   "brand": "GrassRoots",
+   "model": "G-MYSTIQUE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-pb",
+   "brand": "GrassRoots",
+   "model": "G-PB",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-grassroots-g-pb",
+   "brand": "GrassRoots",
+   "model": "G-PB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-pb",
+   "brand": "GrassRoots",
+   "model": "G-PB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-sg",
+   "brand": "GrassRoots",
+   "model": "G-SG",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-snapper",
+   "brand": "GrassRoots",
+   "model": "G-SNAPPER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-snapper",
+   "brand": "GrassRoots",
+   "model": "G-SNAPPER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-st",
+   "brand": "GrassRoots",
+   "model": "G-ST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-st",
+   "brand": "GrassRoots",
+   "model": "G-ST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-te",
+   "brand": "GrassRoots",
+   "model": "G-TE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-te",
+   "brand": "GrassRoots",
+   "model": "G-TE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-grassroots-g-throbber",
+   "brand": "GrassRoots",
+   "model": "G-THROBBER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-grassroots-g-throbber",
+   "brand": "GrassRoots",
+   "model": "G-THROBBER",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-hagstrom-adina",
+   "brand": "Hagstrom",
+   "model": "Adina",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-adina",
+   "brand": "Hagstrom",
+   "model": "Adina",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-alvar",
+   "brand": "Hagstrom",
+   "model": "Alvar",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-alvar",
+   "brand": "Hagstrom",
+   "model": "Alvar",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-fantomen",
+   "brand": "Hagstrom",
+   "model": "Fantomen",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-fantomen",
+   "brand": "Hagstrom",
+   "model": "Fantomen",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-fantomen-custom",
+   "brand": "Hagstrom",
+   "model": "Fantomen Custom",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-fantomen-custom",
+   "brand": "Hagstrom",
+   "model": "Fantomen Custom",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-hj500",
+   "brand": "Hagstrom",
+   "model": "HJ500",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-hj500",
+   "brand": "Hagstrom",
+   "model": "HJ500",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-hj800",
+   "brand": "Hagstrom",
+   "model": "HJ800",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-hj800",
+   "brand": "Hagstrom",
+   "model": "HJ800",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-hl550",
+   "brand": "Hagstrom",
+   "model": "HL550",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-hl550",
+   "brand": "Hagstrom",
+   "model": "HL550",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-krona",
+   "brand": "Hagstrom",
+   "model": "Krona",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-krona",
+   "brand": "Hagstrom",
+   "model": "Krona",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-krona-7",
+   "brand": "Hagstrom",
+   "model": "Krona 7",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-krona-7",
+   "brand": "Hagstrom",
+   "model": "Krona 7",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-megin",
+   "brand": "Hagstrom",
+   "model": "Megin",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-megin",
+   "brand": "Hagstrom",
+   "model": "Megin",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-pat-smear-signature",
+   "brand": "Hagstrom",
+   "model": "Pat Smear Signature",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-pat-smear-signature",
+   "brand": "Hagstrom",
+   "model": "Pat Smear Signature",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-super-swede",
+   "brand": "Hagstrom",
+   "model": "Super Swede",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-super-swede",
+   "brand": "Hagstrom",
+   "model": "Super Swede",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-swede",
+   "brand": "Hagstrom",
+   "model": "Swede",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-swede",
+   "brand": "Hagstrom",
+   "model": "Swede",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-tremar-hj500",
+   "brand": "Hagstrom",
+   "model": "Tremar HJ500",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-tremar-hj500",
+   "brand": "Hagstrom",
+   "model": "Tremar HJ500",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-ultra-max",
+   "brand": "Hagstrom",
+   "model": "Ultra Max",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-ultra-max",
+   "brand": "Hagstrom",
+   "model": "Ultra Max",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-ultra-max-danko-jones-signature",
+   "brand": "Hagstrom",
+   "model": "Ultra Max – Danko Jones Signature",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-ultra-max-danko-jones-signature",
+   "brand": "Hagstrom",
+   "model": "Ultra Max – Danko Jones Signature",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-hagstrom-ultra-swede",
+   "brand": "Hagstrom",
+   "model": "Ultra Swede",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-hagstrom-ultra-swede",
+   "brand": "Hagstrom",
+   "model": "Ultra Swede",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-cld-65ae-nt",
+   "brand": "Harley Benton",
+   "model": "CLD-65AE NT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-clf-50e-anth-metallic",
+   "brand": "Harley Benton",
+   "model": "CLF-50E Anth Metallic",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-clf-50e-purple-metallic",
+   "brand": "Harley Benton",
+   "model": "CLF-50E Purple Metallic",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-clg-70sr-ce-12-sbk",
+   "brand": "Harley Benton",
+   "model": "CLG-70SR CE 12 SBK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-clo-65ae-nt",
+   "brand": "Harley Benton",
+   "model": "CLO-65AE NT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-clo-65se-slate-blue",
+   "brand": "Harley Benton",
+   "model": "CLO-65SE Slate Blue",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-clp-12sm-brs-solid-top-lh",
+   "brand": "Harley Benton",
+   "model": "CLP-12SM BRS Solid Top LH",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-crossover-sa-ce-nat",
+   "brand": "Harley Benton",
+   "model": "Crossover-SA CE NAT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-crossover-sr-ce-sbk",
+   "brand": "Harley Benton",
+   "model": "Crossover-SR CE SBK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-custom-line-clj-412e-lh-3-vs",
+   "brand": "Harley Benton",
+   "model": "Custom Line CLJ-412E LH 3-VS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-custom-line-clj-412e-lh-nt",
+   "brand": "Harley Benton",
+   "model": "Custom Line CLJ-412E LH NT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-custom-line-king-12-ce-nt",
+   "brand": "Harley Benton",
+   "model": "Custom Line King-12 CE NT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35plus-rotary-ch",
+   "brand": "Harley Benton",
+   "model": "HB-35Plus Rotary CH",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35plus-rotary-tbk",
+   "brand": "Harley Benton",
+   "model": "HB-35Plus Rotary TBK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35plus-rotary-vs",
+   "brand": "Harley Benton",
+   "model": "HB-35Plus Rotary VS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35tl-burgundy",
+   "brand": "Harley Benton",
+   "model": "HB-35TL Burgundy",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35tl-golden-mist",
+   "brand": "Harley Benton",
+   "model": "HB-35TL Golden Mist",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35tl-lh-pelham-blue",
+   "brand": "Harley Benton",
+   "model": "HB-35TL LH Pelham Blue",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-hb-35tl-pelham-blue",
+   "brand": "Harley Benton",
+   "model": "HB-35TL Pelham Blue",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-ja-60ha-ca-over-sb",
+   "brand": "Harley Benton",
+   "model": "JA-60HA CA over SB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-max-fusion-lh-signature-holographic",
+   "brand": "Harley Benton",
+   "model": "MAX Fusion LH Signature Holographic",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-550-plus-fluence-ftf",
+   "brand": "Harley Benton",
+   "model": "SC-550 Plus Fluence FTF",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-550-plus-fluence-paf",
+   "brand": "Harley Benton",
+   "model": "SC-550 Plus Fluence PAF",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-custom-plus-fluence-bcf",
+   "brand": "Harley Benton",
+   "model": "SC-Custom Plus Fluence BCF",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-custom-plus-fluence-fr-vb",
+   "brand": "Harley Benton",
+   "model": "SC-Custom Plus Fluence FR VB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-custom-plus-fluence-ocf",
+   "brand": "Harley Benton",
+   "model": "SC-Custom Plus Fluence OCF",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-custom-plus-fluence-tbf",
+   "brand": "Harley Benton",
+   "model": "SC-Custom Plus Fluence TBF",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-custom-plus-fluence-vb",
+   "brand": "Harley Benton",
+   "model": "SC-Custom Plus Fluence VB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-special-hybrid-mgs",
+   "brand": "Harley Benton",
+   "model": "SC-Special Hybrid MGS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-special-hybrid-sbs",
+   "brand": "Harley Benton",
+   "model": "SC-Special Hybrid SBS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-special-hybrid-sms",
+   "brand": "Harley Benton",
+   "model": "SC-Special Hybrid SMS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-sc-special-hybrid-vws",
+   "brand": "Harley Benton",
+   "model": "SC-Special Hybrid VWS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-62ha-mn-bk",
+   "brand": "Harley Benton",
+   "model": "ST-62HA MN BK",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-ds",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH DS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-lh-pm",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH LH PM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-pm",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH PM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-rbm",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH RBM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-rr",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH RR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-tg",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH TG",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-vt-mm",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH VT MM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-st-modern-plus-hh-vt-rm",
+   "brand": "Harley Benton",
+   "model": "ST-Modern Plus HH VT RM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-harley-benton-te-62ha-mn-lpb",
+   "brand": "Harley Benton",
+   "model": "TE-62HA MN LPB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-flame-top",
+   "brand": "Killer",
+   "model": "KG-Exploder Flame top",
+   "file": "guitars.official.expanded.json",
+   "severity": "warn",
+   "problem": "판매중인데 이미지 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-flame-top",
+   "brand": "Killer",
+   "model": "KG-Exploder Flame top",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-ii",
+   "brand": "Killer",
+   "model": "KG-Exploder II",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-ii-bib",
+   "brand": "Killer",
+   "model": "KG-Exploder II BIB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-ii-flame-top",
+   "brand": "Killer",
+   "model": "KG-Exploder II Flame Top",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-musha-22",
+   "brand": "Killer",
+   "model": "KG-Exploder Musha ′22",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-exploder-se",
+   "brand": "Killer",
+   "model": "KG-Exploder SE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-fascist-prime-23",
+   "brand": "Killer",
+   "model": "KG-Fascist &prime;23",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-prime-21-the-spirit",
+   "brand": "Killer",
+   "model": "KG-Prime 21 the spirit",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-prime-akira-takasaki-signature-2026-loudness-45th-anniversary-limited",
+   "brand": "Killer",
+   "model": "KG-Prime Akira Takasaki Signature 2026 Loudness 45th anniversary limited",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-violator-deacon-prime-24-kg-sss",
+   "brand": "Killer",
+   "model": "KG-Violator Deacon &prime;24 KG SSS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-violator-deacon-prime-24-lace-sensor-custom-ssh",
+   "brand": "Killer",
+   "model": "KG-Violator Deacon &prime;24 Lace Sensor Custom SSH",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-killer-kg-violator-deacon-akira-takasaki-custom-3s",
+   "brand": "Killer",
+   "model": "KG-Violator Deacon Akira Takasaki custom 3S",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-music-man-albert-lee-hss",
+   "brand": "Music Man",
+   "model": "Albert Lee HSS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-music-man-axis-30th-anniversary",
+   "brand": "Music Man",
+   "model": "Axis 30th Anniversary",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-music-man-axis-premium-one-piece",
+   "brand": "Music Man",
+   "model": "Axis Premium One Piece",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-music-man-dustin-kensrue",
+   "brand": "Music Man",
+   "model": "Dustin Kensrue",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-music-man-rabea-massaad",
+   "brand": "Music Man",
+   "model": "Rabea Massaad",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-music-man-ryan-quot-fluff-quot-bruce",
+   "brand": "Music Man",
+   "model": "Ryan &quot;Fluff&quot; Bruce",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-1996-afg-amber-fireglo",
+   "brand": "Rickenbacker",
+   "model": "Model 1996 AFG (Amber Fireglo)",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-1996-afg-amber-fireglo",
+   "brand": "Rickenbacker",
+   "model": "Model 1996 AFG (Amber Fireglo)",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-325c58",
+   "brand": "Rickenbacker",
+   "model": "Model 325C58",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-325c58",
+   "brand": "Rickenbacker",
+   "model": "Model 325C58",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-325c64",
+   "brand": "Rickenbacker",
+   "model": "Model 325C64",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-330-12w",
+   "brand": "Rickenbacker",
+   "model": "Model 330/12W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-330-12w",
+   "brand": "Rickenbacker",
+   "model": "Model 330/12W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-330w",
+   "brand": "Rickenbacker",
+   "model": "Model 330W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-330w",
+   "brand": "Rickenbacker",
+   "model": "Model 330W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-350-12v63-liverpool",
+   "brand": "Rickenbacker",
+   "model": "Model 350/12V63 Liverpool",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-350-12v63-liverpool",
+   "brand": "Rickenbacker",
+   "model": "Model 350/12V63 Liverpool",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-350v63-liverpool",
+   "brand": "Rickenbacker",
+   "model": "Model 350V63 Liverpool",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-350v63-liverpool",
+   "brand": "Rickenbacker",
+   "model": "Model 350V63 Liverpool",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-360-12c63",
+   "brand": "Rickenbacker",
+   "model": "Model 360/12C63",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-360-12c63",
+   "brand": "Rickenbacker",
+   "model": "Model 360/12C63",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-360-12w",
+   "brand": "Rickenbacker",
+   "model": "Model 360/12W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-360-12w",
+   "brand": "Rickenbacker",
+   "model": "Model 360/12W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-360w",
+   "brand": "Rickenbacker",
+   "model": "Model 360W",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-381-12v69",
+   "brand": "Rickenbacker",
+   "model": "Model 381/12V69",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-381-12v69",
+   "brand": "Rickenbacker",
+   "model": "Model 381/12V69",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-381v69",
+   "brand": "Rickenbacker",
+   "model": "Model 381V69",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-381v69",
+   "brand": "Rickenbacker",
+   "model": "Model 381V69",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-5002v58",
+   "brand": "Rickenbacker",
+   "model": "Model 5002V58",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-5002v58",
+   "brand": "Rickenbacker",
+   "model": "Model 5002V58",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-660",
+   "brand": "Rickenbacker",
+   "model": "Model 660",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-660",
+   "brand": "Rickenbacker",
+   "model": "Model 660",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-660-12",
+   "brand": "Rickenbacker",
+   "model": "Model 660/12",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-660-12",
+   "brand": "Rickenbacker",
+   "model": "Model 660/12",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-rickenbacker-model-700c-comstock",
+   "brand": "Rickenbacker",
+   "model": "Model 700C Comstock",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-700s-shasta",
+   "brand": "Rickenbacker",
+   "model": "Model 700S Shasta",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-730l-laramie",
+   "brand": "Rickenbacker",
+   "model": "Model 730L Laramie",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-730s-shiloh",
+   "brand": "Rickenbacker",
+   "model": "Model 730S Shiloh",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-760j-jazz-bo",
+   "brand": "Rickenbacker",
+   "model": "Model 760J Jazz-bo",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-rickenbacker-model-760j-jazz-bo",
+   "brand": "Rickenbacker",
+   "model": "Model 760J Jazz-bo",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-ar-07",
+   "brand": "Schecter Japan",
+   "model": "AR-07",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-ar-07",
+   "brand": "Schecter Japan",
+   "model": "AR-07",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-bh-1-std-24",
+   "brand": "Schecter Japan",
+   "model": "BH-1-STD-24",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-bh-1-std-24",
+   "brand": "Schecter Japan",
+   "model": "BH-1-STD-24",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-ex-22-std-frt",
+   "brand": "Schecter Japan",
+   "model": "EX-22-STD-FRT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-ex-22-std-frt",
+   "brand": "Schecter Japan",
+   "model": "EX-22-STD-FRT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-kr-24-2h-fxd",
+   "brand": "Schecter Japan",
+   "model": "KR-24-2H-FXD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-kr-24-2h-fxd",
+   "brand": "Schecter Japan",
+   "model": "KR-24-2H-FXD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-mz-1",
+   "brand": "Schecter Japan",
+   "model": "MZ-1",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-mz-1",
+   "brand": "Schecter Japan",
+   "model": "MZ-1",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-nv-3-24-al",
+   "brand": "Schecter Japan",
+   "model": "NV-3-24-AL",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-nv-3-24-al",
+   "brand": "Schecter Japan",
+   "model": "NV-3-24-AL",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-pt-24-ctm-fxd",
+   "brand": "Schecter Japan",
+   "model": "PT-24-CTM-FXD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-pt-24-ctm-fxd",
+   "brand": "Schecter Japan",
+   "model": "PT-24-CTM-FXD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-s-pt-ctm-h",
+   "brand": "Schecter Japan",
+   "model": "S-PT-CTM-H",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-s-pt-ctm-h",
+   "brand": "Schecter Japan",
+   "model": "S-PT-CTM-H",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-sd-2-24-al",
+   "brand": "Schecter Japan",
+   "model": "SD-2-24-AL",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-sd-2-24-al",
+   "brand": "Schecter Japan",
+   "model": "SD-2-24-AL",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-st-ctm-vtr",
+   "brand": "Schecter Japan",
+   "model": "ST-CTM-VTR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-st-ctm-vtr",
+   "brand": "Schecter Japan",
+   "model": "ST-CTM-VTR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-schecter-japan-tr-pt-th",
+   "brand": "Schecter Japan",
+   "model": "TR-PT-TH",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-schecter-japan-tr-pt-th",
+   "brand": "Schecter Japan",
+   "model": "TR-PT-TH",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-sigma-ata-100e",
+   "brand": "Sigma",
+   "model": "ATA-100E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-grce-2-sb",
+   "brand": "Sigma",
+   "model": "GRCE-2-SB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-gwce-2-bkw",
+   "brand": "Sigma",
+   "model": "GWCE-2-BKW",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-hba-102h-tbb",
+   "brand": "Sigma",
+   "model": "HBA-102H-TBB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-hba-102h-tr",
+   "brand": "Sigma",
+   "model": "HBA-102H-TR",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-hba-102p-vsb",
+   "brand": "Sigma",
+   "model": "HBA-102P-VSB",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-hbsa-102p-an",
+   "brand": "Sigma",
+   "model": "HBSA-102P-AN",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-hbw-102h-ds",
+   "brand": "Sigma",
+   "model": "HBW-102H-DS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-ma-2",
+   "brand": "Sigma",
+   "model": "MA-2",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-ma-2e",
+   "brand": "Sigma",
+   "model": "MA-2E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-ma-6",
+   "brand": "Sigma",
+   "model": "MA-6",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-ma-6e",
+   "brand": "Sigma",
+   "model": "MA-6E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sata-200e",
+   "brand": "Sigma",
+   "model": "SATA-200E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sata-400",
+   "brand": "Sigma",
+   "model": "SATA-400",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sata-400e",
+   "brand": "Sigma",
+   "model": "SATA-400E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sma-6",
+   "brand": "Sigma",
+   "model": "SMA-6",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sma-6e",
+   "brand": "Sigma",
+   "model": "SMA-6E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sma-8",
+   "brand": "Sigma",
+   "model": "SMA-8",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-sma-8e",
+   "brand": "Sigma",
+   "model": "SMA-8E",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-sigma-tw-16e-bkw",
+   "brand": "Sigma",
+   "model": "TW-16E-BKW",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-squier-limited-edition-classic-vibe-60s-custom-esquire",
+   "brand": "Squier",
+   "model": "Limited Edition Classic Vibe™ '60s Custom Esquire®",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-tokai-breezysound",
+   "brand": "Tokai",
+   "model": "Breezysound",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-tokai-goldstar-hss",
+   "brand": "Tokai",
+   "model": "Goldstar HSS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-tokai-goldstar-sss",
+   "brand": "Tokai",
+   "model": "Goldstar SSS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-hp-zmm",
+   "brand": "Zamar",
+   "model": "HP-ZMM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-hp-zsm",
+   "brand": "Zamar",
+   "model": "HP-ZSM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-bd",
+   "brand": "Zamar",
+   "model": "ZM-BD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-bga",
+   "brand": "Zamar",
+   "model": "ZM-BGA",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-bom",
+   "brand": "Zamar",
+   "model": "ZM-BOM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-bta",
+   "brand": "Zamar",
+   "model": "ZM-BTA",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mrd",
+   "brand": "Zamar",
+   "model": "ZM-MRD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mrdc",
+   "brand": "Zamar",
+   "model": "ZM-MRDC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mrds",
+   "brand": "Zamar",
+   "model": "ZM-MRDS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mrmjc",
+   "brand": "Zamar",
+   "model": "ZM-MRMJC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mrom",
+   "brand": "Zamar",
+   "model": "ZM-MROM",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mromc",
+   "brand": "Zamar",
+   "model": "ZM-MROMC",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-mrta",
+   "brand": "Zamar",
+   "model": "ZM-MRTA",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-zamar-zm-rd",
+   "brand": "Zamar",
+   "model": "ZM-RD",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-윌로우스-2026-sunset-classic-제작기간-5개월",
+   "brand": "윌로우스",
+   "model": "2026 Sunset Classic (제작기간:5개월)",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-윌로우스-2026-sunset-modern",
+   "brand": "윌로우스",
+   "model": "2026 Sunset Modern",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-윌로우스-2026-sunset-standard-relic",
+   "brand": "윌로우스",
+   "model": "2026 Sunset Standard Relic",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-윌로우스-sunset-standard-relic-3sb-sold-out",
+   "brand": "윌로우스",
+   "model": "Sunset Standard Relic -3SB- (Sold Out)",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-윌로우스-sunset-standard-relic-frd-sold-out",
+   "brand": "윌로우스",
+   "model": "Sunset Standard Relic -FRD- (Sold Out)",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-classic-te",
+   "brand": "코로나",
+   "model": "Classic TE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-gravity-nt",
+   "brand": "코로나",
+   "model": "Gravity NT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-gravity-nt",
+   "brand": "코로나",
+   "model": "Gravity NT",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-modern-plus",
+   "brand": "코로나",
+   "model": "Modern Plus",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-plus",
+   "brand": "코로나",
+   "model": "Modern Plus",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-modern-plus-hss",
+   "brand": "코로나",
+   "model": "Modern Plus HSS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-plus-hss",
+   "brand": "코로나",
+   "model": "Modern Plus HSS",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-modern-plus-hss-mahogany",
+   "brand": "코로나",
+   "model": "Modern Plus HSS Mahogany",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-plus-hss-mahogany",
+   "brand": "코로나",
+   "model": "Modern Plus HSS Mahogany",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-modern-plus-mahogany",
+   "brand": "코로나",
+   "model": "Modern Plus Mahogany",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-plus-mahogany",
+   "brand": "코로나",
+   "model": "Modern Plus Mahogany",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-modern-plus-se",
+   "brand": "코로나",
+   "model": "Modern Plus SE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-plus-se",
+   "brand": "코로나",
+   "model": "Modern Plus SE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-modern-standard",
+   "brand": "코로나",
+   "model": "Modern Standard",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-standard-mahogany",
+   "brand": "코로나",
+   "model": "Modern Standard Mahogany",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-standard-t",
+   "brand": "코로나",
+   "model": "Modern Standard T",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-modern-standard-t-mahogany",
+   "brand": "코로나",
+   "model": "Modern Standard T Mahogany",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-prestige-standard",
+   "brand": "코로나",
+   "model": "Prestige Standard",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-prestige-standard",
+   "brand": "코로나",
+   "model": "Prestige Standard",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-코로나-standard-plus-st",
+   "brand": "코로나",
+   "model": "Standard Plus ST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-코로나-standard-st",
+   "brand": "코로나",
+   "model": "Standard ST",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "판매중인데 공식 가격 없음"
+  },
+  {
+   "id": "exp-피어리스-pd-75-bevel",
+   "brand": "피어리스",
+   "model": "PD-75 BEVEL",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pd-75-nature",
+   "brand": "피어리스",
+   "model": "PD-75 NATURE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pd-75-passion",
+   "brand": "피어리스",
+   "model": "PD-75 PASSION",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pgac-75-bevel",
+   "brand": "피어리스",
+   "model": "PGAC-75 BEVEL",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pgac-75-nature",
+   "brand": "피어리스",
+   "model": "PGAC-75 NATURE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pgac-75-passion",
+   "brand": "피어리스",
+   "model": "PGAC-75 PASSION",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pom-75-nature",
+   "brand": "피어리스",
+   "model": "POM-75 NATURE",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
+  {
+   "id": "exp-피어리스-pom-75-passion",
+   "brand": "피어리스",
+   "model": "POM-75 PASSION",
+   "file": "guitars.official.expanded.json",
+   "severity": "info",
+   "problem": "주요 사양 부족"
+  },
   {
    "id": "lineup-b-c-rich-andy-james-signature-assassin-6",
    "brand": "B.C Rich",

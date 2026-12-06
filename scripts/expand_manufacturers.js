@@ -18,7 +18,9 @@ const path = require("path");
 
 const DATA_DIR = path.join(__dirname, "..", "backend", "data");
 const OUT_FILE = path.join(DATA_DIR, "guitars.official.expanded.json");
+const CATALOG_FILE = path.join(DATA_DIR, "guitars.catalog.json");
 const DRY_RUN = process.argv.includes("--dry-run");
+const CATALOG_ONLY = process.argv.includes("--catalog-only");
 const TODAY = new Date().toISOString().slice(0, 10);
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
@@ -41,6 +43,12 @@ const decodeHtml = (s) =>
     .replace(/&#038;|&amp;/g, "&")
     .replace(/&trade;|&#8482;/g, "")
     .replace(/&reg;|&#174;/g, "")
+    .replace(/&oacute;/gi, "ó")
+    .replace(/&aacute;/gi, "á")
+    .replace(/&eacute;/gi, "é")
+    .replace(/&iacute;/gi, "í")
+    .replace(/&uacute;/gi, "ú")
+    .replace(/&ntilde;/gi, "ñ")
     .replace(/&nbsp;/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
@@ -80,9 +88,11 @@ function isExcludedProduct(title, productType = "", url = "") {
       return true;
     }
   }
-  if (/\/(bass|basses|ukulele|accessories|parts|amps|pedals|merch)\//i.test(u)) return true;
+  if (/\/(bass|basses|ukulele|accessories|parts|amps|pedals|merch|discontinued|feed)\//i.test(u)) return true;
+  if (/\/(e-jb|e-amaze|e-ap|e-bb|e-bottombump|e-lw|g-jb|g-bb|g-amaze|g-ap|e2-ap|ccllb\d)\b/i.test(u)) return true;
   if (/model-400[0-9]/i.test(title) || /model-400[0-9]/i.test(u)) return true; // Rickenbacker 4000 series basses
   if (/hard\s*puncher/i.test(title)) return true; // Tokai Hard Puncher is P-Bass
+  if (/\b(sample\s+product|product\s+list|discontinued|deposit|custom\s+setup|setup\s+service)\b/i.test(title)) return true;
   return false;
 }
 
@@ -308,6 +318,7 @@ async function collectHtmlCatalog({
   sourceNote,
   cleanTitle,
   currencyHint,
+  preferTitle = false,
 }) {
   const listRes = await fetchText(listUrl);
   if (listRes.status !== "ok") return { brand, status: listRes.status, code: listRes.code, records: [] };
@@ -329,10 +340,14 @@ async function collectHtmlCatalog({
     const page = await fetchText(url);
     if (page.status !== "ok") return;
     const html = page.text;
-    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
-    const titleTag = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
-    const ogTitle = html.match(/property="og:title"\s+content="([^"]+)"/i)?.[1];
-    let model = decodeHtml(h1 || ogTitle || titleTag || "");
+    const h1Text = decodeHtml(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "");
+    const ogText = decodeHtml(
+      html.match(/property="og:title"\s+content="([^"]+)"/i)?.[1] ||
+        html.match(/content="([^"]+)"\s+property="og:title"/i)?.[1] ||
+        ""
+    );
+    const titleText = decodeHtml(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
+    let model = preferTitle ? ogText || titleText || h1Text : h1Text || ogText || titleText;
     if (cleanTitle) model = cleanTitle(model);
     model = model.slice(0, 120).trim();
     if (!model || model.length < 2 || isExcludedProduct(model, "", url)) return;
@@ -566,49 +581,113 @@ async function main() {
       collectHtmlCatalog({
         brand: "E-II",
         brandTier: "해외 하이엔드",
-        listUrl: "https://www.espguitars.com/products?categories=e-ii-series",
-        linkRegex: /href="(\/products\/\d+-[^"#?]+)"/gi,
-        resolveUrl: (u) => `https://www.espguitars.com${u}`,
-        limit: 18,
-        sourceNote: "ESP Guitars 공식 사이트 (E-II 시리즈)",
-        cleanTitle: (t) => t.replace(/^E-II\s+/i, "").replace(/\s*-\s*The ESP Guitar Company.*$/i, ""),
-        currencyHint: "USD",
-      }),
-    () =>
-      collectHtmlCatalog({
-        brand: "Navigator",
-        brandTier: "해외 하이엔드",
-        listUrl: "https://espguitars.co.jp/tag/navigator/",
-        linkRegex: /href="(https:\/\/espguitars\.co\.jp\/productinfo\/\d+\/?)"/gi,
+        listUrl: "https://espguitars.co.jp/products/e-2/",
+        linkRegex: /href="(https:\/\/espguitars\.co\.jp\/products\/e-2\/(?!feed\/)[a-z0-9-]+\/?)"/gi,
         resolveUrl: (u) => u,
-        limit: 12,
-        sourceNote: "ESP Japan 공식 사이트 (Navigator)",
-        cleanTitle: (t) => t.replace(/\s*\|\s*ESP GUITARS.*$/i, "").replace(/^Navigator\s+/i, ""),
+        limit: 14,
+        sourceNote: "ESP Japan 공식 사이트 (E-II 시리즈)",
+        cleanTitle: (t) => t.replace(/\s*\|\s*ESP GUITARS.*$/i, "").replace(/^E-II\s+/i, ""),
         currencyHint: "JPY",
+        preferTitle: true,
       }),
     () =>
       collectHtmlCatalog({
         brand: "Edwards",
         brandTier: "해외 중견/부티크",
-        listUrl: "https://espguitars.co.jp/tag/edwards/",
-        linkRegex: /href="(https:\/\/espguitars\.co\.jp\/productinfo\/\d+\/?)"/gi,
+        listUrl: "https://espguitars.co.jp/products/edwards/",
+        linkRegex: /href="(https:\/\/espguitars\.co\.jp\/products\/edwards\/e-[a-z0-9-]+\/?)"/gi,
         resolveUrl: (u) => u,
-        limit: 15,
+        limit: 16,
         sourceNote: "ESP Japan 공식 사이트 (EDWARDS)",
         cleanTitle: (t) => t.replace(/\s*\|\s*ESP GUITARS.*$/i, "").replace(/^EDWARDS\s+/i, ""),
         currencyHint: "JPY",
+        preferTitle: true,
       }),
     () =>
       collectHtmlCatalog({
         brand: "GrassRoots",
         brandTier: "해외 중견/부티크",
-        listUrl: "https://espguitars.co.jp/tag/grassroots/",
-        linkRegex: /href="(https:\/\/espguitars\.co\.jp\/productinfo\/\d+\/?)"/gi,
+        listUrl: "https://espguitars.co.jp/products/grassroots/",
+        linkRegex: /href="(https:\/\/espguitars\.co\.jp\/products\/grassroots\/g-[a-z0-9-]+\/?)"/gi,
         resolveUrl: (u) => u,
-        limit: 15,
+        limit: 16,
         sourceNote: "ESP Japan 공식 사이트 (GrassRoots)",
         cleanTitle: (t) => t.replace(/\s*\|\s*ESP GUITARS.*$/i, "").replace(/^GrassRoots\s+/i, ""),
         currencyHint: "JPY",
+        preferTitle: true,
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "Schecter Japan",
+        brandTier: "해외 하이엔드",
+        listUrl: "https://schecter.co.jp/guitar-sitemap.xml",
+        linkRegex: /<loc>(https:\/\/schecter\.co\.jp\/guitar\/[a-z0-9-]+\/?)<\/loc>/gi,
+        resolveUrl: (u) => u,
+        limit: 14,
+        sourceNote: "Schecter Japan 공식 사이트",
+        cleanTitle: (t) => t.replace(/\s*\|\s*SCHECTER.*$/i, "").replace(/^SCHECTER\s+/i, ""),
+        currencyHint: "JPY",
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "Cordoba",
+        brandTier: "해외 중견/부티크",
+        listUrl: "https://www.cordobaguitars.com/sitemap.xml",
+        linkRegex: /<loc>(https:\/\/(?:www\.)?cordobaguitars\.com\/(?:fusion|iberia|luthier|protege|stage|espana|master-series)\/[a-z0-9-]+\/?)<\/loc>/gi,
+        resolveUrl: (u) => u,
+        limit: 20,
+        sourceNote: "Cordoba Guitars 공식 사이트",
+        cleanTitle: (t) =>
+          t
+            .replace(/^C[oó]rdoba\s+Guitars\s*\|\s*/i, "")
+            .replace(/\s*[-|–]\s*C[oó]rdoba.*$/i, "")
+            .replace(/^C[oó]rdoba\s+/i, ""),
+        currencyHint: "USD",
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "Cole Clark",
+        brandTier: "해외 하이엔드",
+        listUrl: "https://coleclarkguitars.com/portfolio-sitemap.xml",
+        linkRegex: /<loc>(https:\/\/coleclarkguitars\.com\/portfolio-item\/cc(?:fl|an|ll|tl|ran|san)[0-9a-z-]+\/?)<\/loc>/gi,
+        resolveUrl: (u) => u,
+        limit: 16,
+        sourceNote: "Cole Clark Guitars 공식 사이트",
+        cleanTitle: (t) => t.replace(/\s*[-|–]\s*Cole Clark.*$/i, "").replace(/^Cole Clark\s+/i, ""),
+        currencyHint: "AUD",
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "Furch",
+        brandTier: "해외 하이엔드",
+        listUrl: "https://furchguitars.com/en/instruments/blue-series/",
+        linkRegex: /href="(https:\/\/furchguitars\.com\/en\/instruments\/blue-series\/[a-z0-9-]+\/?)"/gi,
+        resolveUrl: (u) => u,
+        limit: 10,
+        sourceNote: "Furch Guitars 공식 사이트 (Blue Series)",
+        cleanTitle: (t) => t.replace(/\s*[-|–]\s*Furch.*$/i, "").replace(/^Furch\s+/i, ""),
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "Furch",
+        brandTier: "해외 하이엔드",
+        listUrl: "https://furchguitars.com/en/instruments/green-series/",
+        linkRegex: /href="(https:\/\/furchguitars\.com\/en\/instruments\/green-series\/[a-z0-9-]+\/?)"/gi,
+        resolveUrl: (u) => u,
+        limit: 10,
+        sourceNote: "Furch Guitars 공식 사이트 (Green Series)",
+        cleanTitle: (t) => t.replace(/\s*[-|–]\s*Furch.*$/i, "").replace(/^Furch\s+/i, ""),
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "Furch",
+        brandTier: "해외 하이엔드",
+        listUrl: "https://furchguitars.com/en/instruments/yellow-series/",
+        linkRegex: /href="(https:\/\/furchguitars\.com\/en\/instruments\/yellow-series\/[a-z0-9-]+\/?)"/gi,
+        resolveUrl: (u) => u,
+        limit: 10,
+        sourceNote: "Furch Guitars 공식 사이트 (Yellow Series)",
+        cleanTitle: (t) => t.replace(/\s*[-|–]\s*Furch.*$/i, "").replace(/^Furch\s+/i, ""),
       }),
     () =>
       collectHtmlCatalog({
@@ -651,15 +730,282 @@ async function main() {
         brand: "Zamar",
         brandTier: "국내 브랜드",
         listUrl: "https://zamar.co.kr/product/list.html?cate_no=4",
-        linkRegex: /href="(\/product\/detail\.html\?product_no=\d+&amp;cate_no=4[^"]*)"/gi,
+        linkRegex: /href="(\/product\/detail\.html\?product_no=\d+(?:&amp;|&)cate_no=4[^"]*)"/gi,
         resolveUrl: (u) => `https://zamar.co.kr${u.replace(/&amp;/g, "&")}`,
-        limit: 12,
+        limit: 14,
         sourceNote: "자마기타 공식 스토어",
         cleanTitle: (t) => t.replace(/\s*-\s*자마기타.*$/i, "").replace(/^자마\s*/i, ""),
         currencyHint: "KRW",
+        preferTitle: true,
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "윌로우스",
+        brandTier: "국내 브랜드",
+        listUrl: "https://mall.willowsguitar.com/goods/goods_list.php?cateCd=131",
+        linkRegex: /href="(\.\.\/goods\/goods_view\.php\?goodsNo=\d+)"/gi,
+        resolveUrl: (u) => `https://mall.willowsguitar.com${u.replace(/^\.\./, "")}`,
+        limit: 12,
+        sourceNote: "윌로우스 기타 공식 스토어 (일렉트릭)",
+        cleanTitle: (t) => t.replace(/\s*[-|]\s*윌로우스.*$/i, "").replace(/^윌로우스\s*기타\s*/i, ""),
+        currencyHint: "KRW",
+        preferTitle: true,
+      }),
+    () =>
+      collectHtmlCatalog({
+        brand: "코로나",
+        brandTier: "국내 브랜드",
+        listUrl: "https://www.coronaguitar.com/elecguitar",
+        linkRegex: /href="(https:\/\/www\.coronaguitar\.com\/(?:gravitynt|prestigestandard|standard-st|plus-st|classic-te|modern-[a-z0-9-]+|aphrodite[a-z0-9-]*|cs-[a-z0-9-]+))"/gi,
+        resolveUrl: (u) => u,
+        limit: 14,
+        sourceNote: "코로나 기타 공식 사이트",
+        cleanTitle: (t) => t.replace(/\s*\|\s*.*$/, "").replace(/^Corona\s*/i, ""),
+        currencyHint: "KRW",
+        preferTitle: true,
       }),
   ];
 
+/**
+ * 봇 차단(Cloudflare/403), JS 전용/동적 페이지, 단종 또는 소규모 커스텀 공방 등으로
+ * 자동 수집이 불가한 미수집 제조사들의 정직한 대표 모델 색인 정의.
+ * 가격·사양·평점은 창작하지 않으며 dataStatus="catalog", saleStatus="확인전", verification="unverified"로 명시한다.
+ */
+const CATALOG_INDEX_SEEDS = {
+  seagull: {
+    brand: "Seagull",
+    brandTier: "해외 중견/부티크",
+    reason: "공식 사이트 Cloudflare(403) 봇 차단으로 자동 수집 불가 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["S6 Original", "Entourage Autumn Burst", "Maritime SWS Dreadnought"],
+  },
+  navigator: {
+    brand: "Navigator",
+    brandTier: "해외 하이엔드",
+    reason: "ESP Japan 주문 제작 하이엔드 라인(정적 개별 페이지 미제공) — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["N-LP-CTM", "N-LP-STD", "N-ST-ASM", "N-TE-ASM"],
+  },
+  fodera: {
+    brand: "Fodera",
+    brandTier: "해외 하이엔드",
+    reason: "하이엔드 커스텀 베이스 주력 공방(일렉트릭 기타는 소량 주문 제작) — 대표 색인(사양·가격 확인전)",
+    models: ["Custom Shop Electric (주문 제작 색인)"],
+  },
+  dame: {
+    brand: "Dame",
+    brandTier: "국내 브랜드",
+    reason: "공식 사이트 게시판형 구조로 정형 상품 카탈로그 자동 추출 불가 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Lilies 70", "Lilies 150", "Saints T250", "Fall in Acoustic"],
+  },
+  moollon: {
+    brand: "Moollon",
+    brandTier: "국내 브랜드",
+    reason: "국내 하이엔드 부티크 공방(공식 사이트 접속 불가/주문 제작 중심) — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["S-Classic", "T-Classic", "Narcis"],
+  },
+  dynatone: {
+    brand: "Dynatone",
+    brandTier: "국내 브랜드",
+    reason: "디지털 피아노 주력 국내 악기 제조사(기타 라인업 단종/비정형) — 대표 색인(사양·가격 확인전)",
+    models: ["Acoustic Series (확인전)"],
+  },
+  segovia: {
+    brand: "Segovia",
+    brandTier: "국내 브랜드",
+    reason: "공식 사이트 접속 불가/유통 중심 국내 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["D-10", "C-10", "G-07"],
+  },
+  "young-chang": {
+    brand: "Young Chang",
+    brandTier: "국내 브랜드",
+    reason: "과거 국내 OEM·Fenix 기타 라인업 단종(공식 기타 카탈로그 미운영) — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Fenix ST", "Fenix TL", "Fenix LP"],
+  },
+  aram: {
+    brand: "Aram",
+    brandTier: "국내 브랜드",
+    reason: "공식 사이트 접속 불가/소규모 클래식·어쿠스틱 공방 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Aram Classical Series (확인전)"],
+  },
+  tune: {
+    brand: "TUNE",
+    brandTier: "국내 브랜드",
+    reason: "베이스 주력/국내 유통 라인업 비정형 — 대표 색인(사양·가격 확인전)",
+    models: ["TUNE Electric Series (확인전)"],
+  },
+  "플러피-relic-custom-shop": {
+    brand: "Fluffy",
+    brandTier: "국내 브랜드",
+    reason: "국내 소규모 레릭 커스텀 공방(주문 제작 중심) — 대표 색인(사양·가격 확인전)",
+    models: ["Relic S-Type Custom", "Relic T-Type Custom"],
+  },
+  "jb-custom-shop": {
+    brand: "JB Custom shop",
+    brandTier: "국내 브랜드",
+    reason: "국내 소규모 커스텀 공방(주문 제작 중심) — 대표 색인(사양·가격 확인전)",
+    models: ["JB Custom Electric (주문 제작 색인)"],
+  },
+  eminence: {
+    brand: "Eminence",
+    brandTier: "국내 브랜드",
+    reason: "공식 카탈로그 미운영 국내 브랜드 — 대표 색인(사양·가격 확인전)",
+    models: ["Eminence Acoustic Series (확인전)"],
+  },
+  "gilmour-guitars": {
+    brand: "Gilmour Guitars",
+    brandTier: "국내 브랜드",
+    reason: "국내 하이엔드 커스텀 공방(개별 주문 제작 중심) — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Gilmour S-Type Custom", "Gilmour T-Type Custom"],
+  },
+  덱스터: {
+    brand: "덱스터",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영/유통 중심 국내 어쿠스틱 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["D-10", "OM-10", "D-200"],
+  },
+  레독스: {
+    brand: "레독스",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영/단종 국내 일렉트릭 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Redox ST Series", "Redox LP Series"],
+  },
+  스피어: {
+    brand: "스피어",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영 국내 일렉트릭 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["RD-250", "Gladius", "Claymore"],
+  },
+  우노: {
+    brand: "우노",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영 국내 일렉트릭 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Uno Les Paul Standard", "Uno Stratocaster"],
+  },
+  지우드: {
+    brand: "지우드",
+    brandTier: "국내 브랜드",
+    reason: "공식 사이트 접속 불가 국내 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["S-100", "T-100", "D-100"],
+  },
+  파크우드: {
+    brand: "파크우드",
+    brandTier: "국내 브랜드",
+    reason: "공식 사이트 도메인 만료/단종 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["PW310M", "PW320M", "PW370M"],
+  },
+  크라켄: {
+    brand: "크라켄",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영 국내 커스텀·일렉트릭 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["Kraken Custom ST", "Kraken Custom Superstrat"],
+  },
+  브리티시: {
+    brand: "브리티시",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영 국내 어쿠스틱 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["BD-10", "BO-10", "DUKE 100"],
+  },
+  벤티볼리오: {
+    brand: "벤티볼리오",
+    brandTier: "국내 브랜드",
+    reason: "공식 온라인 카탈로그 미운영 국내 어쿠스틱 브랜드 — 대표 모델명 색인(사양·가격 확인전)",
+    models: ["D-100", "OM-100"],
+  },
+  오봉기타: {
+    brand: "오봉기타",
+    brandTier: "국내 브랜드",
+    reason: "국내 소규모 수제 공방(주문 제작 중심) — 대표 색인(사양·가격 확인전)",
+    models: ["오봉 수제 어쿠스틱 (주문 제작 색인)"],
+  },
+  심로악기: {
+    brand: "심로악기",
+    brandTier: "국내 브랜드",
+    reason: "현악기 중심 국내 악기 제조사(기타 라인업 공식 페이지 미제공) — 대표 색인(사양·가격 확인전)",
+    models: ["심로 클래식·어쿠스틱 시리즈 (확인전)"],
+  },
+};
+
+function loadAllManufacturers() {
+  const base = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "manufacturers.json"), "utf8"));
+  const overrides = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "manufacturers.overrides.json"), "utf8"));
+  const extra = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "manufacturers.extra.json"), "utf8"));
+  return base.map((m) => ({ ...m, ...(overrides[m.id] || {}) })).concat(extra);
+}
+
+function syncCatalogIndex() {
+  const mfrs = loadAllManufacturers();
+  const catalog = fs.existsSync(CATALOG_FILE) ? JSON.parse(fs.readFileSync(CATALOG_FILE, "utf8")) : [];
+  const allGuitars = [];
+  const existingKeys = new Set();
+  const existingIds = new Set();
+  const coveredBrands = new Set();
+
+  for (const f of fs.readdirSync(DATA_DIR).filter((x) => /^guitars.*\.json$/.test(x)).sort()) {
+    const arr = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf8"));
+    for (const r of arr) {
+      allGuitars.push(r);
+      const bn = norm(r.brand);
+      if (bn) coveredBrands.add(bn);
+      existingKeys.add(bn + "|" + norm(r.model));
+      if (r.id) existingIds.add(r.id);
+    }
+  }
+
+  let addedCatalog = 0;
+  let newlyCoveredMfrs = 0;
+
+  for (const m of mfrs) {
+    const keys = [norm(m.id), norm(m.nameEn), norm(m.nameKo)].filter(Boolean);
+    if (keys.some((k) => coveredBrands.has(k))) continue;
+
+    const seed = CATALOG_INDEX_SEEDS[m.id];
+    const brandName = seed?.brand || m.nameEn || m.nameKo || m.id;
+    const brandTier = seed?.brandTier || (m.origin === "domestic" ? "국내 브랜드" : "해외 중견/부티크");
+    const reason =
+      seed?.reason ||
+      (m.origin === "domestic"
+        ? "소규모 국내 공방·단종 또는 공식 온라인 카탈로그 미운영 — 대표 모델 색인(사양·가격 확인전)"
+        : "공식 카탈로그 자동 수집 불가 — 대표 모델 색인(사양·가격 확인전)");
+    const models = seed?.models || [`${brandName} 대표 라인업 (확인전)`];
+
+    let mfrAdded = 0;
+    for (const model of models) {
+      const k = norm(brandName) + "|" + norm(model);
+      if (existingKeys.has(k)) continue;
+      let id = `catalog-${slug(brandName)}-${slug(model)}`;
+      for (let n = 2; existingIds.has(id); n++) id = `catalog-${slug(brandName)}-${slug(model)}-${n}`;
+
+      const q = encodeURIComponent(`${brandName} ${model}`);
+      const rec = {
+        id,
+        brand: brandName,
+        brandTier,
+        model,
+        dataStatus: "catalog",
+        saleStatus: "확인전",
+        verification: "unverified",
+        officialUrl: m.namuUrl && isHttps(m.namuUrl) ? m.namuUrl : `https://www.google.com/search?q=${q}+official`,
+        dealerSearchUrl: `https://www.mule.co.kr/bbs/market/sell?qf=title&qs=${q}`,
+        sourceNote: reason,
+      };
+      catalog.push(rec);
+      existingKeys.add(k);
+      existingIds.add(id);
+      addedCatalog++;
+      mfrAdded++;
+    }
+    if (mfrAdded > 0) {
+      coveredBrands.add(norm(brandName));
+      newlyCoveredMfrs++;
+    }
+  }
+
+  if (!DRY_RUN && addedCatalog > 0) {
+    fs.writeFileSync(CATALOG_FILE, JSON.stringify(catalog, null, 1) + "\n", "utf8");
+  }
+  return { addedCatalog, newlyCoveredMfrs, totalCatalog: catalog.length };
+}
+
+async function runOfficialJobs(existingKeys, existingIds, jobs) {
   const allRecords = [];
   const brandStats = {};
   const blocked = [];
@@ -694,16 +1040,21 @@ async function main() {
 
   const withPrice = allRecords.filter((r) => r.priceKrw > 0 || r.priceUsd > 0 || r.priceForeign).length;
   const withImage = allRecords.filter((r) => r.imageUrl).length;
+  return { totalAdded: allRecords.length, brandsCount: Object.keys(brandStats).length, withPrice, withImage, blocked, brandStats };
+}
+
+  const officialSummary = CATALOG_ONLY
+    ? { skipped: true }
+    : await runOfficialJobs(existingKeys, existingIds, jobs);
+  const catalogSummary = syncCatalogIndex();
+
   console.log(
     JSON.stringify(
       {
         dryRun: DRY_RUN,
-        totalAdded: allRecords.length,
-        brandsCount: Object.keys(brandStats).length,
-        withPrice,
-        withImage,
-        blocked,
-        brandStats,
+        catalogOnly: CATALOG_ONLY,
+        official: officialSummary,
+        catalogIndex: catalogSummary,
       },
       null,
       2
