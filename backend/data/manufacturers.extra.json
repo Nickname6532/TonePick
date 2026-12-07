@@ -581,5 +581,23 @@
   "note": "Multiscale metal guitars",
   "status": "active",
   "checkedAt": "2026-11-27"
+ },
+ {
+  "id": "fgn",
+  "nameEn": "FGN (Fujigen)",
+  "nameKo": "후지겐",
+  "origin": "foreign",
+  "parent": null,
+  "namuUrl": null,
+  "source": "market-research",
+  "confidence": "high",
+  "officialSite": "https://fgnguitars.com/",
+  "evidence": [
+   "https://fgnguitars.com/eg/neoclassic-te/nte210rah/",
+   "https://fgnguitars.com/eg/neo-classic-single-cut/nlc10rmp/"
+  ],
+  "note": "Japanese guitar manufacturer Fujigen (FGN Guitars) — Neo Classic series",
+  "status": "active",
+  "checkedAt": "2026-12-07"
  }
 ]

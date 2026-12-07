@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-06",
+ "checkedAt": "2026-12-07",
  "files": [
   "guitars.catalog.json",
   "guitars.json",
@@ -27,11 +27,11 @@
   "onSaleWithoutImage": 55
  },
  "coverage": {
-  "manufacturersTotal": 131,
-  "manufacturersWithModels": 131,
-  "manufacturersWithOfficial": 64,
-  "manufacturersWithPrice": 41,
-  "manufacturersWithReviews": 23,
+  "manufacturersTotal": 132,
+  "manufacturersWithModels": 132,
+  "manufacturersWithOfficial": 65,
+  "manufacturersWithPrice": 42,
+  "manufacturersWithReviews": 24,
   "coveragePercent": 100,
   "uncoveredManufacturers": []
  },
