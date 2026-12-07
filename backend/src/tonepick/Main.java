@@ -1,8 +1,10 @@
 package tonepick;
 
+import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -10,10 +12,13 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executors;
+import java.util.zip.GZIPOutputStream;
 
 /**
  * TonePick 백엔드 (JDK 내장 HTTP 서버, 외부 의존성 없음).
@@ -27,6 +32,12 @@ import java.util.concurrent.Executors;
  */
 public final class Main {
     private static final int MAX_BODY = 256 * 1024;
+    /**
+     * gzip 압축 최소 바이트 임계치.
+     * 256바이트 미만 응답(예: 0바이트 또는 ~50바이트 /api/health)은 gzip 헤더/트레일러(18B+)로
+     * 압축 실익이 없거나 오히려 커지므로 원본을 반환하되, Vary: Accept-Encoding 헤더는 유지한다.
+     */
+    static final int MIN_GZIP_BYTES = 256;
 
     private static Store store;
     private static Path frontendDir;
@@ -66,14 +77,15 @@ public final class Main {
             }
             String path = ex.getRequestURI().getPath();
             String query = ex.getRequestURI().getRawQuery();
+            boolean isRead = method.equals("GET") || method.equals("HEAD");
 
-            if (path.equals("/api/health") && method.equals("GET")) {
+            if (path.equals("/api/health") && isRead) {
                 json(ex, 200, healthJson());
-            } else if (path.equals("/api/manufacturers") && method.equals("GET")) {
+            } else if (path.equals("/api/manufacturers") && isRead) {
                 json(ex, 200, store.manufacturersJson());
-            } else if (path.equals("/api/used-market") && method.equals("GET")) {
+            } else if (path.equals("/api/used-market") && isRead) {
                 json(ex, 200, store.usedMarketJson());
-            } else if (path.equals("/api/guitars") && method.equals("GET")) {
+            } else if (path.equals("/api/guitars") && isRead) {
                 json(ex, 200, Json.write(store.guitars(queryParam(query, "brand"))));
             } else if (path.equals("/api/guitars") && method.equals("POST")) {
                 requireAdmin(ex);
@@ -83,7 +95,7 @@ public final class Main {
                 requireText(g, "model", 160);
                 store.addGuitar(g);
                 json(ex, 201, "{\"ok\":true}");
-            } else if (path.equals("/api/requests") && method.equals("GET")) {
+            } else if (path.equals("/api/requests") && isRead) {
                 json(ex, 200, Json.write(store.requests()));
             } else if (path.equals("/api/requests") && method.equals("POST")) {
                 Map<String, Object> r = Json.parseObject(body(ex));
@@ -190,11 +202,174 @@ public final class Main {
 
     private static void send(HttpExchange ex, int code, String type, byte[] data) throws IOException {
         addSecurityHeaders(ex);
-        ex.getResponseHeaders().set("Content-Type", type);
-        ex.sendResponseHeaders(code, data.length);
-        try (OutputStream os = ex.getResponseBody()) {
-            os.write(data);
+        Headers headers = ex.getResponseHeaders();
+        headers.set("Content-Type", type);
+
+        byte[] payload = data;
+        if (isCompressible(type)) {
+            addVaryHeader(headers, "Accept-Encoding");
+            if (!headers.containsKey("Content-Encoding")
+                    && data.length >= MIN_GZIP_BYTES
+                    && acceptsGzip(ex.getRequestHeaders().get("Accept-Encoding"))) {
+                byte[] compressed = gzip(data);
+                if (compressed.length < data.length) {
+                    payload = compressed;
+                    headers.set("Content-Encoding", "gzip");
+                }
+            }
         }
+
+        if (ex.getRequestMethod().equalsIgnoreCase("HEAD")) {
+            headers.set("Content-Length", Integer.toString(payload.length));
+            ex.sendResponseHeaders(code, -1);
+            ex.close();
+            return;
+        }
+
+        if (payload.length == 0) {
+            headers.set("Content-Length", "0");
+            ex.sendResponseHeaders(code, -1);
+            ex.close();
+            return;
+        }
+
+        ex.sendResponseHeaders(code, payload.length);
+        try (OutputStream os = ex.getResponseBody()) {
+            os.write(payload);
+        }
+    }
+
+    static boolean isCompressible(String contentType) {
+        if (contentType == null || contentType.isBlank()) return false;
+        int semi = contentType.indexOf(';');
+        String media = (semi >= 0 ? contentType.substring(0, semi) : contentType)
+                .trim()
+                .toLowerCase(Locale.ROOT);
+        if (media.startsWith("text/")) return true;
+        return media.equals("application/javascript")
+                || media.equals("application/ecmascript")
+                || media.equals("application/json")
+                || media.equals("application/xml")
+                || media.equals("application/xhtml+xml")
+                || media.equals("image/svg+xml")
+                || media.endsWith("+json")
+                || media.endsWith("+xml");
+    }
+
+    /** RFC 9110 §12.5.3 / §12.4.2 준수 Accept-Encoding 협상 (대소문자 무시, q-value 처리). */
+    static boolean acceptsGzip(List<String> headerValues) {
+        if (headerValues == null || headerValues.isEmpty()) return false;
+        boolean accepted = false;
+        boolean rejected = false;
+        for (String header : headerValues) {
+            if (header == null || header.isBlank()) continue;
+            for (String rawItem : header.split(",")) {
+                String item = rawItem.trim();
+                if (item.isEmpty()) continue;
+                String[] parts = item.split(";");
+                String coding = parts[0].trim().toLowerCase(Locale.ROOT);
+                if (!coding.equals("gzip")) continue;
+
+                double q = 1.0;
+                boolean sawQ = false;
+                boolean valid = true;
+                for (int i = 1; i < parts.length; i++) {
+                    String param = parts[i].trim();
+                    if (param.isEmpty()) continue;
+                    int eq = param.indexOf('=');
+                    if (eq < 0) continue;
+                    String k = param.substring(0, eq).trim().toLowerCase(Locale.ROOT);
+                    if (k.equals("q")) {
+                        if (sawQ) {
+                            valid = false;
+                            break;
+                        }
+                        sawQ = true;
+                        double parsed = parseQValue(param.substring(eq + 1));
+                        if (parsed < 0.0) {
+                            valid = false;
+                            break;
+                        }
+                        q = parsed;
+                    }
+                }
+                if (!valid) continue;
+                if (q == 0.0) {
+                    rejected = true;
+                } else if (q > 0.0) {
+                    accepted = true;
+                }
+            }
+        }
+        return accepted && !rejected;
+    }
+
+    private static double parseQValue(String raw) {
+        if (raw == null) return -1.0;
+        String s = raw.trim();
+        int len = s.length();
+        if (len == 0 || len > 16) return -1.0;
+        char first = s.charAt(0);
+        if (first == '0') {
+            if (len == 1) return 0.0;
+            if (s.charAt(1) != '.') return -1.0;
+            for (int i = 2; i < len; i++) {
+                char c = s.charAt(i);
+                if (c < '0' || c > '9') return -1.0;
+            }
+            return Double.parseDouble(s);
+        }
+        if (first == '1') {
+            if (len == 1) return 1.0;
+            if (s.charAt(1) != '.') return -1.0;
+            for (int i = 2; i < len; i++) {
+                if (s.charAt(i) != '0') return -1.0;
+            }
+            return 1.0;
+        }
+        return -1.0;
+    }
+
+    static void addVaryHeader(Headers headers, String token) {
+        List<String> existing = headers.get("Vary");
+        List<String> values = new ArrayList<>();
+        boolean present = false;
+        if (existing != null) {
+            for (String raw : existing) {
+                if (raw == null) continue;
+                for (String part : raw.split(",")) {
+                    String v = part.trim();
+                    if (v.isEmpty()) continue;
+                    if (v.equalsIgnoreCase(token)) {
+                        if (!present) {
+                            values.add(token);
+                            present = true;
+                        }
+                    } else if (!containsIgnoreCase(values, v)) {
+                        values.add(v);
+                    }
+                }
+            }
+        }
+        if (!present) {
+            values.add(token);
+        }
+        headers.set("Vary", String.join(", ", values));
+    }
+
+    private static boolean containsIgnoreCase(List<String> list, String target) {
+        for (String s : list) {
+            if (s.equalsIgnoreCase(target)) return true;
+        }
+        return false;
+    }
+
+    private static byte[] gzip(byte[] data) throws IOException {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream(Math.max(64, data.length / 2));
+        try (GZIPOutputStream gos = new GZIPOutputStream(baos)) {
+            gos.write(data);
+        }
+        return baos.toByteArray();
     }
 
     // --------------------------------------------------------------- static
@@ -202,7 +377,8 @@ public final class Main {
     private static void staticFile(HttpExchange ex) throws IOException {
         try {
             addSecurityHeaders(ex);
-            if (frontendDir == null || !ex.getRequestMethod().equals("GET")) {
+            String method = ex.getRequestMethod();
+            if (frontendDir == null || (!method.equals("GET") && !method.equals("HEAD"))) {
                 error(ex, 404, "not found");
                 return;
             }
@@ -230,14 +406,22 @@ public final class Main {
         if (n.endsWith(".css")) return "text/css; charset=utf-8";
         if (n.endsWith(".js") || n.endsWith(".mjs")) return "text/javascript; charset=utf-8";
         if (n.endsWith(".json")) return "application/json; charset=utf-8";
+        if (n.endsWith(".xml")) return "application/xml; charset=utf-8";
+        if (n.endsWith(".txt")) return "text/plain; charset=utf-8";
         if (n.endsWith(".svg")) return "image/svg+xml";
         if (n.endsWith(".png")) return "image/png";
         if (n.endsWith(".webp")) return "image/webp";
+        if (n.endsWith(".gif")) return "image/gif";
         if (n.endsWith(".jpg") || n.endsWith(".jpeg")) return "image/jpeg";
         if (n.endsWith(".ico")) return "image/x-icon";
         if (n.endsWith(".woff2")) return "font/woff2";
         if (n.endsWith(".woff")) return "font/woff";
         if (n.endsWith(".ttf")) return "font/ttf";
+        if (n.endsWith(".pdf")) return "application/pdf";
+        if (n.endsWith(".zip")) return "application/zip";
+        if (n.endsWith(".gz")) return "application/gzip";
+        if (n.endsWith(".mp3")) return "audio/mpeg";
+        if (n.endsWith(".mp4")) return "video/mp4";
         return "application/octet-stream";
     }
 
