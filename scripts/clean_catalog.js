@@ -70,6 +70,7 @@ function isNonGuitarAccessory(rec) {
     [/\b(overdrive|distortion|fuzz|delay|reverb|chorus|compressor|wah|looper|boost|eq|multi-?effects?)\s+pedal\b/i, "effect pedal"],
     [/\b(combo|tube|solid-?state|modeling|practice|guitar)?\s*(amplifier|amp\s+head|speaker\s+cabinet)\s*$/i, "amplifier"],
     [/\b(t-?shirt|tee|hoodie|sweatshirt|beanie|baseball\s+cap|trucker\s+hat|bar\s*stool|coffee\s+mug|coaster|keychain|sticker\s+pack|gift\s+card|care\s+kit|polish|lemon\s+oil|cleaning\s+cloth|humidifier|metronome)\b/i, "merch/care accessory"],
+    [/\b(custom\s+setup|guitar\s+setup|setup\s+service|deposit\s*only|pre-?sale.*deposit)\b/i, "service/deposit listing"],
   ];
 
   // "with ... Bridge" / "Rubber Bridge" / "with ... Amplifier" 같은 기타 본체 수식어는 제외
