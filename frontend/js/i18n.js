@@ -80,6 +80,14 @@
   var observer = null;
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   var titleKo = document.title;
+  var metaDescEl = document.querySelector('meta[name="description"]');
+  var metaDescKo = metaDescEl ? metaDescEl.getAttribute('content') || '' : '';
+  var LANG_TOGGLE_LABELS = {
+    ko: { text: 'EN', aria: 'EN — 영어로 빠르게 전환' },
+    en: { text: '한', aria: '한 — Switch to Korean' },
+    ja: { text: '한', aria: '한 — 韓国語に切替' },
+    zh: { text: '한', aria: '한 — 切换为韩语' }
+  };
 
   function translate(str, code) {
     if (code === 'ko' || !str || !/[가-힣]/.test(str)) return str;
@@ -127,6 +135,7 @@
   }
 
   function applyAttrs(el) {
+    if (el.closest && el.closest('[data-no-i18n]')) return;
     var rec = attrRec.get(el) || {};
     ATTRS.forEach(function (a) {
       if (!el.hasAttribute(a)) return;
@@ -172,7 +181,11 @@
     var sel = document.getElementById('langSelect');
     if (sel) sel.value = lang;
     var btn = document.getElementById('langToggleBtn');
-    if (btn) btn.textContent = lang === 'ko' ? 'EN' : '한';
+    if (btn) {
+      var info = LANG_TOGGLE_LABELS[lang] || LANG_TOGGLE_LABELS.ko;
+      btn.textContent = info.text;
+      btn.setAttribute('aria-label', info.aria);
+    }
   }
 
   function setLang(code) {
@@ -183,6 +196,9 @@
     run(function () {
       walk(document.body);
       document.title = translate(titleKo, code);
+      if (metaDescEl && metaDescKo) {
+        metaDescEl.setAttribute('content', translate(metaDescKo, code));
+      }
     });
     syncControls();
     document.dispatchEvent(new CustomEvent('tp-lang-change', { detail: { lang: code } }));

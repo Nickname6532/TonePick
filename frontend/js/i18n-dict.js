@@ -377,7 +377,10 @@ window.TP_I18N_DICT = [
   '중고존재 || Used available || 中古あり || 有二手',
   '국내 대기업 || Domestic major || 国内大手 || 国内大厂',
   '국내 중소·부티크 || Domestic small · boutique || 国内中小・ブティック || 国内中小·精品',
+  '국내 브랜드 || Domestic brand || 国内ブランド || 国内品牌',
   '해외 대기업 || Overseas major || 海外大手 || 海外大厂',
+  '해외 하이엔드 || Overseas high-end || 海外ハイエンド || 海外高端',
+  '해외 중견/부티크 || Overseas mid-tier / boutique || 海外中堅/ブティック || 海外中坚/精品',
   '해외 중소·부티크 || Overseas small · boutique || 海外中小・ブティック || 海外中小·精品',
   '없음 || None || なし || 无',
   '있음 || Yes || あり || 有',
@@ -482,5 +485,12 @@ window.TP_I18N_DICT = [
   '이메일 || Email || メール || 邮箱',
   '비밀번호 || Password || パスワード || 密码',
   '검증 데이터 도구 || Verified data tools || 検証データツール || 验证数据工具',
-  '검증할 JSON 또는 CSV 데이터 입력 || Enter JSON or CSV data to validate || 検証するJSONまたはCSVデータを入力 || 输入要验证的JSON或CSV数据'
+  '검증할 JSON 또는 CSV 데이터 입력 || Enter JSON or CSV data to validate || 検証するJSONまたはCSVデータを入力 || 输入要验证的JSON或CSV数据',
+  '홈으로 이동 || Go to home || ホームへ移動 || 返回首页',
+  '상세 보기 || View details || 詳細を見る || 查看详情',
+  '필터 제거 || Remove filter || フィルターを解除 || 移除筛选',
+  '평점 || Rating || 評価 || 评分',
+  '평균 평점 || Average rating || 平均評価 || 平均评分',
+  '내 기타 추가 요청 || My guitar requests || 私のギター申請 || 我的吉他申请',
+  'TonePick은 전 세계 일렉기타의 공식 스펙, 원 통화 가격, 실측 비율 도면 오버레이 비교, 공개 리뷰·평점 요약을 한눈에 탐색할 수 있는 일렉기타 카탈로그 워크스페이스입니다. || TonePick is an electric guitar catalog workspace for comparing official specs, original-currency pricing, true-scale blueprint overlays, and public rating and review summaries. || TonePickは世界中のエレキギターの公式仕様、現地通貨価格、実測比率の図面オーバーレイ比較、公開レビュー・評価要約を一目で探せるカタログワークスペースです。 || TonePick 是一个电吉他目录工作空间，可一站式浏览全球电吉他的官方规格、原币种价格、实测比例图纸叠加对比以及公开评分与评论摘要。'
 ];

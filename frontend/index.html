@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#F4F6FA" />
+  <meta name="description" content="TonePick은 전 세계 일렉기타의 공식 스펙, 원 통화 가격, 실측 비율 도면 오버레이 비교, 공개 리뷰·평점 요약을 한눈에 탐색할 수 있는 일렉기타 카탈로그 워크스페이스입니다." />
   <title>TonePick — 일렉기타 스펙 비교 · 도면 오버레이 · 맞춤 추천</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -41,12 +44,13 @@
   <header class="tp-header" id="siteHeader">
     <div class="tp-container tp-header-inner">
       <div class="flex items-center gap-2.5">
-        <button id="logoHomeBtn" type="button" class="tp-header-brand" aria-label="TonePick 홈으로 이동">
+        <button id="logoHomeBtn" type="button" class="tp-header-brand">
           <span class="tp-brand-mark" aria-hidden="true">T</span>
           <span>
-            <span class="tp-brand-title" style="display:block;">TonePick</span>
-            <span class="tp-brand-sub" style="display:block;">기타 스펙 · 도면 비교</span>
+            <span class="tp-brand-title">TonePick</span>
+            <span class="tp-brand-sub">기타 스펙 · 도면 비교</span>
           </span>
+          <span class="tp-sr-only"> 홈으로 이동</span>
         </button>
         <span id="staticModeBadge" class="tp-static-badge tp-hidden" role="status">읽기 전용 테스트 배포</span>
       </div>
@@ -68,10 +72,10 @@
 
       <!-- Auth & Quick Actions -->
       <div class="tp-header-actions">
-        <div class="tp-lang" data-no-i18n>
-          <button id="langToggleBtn" type="button" class="tp-btn tp-btn-gray" style="padding:10px 12px;font-size:13px;" aria-label="언어 빠르게 전환">EN</button>
-          <label for="langSelect" class="tp-sr-only">언어</label>
-          <select id="langSelect" class="tp-select" aria-label="언어 선택"></select>
+        <div class="tp-lang">
+          <button id="langToggleBtn" type="button" class="tp-btn tp-btn-gray" data-no-i18n style="padding:10px 12px;font-size:13px;" aria-label="EN — 영어로 빠르게 전환">EN</button>
+          <label for="langSelect" class="tp-sr-only">언어 선택</label>
+          <select id="langSelect" class="tp-select" data-no-i18n></select>
         </div>
         <button id="openIngestBtn" type="button" class="tp-btn tp-btn-soft" title="공식 스펙·도면·이미지 검증 후 일괄 등록">
           검증 데이터
@@ -309,7 +313,7 @@
         </div>
 
         <!-- Active Filters Summary -->
-        <div id="activeFilterChips" class="flex flex-wrap items-center gap-2 mt-3" aria-label="적용된 필터"></div>
+        <div id="activeFilterChips" class="flex flex-wrap items-center gap-2 mt-3" role="group" aria-label="적용된 필터"></div>
       </div>
 
       <!-- Result Header & Quick Compare Bar -->
