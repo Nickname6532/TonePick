@@ -290,7 +290,7 @@
     if (avg !== null) {
       const ratingText = avg.toFixed(1);
       const countPart = cnt > 0 ? ` · 리뷰 ${cnt}건` : '';
-      return `<span class="tp-rating-badge" aria-label="평점 ${ratingText}점${countPart}"><span class="tp-rating-star" aria-hidden="true">★</span><span>${ratingText}</span>${countPart ? `<span style="font-weight:700;">${escapeHtml(countPart)}</span>` : ''}</span>`;
+      return `<span class="tp-rating-badge"><span class="tp-sr-only">평점 </span><span class="tp-rating-star" aria-hidden="true">★</span><span>${ratingText}</span>${countPart ? `<span style="font-weight:700;">${escapeHtml(countPart)}</span>` : ''}</span>`;
     }
     if (cnt > 0) {
       return `<span class="tp-pill tp-pill-amber tp-tabular" style="font-size:12px;">리뷰 ${cnt}건</span>`;
@@ -766,8 +766,9 @@
       return;
     }
     box.innerHTML = chips.map((c) => `
-      <button type="button" class="tp-chip-btn clear-chip-btn" data-key="${escapeHtml(c.key)}" aria-label="${escapeHtml(c.label)} 필터 제거">
+      <button type="button" class="tp-chip-btn clear-chip-btn" data-key="${escapeHtml(c.key)}">
         <span>${escapeHtml(c.label)}</span>
+        <span class="tp-sr-only"> 필터 제거</span>
         <span aria-hidden="true" style="opacity:0.78;">&times;</span>
       </button>
     `).join('');
@@ -808,17 +809,17 @@
               ${matchScore !== null ? `<span class="tp-pill tp-pill-green tp-tabular">${matchScore}% 일치</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" class="icon-like-btn tp-btn ${liked ? 'tp-btn-danger' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${liked ? 'true' : 'false'}" aria-label="${escapeHtml(g.model)} 좋아요" style="padding:8px 11px;font-size:13px;">
-                <span>좋아요</span> <span class="tp-tabular">${g.likes}</span>
+              <button type="button" class="icon-like-btn tp-btn ${liked ? 'tp-btn-danger' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${liked ? 'true' : 'false'}">
+                <span>좋아요</span> <span class="tp-tabular">${g.likes}</span><span class="tp-sr-only"> (${escapeHtml(g.model)})</span>
               </button>
-              <button type="button" class="icon-fav-btn tp-btn ${faved ? 'tp-btn-amber' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${faved ? 'true' : 'false'}" aria-label="${escapeHtml(g.model)} 즐겨찾기" style="padding:8px 11px;font-size:13px;">
-                ${faved ? '저장됨' : '저장'}
+              <button type="button" class="icon-fav-btn tp-btn ${faved ? 'tp-btn-amber' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${faved ? 'true' : 'false'}">
+                <span>${faved ? '저장됨' : '저장'}</span><span class="tp-sr-only"> (${escapeHtml(g.model)})</span>
               </button>
             </div>
           </div>
 
           <!-- Official Photo + Title & Price/Rating Trigger -->
-          <button type="button" class="open-detail-trigger tp-card-trigger" data-id="${escapeHtml(g.id)}" aria-label="${escapeHtml(g.brand)} ${escapeHtml(g.model)} 상세 보기">
+          <button type="button" class="open-detail-trigger tp-card-trigger" data-id="${escapeHtml(g.id)}">
             ${renderGuitarPhotoBox(g, false)}
             <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;letter-spacing:-0.02em;line-height:1.3;color:var(--color-on-surface);">${escapeHtml(g.model)}</h3>
             <div class="tp-card-price-row">
@@ -826,6 +827,7 @@
               ${ratingBadge}
             </div>
             ${metaLine ? `<div style="font-size:13px;color:var(--color-on-surface-muted);margin-block-end:10px;">${escapeHtml(metaLine)}</div>` : ''}
+            <span class="tp-sr-only"> 상세 보기</span>
           </button>
 
           <!-- Compact Spec Metadata -->
@@ -1014,7 +1016,8 @@
             </div>
           </div>
           ${avg ? `
-            <div class="tp-review-score-box" aria-label="평균 평점 ${avg}점 (${scale}점 만점)">
+            <div class="tp-review-score-box">
+              <span class="tp-sr-only">평균 평점 </span>
               <span class="tp-rating-star" aria-hidden="true" style="font-size:20px;">★</span>
               <span class="tp-review-score-num">${avg}</span>
               <span style="font-size:13px;font-weight:700;">/ ${scale}</span>
@@ -1660,9 +1663,34 @@
     admin: 'adminHeading'
   };
 
+  let lastInputModality = 'pointer';
+
+  function bindInputModalityTracker() {
+    document.addEventListener('pointerdown', () => {
+      lastInputModality = 'pointer';
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      lastInputModality = 'keyboard';
+    }, true);
+    const skipLink = document.querySelector('.tp-skip-link');
+    const mainEl = document.getElementById('mainContent');
+    if (skipLink && mainEl) {
+      skipLink.addEventListener('click', () => {
+        if (lastInputModality === 'keyboard') {
+          mainEl.setAttribute('data-kbd-focus', 'true');
+          mainEl.addEventListener('blur', () => mainEl.removeAttribute('data-kbd-focus'), { once: true });
+        } else {
+          mainEl.removeAttribute('data-kbd-focus');
+        }
+      });
+    }
+  }
+
   function showView(viewName, opts) {
     opts = opts || {};
     const prevView = state.view;
+    const isKeyboardNav = lastInputModality === 'keyboard';
     if (viewName !== 'detail') state.lastListView = viewName;
     state.view = viewName;
 
@@ -1693,6 +1721,12 @@
       if (!opts.focusHeading && viewName !== 'detail') return;
       const heading = document.getElementById(VIEW_HEADING_IDS[viewName]);
       if (heading && typeof heading.focus === 'function') {
+        if (isKeyboardNav) {
+          heading.setAttribute('data-kbd-focus', 'true');
+          heading.addEventListener('blur', () => heading.removeAttribute('data-kbd-focus'), { once: true });
+        } else {
+          heading.removeAttribute('data-kbd-focus');
+        }
         heading.focus({ preventScroll: true });
       }
     }
@@ -1828,6 +1862,7 @@
   }
 
   function bindEvents() {
+    bindInputModalityTracker();
     bindTablistKeyboard();
 
     // Navigation
@@ -2138,6 +2173,9 @@
       btn.addEventListener('click', () => {
         state.myPageTab = btn.dataset.mytab;
         renderMyPage();
+        if (typeof btn.scrollIntoView === 'function') {
+          btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
       });
     });
 
