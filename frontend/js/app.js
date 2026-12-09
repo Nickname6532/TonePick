@@ -1298,6 +1298,31 @@
     selB.value = state.compareIds[1];
   }
 
+  function applyBlueprintImageOrientation(img, layer) {
+    if (!img || !layer) return;
+    const nw = img.naturalWidth || 0;
+    const nh = img.naturalHeight || 0;
+    if (nw <= 0 || nh <= 0) return;
+
+    const innerW = layer.clientWidth || Number(layer.dataset.innerW) || 0;
+    const innerH = layer.clientHeight || Number(layer.dataset.innerH) || 0;
+    if (innerW > 0 && innerH > 0) {
+      layer.style.setProperty('--tp-bp-inner-w', `${innerW}px`);
+      layer.style.setProperty('--tp-bp-inner-h', `${innerH}px`);
+    }
+
+    const isLayerLandscape = innerW >= innerH;
+    const isImagePortrait = nh > nw;
+    const shouldRotate = isLayerLandscape && isImagePortrait;
+
+    img.classList.toggle('tp-bp-img-rotated', shouldRotate);
+    img.classList.remove('tp-bp-img-pending');
+    img.dataset.orient = isImagePortrait ? 'portrait' : (nw > nh ? 'landscape' : 'square');
+    img.dataset.rotated = shouldRotate ? 'true' : 'false';
+    layer.dataset.orient = img.dataset.orient;
+    layer.dataset.rotated = img.dataset.rotated;
+  }
+
   function renderBlueprintCanvas() {
     const wrap = document.getElementById('blueprintCanvasWrap');
     if (!wrap) return;
@@ -1321,6 +1346,10 @@
       const bgCol = isA ? 'rgba(59, 130, 246, 0.14)' : 'rgba(244, 63, 94, 0.14)';
       const imgClass = useTint ? (isA ? 'tp-bp-img-a' : 'tp-bp-img-b') : 'tp-bp-img-raw';
       const labelTag = isA ? 'A' : 'B';
+      const boxW = Math.round(widthPx);
+      const boxH = Math.round(heightPx);
+      const innerW = Math.max(1, boxW - 2);
+      const innerH = Math.max(1, boxH - 2);
 
       const fallbackBox = `
         <div class="tp-bp-dim-fallback" style="border:1.5px dashed ${borderCol};background:${bgCol};color:#E2E8F0;display:${src ? 'none' : 'flex'};">
@@ -1330,11 +1359,11 @@
         </div>`;
 
       const imgEl = src
-        ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)} 실제 도면/사진" referrerpolicy="no-referrer" class="${imgClass}" onerror="this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='flex';}" />`
+        ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)} 실제 도면/사진" referrerpolicy="no-referrer" class="tp-bp-img ${imgClass} tp-bp-img-pending" data-orient="pending" data-rotated="false" />`
         : '';
 
       return `
-        <div class="tp-bp-layer" style="left:${Math.round(leftPx)}px;top:${Math.round(topPx)}px;width:${Math.round(widthPx)}px;height:${Math.round(heightPx)}px;opacity:${opacity};border:1px dashed ${borderCol}66;border-radius:10px;">
+        <div class="tp-bp-layer" data-slot="${labelTag}" data-inner-w="${innerW}" data-inner-h="${innerH}" data-orient="${src ? 'pending' : 'none'}" data-rotated="false" style="left:${Math.round(leftPx)}px;top:${Math.round(topPx)}px;width:${boxW}px;height:${boxH}px;--tp-bp-inner-w:${innerW}px;--tp-bp-inner-h:${innerH}px;opacity:${opacity};border:1px dashed ${borderCol}66;border-radius:10px;">
           ${imgEl}
           ${fallbackBox}
         </div>`;
@@ -1411,6 +1440,31 @@
       </div>` : '';
 
     wrap.innerHTML = refLineHtml + layersHtml + calloutTop + calloutBottom;
+
+    wrap.querySelectorAll('img.tp-bp-img').forEach((img) => {
+      const layer = img.closest('.tp-bp-layer');
+      if (!layer) return;
+      const handleLoad = () => {
+        if (!img.isConnected || img.closest('#blueprintCanvasWrap') !== wrap) return;
+        applyBlueprintImageOrientation(img, layer);
+      };
+      const handleError = () => {
+        if (!img.isConnected || img.closest('#blueprintCanvasWrap') !== wrap) return;
+        img.classList.remove('tp-bp-img-rotated', 'tp-bp-img-pending');
+        img.dataset.orient = 'error';
+        img.dataset.rotated = 'false';
+        layer.dataset.orient = 'error';
+        layer.dataset.rotated = 'false';
+        img.style.display = 'none';
+        const fb = layer.querySelector('.tp-bp-dim-fallback');
+        if (fb) fb.style.display = 'flex';
+      };
+      img.addEventListener('load', handleLoad);
+      img.addEventListener('error', handleError);
+      if (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        handleLoad();
+      }
+    });
   }
 
   function renderCompareView() {
