@@ -5,5 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p backend/out
-javac -encoding UTF-8 -d backend/out backend/src/tonepick/*.java
-exec java -cp backend/out tonepick.Main
+CP="backend/out"
+if [ -d "backend/lib" ] && compgen -G "backend/lib/*.jar" >/dev/null; then
+  CP="backend/out:backend/lib/*"
+fi
+javac -encoding UTF-8 -cp "$CP" -d backend/out backend/src/tonepick/*.java
+exec java -cp "$CP" tonepick.Main

@@ -21,14 +21,21 @@ import java.util.concurrent.Executors;
 import java.util.zip.GZIPOutputStream;
 
 /**
- * TonePick 백엔드 (JDK 내장 HTTP 서버, 외부 의존성 없음).
+ * TonePick 백엔드 (JDK 내장 HTTP 서버 + PostgreSQL 보안 인증).
  *
  * 환경 변수
- *   PORT                    기본 8080
- *   TONEPICK_DATA_DIR       기본 backend/data
- *   TONEPICK_FRONTEND_DIR   지정하면 같은 서버가 프론트엔드 정적 파일도 서빙 (기본 ../frontend 가 있으면 사용)
- *   TONEPICK_CORS_ORIGIN    기본 *  (프론트엔드를 다른 포트/도메인에서 띄울 때 사용)
- *   TONEPICK_ADMIN_TOKEN    지정하면 기타 등록/요청 상태 변경 시 X-Admin-Token 헤더 필요
+ *   PORT                      기본 8080
+ *   TONEPICK_DATA_DIR         기본 backend/data
+ *   TONEPICK_FRONTEND_DIR     지정하면 같은 서버가 프론트엔드 정적 파일도 서빙 (기본 ../frontend 가 있으면 사용)
+ *   TONEPICK_CORS_ORIGIN      기본 *  (프론트엔드를 다른 포트/도메인에서 띄울 때 사용)
+ *   TONEPICK_ADMIN_TOKEN      지정하면 기타 등록/요청 상태 변경 시 X-Admin-Token 헤더 필요
+ *   TONEPICK_DB_URL           기본 jdbc:postgresql://localhost:5432/tonepick
+ *   TONEPICK_DB_USER          기본 현재 OS 사용자명
+ *   TONEPICK_DB_PASSWORD      기본 빈 문자열
+ *   TONEPICK_ENC_KEY          Base64 32바이트 AES-256-GCM 키 (운영 필수)
+ *   TONEPICK_BLIND_INDEX_KEY  Base64 32바이트 HMAC-SHA256 Blind Index 키 (운영 필수)
+ *   TONEPICK_PASSWORD_PEPPER  (선택) 비밀번호 전처리 Pepper
+ *   TONEPICK_COOKIE_SECURE    true 지정 시 세션 쿠키에 Secure 플래그 강제 (HTTPS 프록시 헤더 자동 감지 포함)
  */
 public final class Main {
     private static final int MAX_BODY = 256 * 1024;
@@ -40,9 +47,12 @@ public final class Main {
     static final int MIN_GZIP_BYTES = 256;
 
     private static Store store;
+    private static Database database;
+    private static AuthService authService;
     private static Path frontendDir;
     private static String cors;
     private static String adminToken;
+    private static boolean forceSecureCookie;
 
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(env("PORT", "8080"));
@@ -51,7 +61,15 @@ public final class Main {
         frontendDir = Files.isDirectory(fe) ? fe : null;
         cors = env("TONEPICK_CORS_ORIGIN", "*");
         adminToken = env("TONEPICK_ADMIN_TOKEN", "");
+        forceSecureCookie = env("TONEPICK_COOKIE_SECURE", "false").equalsIgnoreCase("true");
+
         store = new Store(data);
+        CryptoConfig cryptoConfig = CryptoConfig.load(data);
+        PasswordHasher passwordHasher = new PasswordHasher(cryptoConfig.passwordPepper());
+        PiiCipher piiCipher = new PiiCipher(cryptoConfig);
+        database = Database.fromEnv(data);
+        boolean dbReady = database.tryInitialize();
+        authService = new AuthService(new UserRepository(database), passwordHasher, piiCipher);
 
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/api/", Main::api);
@@ -61,6 +79,7 @@ public final class Main {
         System.out.println("TonePick backend  http://localhost:" + port + "/api/health");
         System.out.println("data     : " + data);
         System.out.println("frontend : " + (frontendDir == null ? "(not served)" : frontendDir));
+        System.out.println("database : " + database.url() + " (" + (dbReady ? "connected" : "unavailable") + ")");
     }
 
     // ------------------------------------------------------------------ API
@@ -81,6 +100,33 @@ public final class Main {
 
             if (path.equals("/api/health") && isRead) {
                 json(ex, 200, healthJson());
+            } else if (path.equals("/api/auth/register") && method.equals("POST")) {
+                noStore(ex);
+                Map<String, Object> req = Json.parseObject(body(ex));
+                String email = requireStringField(req, "email");
+                String password = requireStringField(req, "password");
+                String displayName = requireStringField(req, "displayName");
+                AuthService.UserProfile created = authService.register(email, password, displayName);
+                json(ex, 201, Json.write(created.toJsonMap()));
+            } else if (path.equals("/api/auth/login") && method.equals("POST")) {
+                noStore(ex);
+                Map<String, Object> req = Json.parseObject(body(ex));
+                String email = requireStringField(req, "email");
+                String password = requireStringField(req, "password");
+                AuthService.LoginResult result = authService.login(email, password);
+                setSessionCookie(ex, result.sessionToken(), result.maxAgeSeconds());
+                json(ex, 200, Json.write(result.user().toJsonMap()));
+            } else if (path.equals("/api/auth/me") && method.equals("GET")) {
+                noStore(ex);
+                String token = extractCookie(ex, AuthService.SESSION_COOKIE_NAME);
+                AuthService.UserProfile me = authService.authenticate(token);
+                json(ex, 200, Json.write(me.toJsonMap()));
+            } else if (path.equals("/api/auth/logout") && method.equals("POST")) {
+                noStore(ex);
+                String token = extractCookie(ex, AuthService.SESSION_COOKIE_NAME);
+                authService.logout(token);
+                clearSessionCookie(ex);
+                json(ex, 200, "{\"ok\":true}");
             } else if (path.equals("/api/manufacturers") && isRead) {
                 json(ex, 200, store.manufacturersJson());
             } else if (path.equals("/api/used-market") && isRead) {
@@ -117,6 +163,14 @@ public final class Main {
             } else {
                 error(ex, 404, "not found");
             }
+        } catch (AuthService.AuthException e) {
+            if (e.retryAfterSeconds() > 0) {
+                ex.getResponseHeaders().set("Retry-After", Long.toString(e.retryAfterSeconds()));
+            }
+            error(ex, e.statusCode(), e.getMessage());
+        } catch (PiiCipher.CryptoException e) {
+            System.err.println("[TonePick Security] Crypto error: " + e.getMessage());
+            error(ex, 500, "internal error");
         } catch (SecurityException e) {
             error(ex, 403, e.getMessage());
         } catch (IllegalArgumentException e) {
@@ -144,6 +198,7 @@ public final class Main {
         }
         health.put("guitars", guitarCount);
         health.put("manufacturers", manufacturerCount);
+        health.put("database", database != null && database.isHealthy() ? "connected" : "unavailable");
         return Json.write(health);
     }
 
@@ -158,6 +213,59 @@ public final class Main {
         if (!(v instanceof String) || ((String) v).isBlank() || ((String) v).length() > max) {
             throw new IllegalArgumentException("invalid field: " + key);
         }
+    }
+
+    private static String requireStringField(Map<String, Object> m, String key) {
+        Object v = m.get(key);
+        if (!(v instanceof String s)) {
+            throw new IllegalArgumentException("invalid field: " + key);
+        }
+        return s;
+    }
+
+    private static void setSessionCookie(HttpExchange ex, String token, long maxAgeSeconds) {
+        StringBuilder cookie = new StringBuilder();
+        cookie.append(AuthService.SESSION_COOKIE_NAME).append('=').append(token);
+        cookie.append("; HttpOnly; SameSite=Lax; Path=/; Max-Age=").append(maxAgeSeconds);
+        if (isSecureRequest(ex)) {
+            cookie.append("; Secure");
+        }
+        ex.getResponseHeaders().add("Set-Cookie", cookie.toString());
+    }
+
+    private static void clearSessionCookie(HttpExchange ex) {
+        StringBuilder cookie = new StringBuilder();
+        cookie.append(AuthService.SESSION_COOKIE_NAME).append("=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
+        if (isSecureRequest(ex)) {
+            cookie.append("; Secure");
+        }
+        ex.getResponseHeaders().add("Set-Cookie", cookie.toString());
+    }
+
+    private static boolean isSecureRequest(HttpExchange ex) {
+        if (forceSecureCookie) return true;
+        String proto = ex.getRequestHeaders().getFirst("X-Forwarded-Proto");
+        return proto != null && proto.trim().equalsIgnoreCase("https");
+    }
+
+    private static String extractCookie(HttpExchange ex, String name) {
+        List<String> headers = ex.getRequestHeaders().get("Cookie");
+        if (headers == null) return null;
+        for (String header : headers) {
+            if (header == null) continue;
+            for (String part : header.split(";")) {
+                int eq = part.indexOf('=');
+                if (eq > 0 && part.substring(0, eq).trim().equals(name)) {
+                    return part.substring(eq + 1).trim();
+                }
+            }
+        }
+        return null;
+    }
+
+    private static void noStore(HttpExchange ex) {
+        ex.getResponseHeaders().set("Cache-Control", "no-store");
+        ex.getResponseHeaders().set("Pragma", "no-cache");
     }
 
     private static String body(HttpExchange ex) throws IOException {
@@ -182,6 +290,9 @@ public final class Main {
     private static void addCors(HttpExchange ex) {
         var h = ex.getResponseHeaders();
         h.set("Access-Control-Allow-Origin", cors);
+        if (!"*".equals(cors)) {
+            h.set("Access-Control-Allow-Credentials", "true");
+        }
         h.set("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
         h.set("Access-Control-Allow-Headers", "Content-Type, X-Admin-Token");
     }
