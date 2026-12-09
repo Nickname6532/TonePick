@@ -758,7 +758,7 @@ body {
 .tp-textarea {
   inline-size: 100%;
   max-inline-size: 100%;
-  background: var(--color-surface-container-low);
+  background-color: var(--color-surface-container-low);
   border: 1px solid var(--color-outline);
   border-radius: var(--radius-md);
   padding: 10px 12px;
@@ -766,13 +766,31 @@ body {
   color: var(--color-on-surface);
   transition: border-color var(--dur-state) var(--ease-studio),
               box-shadow var(--dur-state) var(--ease-studio),
-              background-color var(--dur-state) var(--ease-studio);
+              background-color var(--dur-state) var(--ease-studio),
+              color var(--dur-state) var(--ease-studio);
   font-family: inherit;
 }
 
 .tp-select,
 .tp-input {
   min-block-size: var(--tap-target-min);
+}
+
+.tp-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-block: 10px;
+  padding-inline: 12px 34px;
+  line-height: 1.25;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.25 6.25L8 10L11.75 6.25' stroke='%23334155' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+}
+
+.tp-select:hover {
+  border-color: #94A3B8;
 }
 
 .tp-textarea {
@@ -784,7 +802,7 @@ body {
 .tp-input:focus,
 .tp-textarea:focus {
   border-color: var(--color-primary);
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 
@@ -1652,25 +1670,75 @@ a.tp-source-card:hover {
    Language Selector & Scroll Lock
    ===================================================================== */
 .tp-lang {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-.tp-lang select {
+.tp-lang select,
+#langSelect {
+  -webkit-appearance: none;
+  appearance: none;
   inline-size: auto;
-  min-inline-size: 86px;
-  padding: 8px 10px;
+  min-inline-size: 104px;
+  min-block-size: var(--tap-target-min);
+  padding-block: 10px;
+  padding-inline: 12px 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(203, 213, 225, 0.65);
+  background-color: var(--color-surface-container);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.25 6.25L8 10L11.75 6.25' stroke='%23334155' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+  color: var(--color-on-surface-variant);
+  font-family: inherit;
   font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color var(--dur-state) var(--ease-studio),
+              border-color var(--dur-state) var(--ease-studio),
+              color var(--dur-state) var(--ease-studio),
+              box-shadow var(--dur-state) var(--ease-studio);
+}
+.tp-lang select:hover,
+#langSelect:hover {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+  border-color: var(--color-outline);
+}
+.tp-lang select:focus,
+#langSelect:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 @media (max-width: 480px) {
   #langToggleBtn {
     display: none;
   }
-  .tp-lang select {
+  .tp-lang select,
+  #langSelect {
     display: inline-block;
-    min-inline-size: 68px;
-    padding: 8px 4px;
+    min-inline-size: 84px;
+    padding-block: 8px;
+    padding-inline: 9px 26px;
+    background-position: right 7px center;
+    background-size: 14px 14px;
     font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+}
+@media (forced-colors: active) {
+  .tp-select,
+  .tp-lang select,
+  #langSelect {
+    -webkit-appearance: menulist;
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 12px;
   }
 }
 
