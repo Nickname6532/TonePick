@@ -16,7 +16,10 @@
         var h = location.hash || '';
         var v = null;
         if (/^#\/guitar\//.test(h)) v = 'detail';
-        else if (/^#\/(quiz|login|signup)$/.test(h)) v = h.slice(2);
+        else if (h === '#/quiz') v = 'quiz';
+        /* login/signup 은 읽기 전용(정적) 모드면 탐색으로 돌려보낸다. 모드는 데이터 로딩 후에야 알 수 있으므로
+           그때까지 어떤 뷰도 표시하지 않는다('pending'). */
+        else if (h === '#/login' || h === '#/signup') v = 'pending';
         else if (/^#\/?explore(\?.*)?$/.test(h)) v = 'explore';
         else if (h) v = 'explore';
         else {

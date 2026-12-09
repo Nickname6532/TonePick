@@ -1275,7 +1275,13 @@
     }
     state.activeDetailId = null;
 
-    const hashView = (location.hash.match(/^#\/(quiz|login|signup)$/) || [])[1];
+    let hashView = (location.hash.match(/^#\/(quiz|login|signup)$/) || [])[1];
+    if ((hashView === 'login' || hashView === 'signup') && isStaticModeActive() && !state.currentUser) {
+      // 읽기 전용 모드에서는 로그인·가입 화면에 직접 접근해도 탐색 화면으로 돌려보낸다.
+      state.explorePage = 1;
+      syncExploreHash(1, { replace: true });
+      hashView = null;
+    }
     if (hashView) {
       showView(hashView, Object.assign({ scrollTop: true }, opts));
       return;
@@ -2007,6 +2013,12 @@
       const el = document.getElementById(id);
       if (el) el.classList.toggle('tp-hidden', !isStatic);
     });
+    // 정적(읽기 전용) 모드에는 서버가 없어 로그인·가입이 localStorage 에만 남으므로 진입점을 숨긴다.
+    const hideAuth = isStatic && !state.currentUser;
+    ['authActionBtn', 'signupActionBtn', 'myAuthBtn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('tp-hidden', hideAuth);
+    });
   }
 
   function syncHeaderAndAlgoUI() {
@@ -2037,6 +2049,9 @@
     if (viewName === 'admin' && (!state.currentUser || state.currentUser.role !== 'admin')) {
       showToast('어드민 계정으로 로그인해야 접근할 수 있습니다.');
       return;
+    }
+    if ((viewName === 'login' || viewName === 'signup') && isStaticModeActive() && !state.currentUser) {
+      viewName = 'explore';
     }
     if (viewName === 'explore') {
       syncExploreHash(state.explorePage, { replace: state.view === 'explore' && location.hash === buildExploreHash(state.explorePage) });
@@ -3064,6 +3079,7 @@
       renderExplore();
     },
     loginAs,
+    isStatic: isStaticModeActive,
     go: switchView,
     toast: showToast,
     escapeHtml,
@@ -3076,7 +3092,8 @@
     bindIngestEvents();
     // 데이터 로딩 전에도 부트 뷰(index.html head 스크립트가 결정)가 비어 보이지 않도록 먼저 그린다.
     const bootView = document.documentElement.getAttribute('data-boot-view');
-    if ((bootView === 'quiz' || bootView === 'login' || bootView === 'signup') && window.TPQuiz) {
+    // login/signup 은 읽기 전용 모드 여부(데이터 로딩 후 확정)에 따라 탐색으로 돌려보내므로 미리 그리지 않는다.
+    if (bootView === 'quiz' && window.TPQuiz) {
       window.TPQuiz.onShow(bootView);
       bootPaintedView = bootView;
     }

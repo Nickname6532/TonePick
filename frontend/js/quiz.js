@@ -182,7 +182,7 @@
           '<button type="button" class="tq-cta" id="quizExploreBtn">내 취향순으로 전체 기타 보기</button>' +
           '<button type="button" class="tq-ghost" id="quizRetryBtn">다시 하기</button>' +
         '</div>' +
-        (signedIn ? '' :
+        (signedIn || (A.isStatic && A.isStatic()) ? '' :
           '<div class="tq-save"><div><strong class="tq-save-title">결과를 계정에 저장해 둘까요?</strong>' +
           '<p class="tq-save-desc">가입하면 좋아요·즐겨찾기와 함께 추천 결과가 남아요.</p></div>' +
           '<a class="tq-ghost tq-save-btn" href="#/signup">회원가입</a></div>') +
@@ -194,11 +194,6 @@
   /* =====================================================================
      2. MOCK AUTH (localStorage)
      ===================================================================== */
-  var BUILTIN = {
-    'admin@tonepick.kr': { name: 'TonePick 어드민', role: 'admin', pw: 'admin1234' },
-    'user@tonepick.kr': { name: 'tonepick 체험', role: 'user', pw: 'user1234' }
-  };
-
   function loadUsers() {
     try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; } catch (e) { return {}; }
   }
@@ -359,7 +354,7 @@
 
       var email = $('suEmail').value.trim().toLowerCase();
       var users = loadUsers();
-      if (users[email] || BUILTIN[email]) {
+      if (users[email]) {
         setError('suEmail', '이미 가입된 이메일이에요. 아래 링크로 로그인해 주세요.');
         $('suEmail').focus();
         return;
@@ -397,10 +392,6 @@
           '<button type="submit" class="tq-cta" id="loginSubmit">로그인</button>' +
         '</form>' +
         '<p class="ta-switch"><a class="ta-link" href="#/signup">아직 계정이 없나요? 회원가입 하러가기</a></p>' +
-        '<details class="ta-demo"><summary>체험용 계정 보기</summary>' +
-          '<p>일반 유저: user@tonepick.kr / user1234</p><p>어드민: admin@tonepick.kr / admin1234</p>' +
-          '<p class="ta-demo-note">데모 환경이에요. 계정 정보는 이 브라우저에만 저장되고 서버로 전송되지 않아요.</p>' +
-        '</details>' +
       '</div>';
     bindPasswordToggles(root);
 
@@ -428,11 +419,6 @@
         setFormError('loginFormError', '이메일 또는 비밀번호가 일치하지 않아요. 다시 확인해 주세요.');
         $('liPw').focus();
       };
-      var built = BUILTIN[email];
-      if (built) {
-        if (built.pw === pw) app().loginAs(email, built.role, built.name); else fail();
-        return;
-      }
       var u = loadUsers()[email];
       if (!u) { fail(); return; }
       hashPassword(pw, u.salt).then(function (hash) {
