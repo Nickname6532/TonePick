@@ -384,6 +384,7 @@
   function computeMatchScore(guitar) {
     const pref = getUserPref();
     if (!pref) return null;
+    if (pref.quiz && window.TPRec) return window.TPRec.scoreGuitar(guitar, pref.quiz).score;
     let score = 38;
     if (guitar.bodyShape === pref.bodyShape) score += 22;
     if (guitar.toneFeel === pref.tone) score += 18;
@@ -992,7 +993,13 @@
       showToast('찾을 수 없는 기타입니다.');
     }
     state.activeDetailId = null;
+    const hashView = (location.hash.match(/^#\/(quiz|login|signup)$/) || [])[1];
+    if (hashView) {
+      showView(hashView, Object.assign({ scrollTop: true }, opts || {}));
+      return;
+    }
     document.title = I18N ? I18N.t(TITLE_KO) : TITLE_KO;
+    if (state.view === 'login' || state.view === 'signup') state.view = state.lastListView || 'explore';
     showView(state.view === 'detail' ? (state.lastListView || 'explore') : state.view, Object.assign({ restoreScroll: true }, opts || {}));
   }
 
@@ -1133,7 +1140,7 @@
             <div class="tp-well">
               <div style="font-size:14px;font-weight:800;margin-block-end:10px;">톤 & 연주감 프로파일</div>
               ${[
-                ['클린 톤', g.toneScores.clean, '#2563EB'],
+                ['클린 톤', g.toneScores.clean, '#3F6B2B'],
                 ['크런치 / 드라이브', g.toneScores.crunch, '#047857'],
                 ['하이게인 / 메탈', g.toneScores.highGain, '#DC2626'],
                 ['연주 편의성', g.toneScores.playability, '#6D28D9']
@@ -1565,7 +1572,7 @@
 
     const pref = getUserPref();
     document.getElementById('myPrefSummary').innerHTML = pref
-      ? `<b>저장된 내 취향 프로필:</b> ${pref.purpose === 'beginner' ? '취미 입문' : '추가 구매'} · 바디 <b>${escapeHtml(pref.bodyShape)}</b> · 컬러 <b>${escapeHtml(pref.color)}</b> · 톤 <b>${escapeHtml(pref.tone)}</b> · 픽업 <b>${escapeHtml(pref.pickup)}</b> (추천 알고리즘: <b>${state.algoEnabled ? 'ON' : 'OFF'}</b>)`
+      ? `<b>저장된 내 취향 프로필:</b> ${pref.purpose === 'beginner' ? '취미 입문' : '추가 구매'} · 바디 <b>${escapeHtml(pref.bodyShape || '상관없음')}</b> · 컬러 <b>${escapeHtml(pref.color || '상관없음')}</b> · 톤 <b>${escapeHtml(pref.tone || '상관없음')}</b> · 픽업 <b>${escapeHtml(pref.pickup || '상관없음')}</b> (추천 알고리즘: <b>${state.algoEnabled ? 'ON' : 'OFF'}</b>)`
       : '아직 취향 추천 프로필이 설정되지 않았습니다. 오른쪽 <b>[취향 추천 재설정]</b>을 눌러 맞춤 추천을 시작해 보세요.';
 
     const favIds = getFavList();
@@ -1679,6 +1686,7 @@
   function syncHeaderAndAlgoUI() {
     const user = state.currentUser;
     document.getElementById('authActionBtn').textContent = user ? `${user.name} · 로그아웃` : '로그인';
+    document.getElementById('signupActionBtn').classList.toggle('tp-hidden', !!user);
     document.getElementById('userRolePill').textContent = user ? (user.role === 'admin' ? '어드민' : `${user.name}`) : '게스트 모드';
 
     const isAdmin = user && user.role === 'admin';
@@ -1693,7 +1701,7 @@
     sw.setAttribute('aria-checked', state.algoEnabled ? 'true' : 'false');
     const pref = getUserPref();
     document.getElementById('algoStatusText').textContent = state.algoEnabled
-      ? (pref ? `ON · ${pref.bodyShape} / ${pref.tone} 우선 노출` : 'ON · 취향을 설정해 주세요')
+      ? (pref ? `ON · ${[pref.bodyShape, pref.tone].filter(Boolean).join(' / ') || '내 취향'} 우선 노출` : 'ON · 취향을 설정해 주세요')
       : 'OFF · 기본 정렬 모드';
 
     syncStaticModeUI();
@@ -1704,11 +1712,14 @@
       showToast('어드민 계정으로 로그인해야 접근할 수 있습니다.');
       return;
     }
-    if (currentDetailId()) history.pushState(null, '', location.pathname + location.search);
+    if (location.hash) history.pushState(null, '', location.pathname + location.search);
     showView(viewName, { scrollTop: true, focusHeading: true });
   }
 
   const VIEW_HEADING_IDS = {
+    quiz: 'quizHeading',
+    login: 'loginHeading',
+    signup: 'signupHeading',
     explore: 'exploreHeading',
     compare: 'compareHeading',
     used: 'usedHeading',
@@ -1745,11 +1756,11 @@
     opts = opts || {};
     const prevView = state.view;
     const isKeyboardNav = lastInputModality === 'keyboard';
-    if (viewName !== 'detail') state.lastListView = viewName;
+    if (viewName !== 'detail' && viewName !== 'login' && viewName !== 'signup') state.lastListView = viewName;
     state.view = viewName;
 
     function applyDomUpdate() {
-      ['explore', 'compare', 'mypage', 'admin', 'detail', 'used'].forEach((v) => {
+      ['quiz', 'login', 'signup', 'explore', 'compare', 'mypage', 'admin', 'detail', 'used'].forEach((v) => {
         document.getElementById(`view-${v}`).classList.toggle('tp-hidden', v !== viewName);
       });
       const navView = viewName === 'detail' ? (state.lastListView === 'used' ? 'used' : 'explore') : viewName;
@@ -1759,6 +1770,7 @@
         if (isActive) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
+      if ((viewName === 'quiz' || viewName === 'login' || viewName === 'signup') && window.TPQuiz) window.TPQuiz.onShow(viewName);
       if (viewName === 'explore') renderExplore();
       if (viewName === 'used') renderUsedView();
       if (viewName === 'compare') renderCompareView();
@@ -1803,21 +1815,19 @@
     }
   }
 
-  function loginAs(email, role) {
-    const name = role === 'admin' ? 'TonePick 어드민' : email.split('@')[0];
+  /* mock 인증: 가입/로그인 화면(quiz.js)에서 검증을 마친 뒤 호출. 서버 없음 → localStorage 세션. */
+  function loginAs(email, role, displayName) {
+    const name = displayName || (role === 'admin' ? 'TonePick 어드민' : email.split('@')[0]);
+    // 로그인 전 게스트로 푼 퀴즈 결과는 계정에 이어 붙인다(계정에 이미 있으면 유지).
+    if (!state.userPrefs[email] && state.userPrefs.guest) state.userPrefs[email] = state.userPrefs.guest;
     state.currentUser = { email, name, role };
     saveState();
-    closeModal('loginModal');
     syncHeaderAndAlgoUI();
     renderExplore();
     if (state.view === 'mypage') renderMyPage();
     showToast(`${name}님으로 로그인되었습니다.`);
-
-    if (!state.userPrefs[email]) {
-      setTimeout(() => {
-        openModal('onboardingModal');
-      }, 260);
-    }
+    if (location.hash) history.pushState(null, '', location.pathname + location.search);
+    showView(state.userPrefs[email] ? 'explore' : 'quiz', { scrollTop: true, focusHeading: true });
   }
 
   function logout() {
@@ -1949,53 +1959,21 @@
     // Auth buttons
     document.getElementById('authActionBtn').addEventListener('click', () => {
       if (state.currentUser) logout();
-      else openModal('loginModal');
+      else switchView('login');
     });
+    document.getElementById('signupActionBtn').addEventListener('click', () => switchView('signup'));
     document.getElementById('myAuthBtn').addEventListener('click', () => {
       if (state.currentUser) logout();
-      else openModal('loginModal');
-    });
-    document.getElementById('closeLoginModal').addEventListener('click', () => closeModal('loginModal'));
-    document.getElementById('quickUserLoginBtn').addEventListener('click', () => loginAs('user@tonepick.kr', 'user'));
-    document.getElementById('quickAdminLoginBtn').addEventListener('click', () => loginAs('admin@tonepick.kr', 'admin'));
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const pw = document.getElementById('loginPassword').value.trim();
-      if (!email) return;
-      const isAdmin = email.toLowerCase() === 'admin@tonepick.kr' && pw === 'admin1234';
-      loginAs(email, isAdmin ? 'admin' : 'user');
+      else switchView('login');
     });
 
     // Onboarding & Recommendation Algorithm Toggle
-    document.getElementById('openOnboardingBtn').addEventListener('click', () => openModal('onboardingModal'));
-    document.getElementById('myPrefBtn').addEventListener('click', () => openModal('onboardingModal'));
-    document.getElementById('closeOnboardingModal').addEventListener('click', () => closeModal('onboardingModal'));
-    document.getElementById('skipOnboardingBtn').addEventListener('click', () => closeModal('onboardingModal'));
-    document.getElementById('onboardingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pref = {
-        purpose: document.getElementById('obPurpose').value,
-        bodyShape: document.getElementById('obBodyShape').value,
-        color: document.getElementById('obColor').value,
-        tone: document.getElementById('obTone').value,
-        pickup: document.getElementById('obPickup').value
-      };
-      state.userPrefs[getCurrentUserKey()] = pref;
-      state.algoEnabled = true;
-      state.sortBy = 'recommend';
-      document.getElementById('sortSelect').value = 'recommend';
-      saveState();
-      closeModal('onboardingModal');
-      syncHeaderAndAlgoUI();
-      renderExplore();
-      if (state.view === 'mypage') renderMyPage();
-      showToast('맞춤 추천 알고리즘이 켜졌습니다! 취향 일치율 순으로 정렬했어요.');
-    });
+    document.getElementById('openOnboardingBtn').addEventListener('click', () => switchView('quiz'));
+    document.getElementById('myPrefBtn').addEventListener('click', () => switchView('quiz'));
 
     document.getElementById('algoToggleSwitch').addEventListener('click', () => {
       if (!state.algoEnabled && !getUserPref()) {
-        openModal('onboardingModal');
+        switchView('quiz');
         return;
       }
       state.algoEnabled = !state.algoEnabled;
@@ -2276,7 +2254,7 @@
     });
 
     // Close modals on backdrop click
-    ['loginModal', 'onboardingModal', 'requestModal'].forEach((id) => {
+    ['requestModal'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -2361,7 +2339,7 @@
       imageUrl: r.imageUrl ? String(r.imageUrl).trim() : '',
       targetLevel: r.targetLevel || '공식 검증 등록',
       colorFamily: r.colorFamily || 'Black',
-      colorHex: r.colorHex || '#2563EB',
+      colorHex: r.colorHex || '#3F6B2B',
       colorAccent: r.colorAccent || '#93C5FD',
       colorName: r.colorName || 'Official Finish',
       bodyShape: String(r.bodyShape).trim(),
@@ -2703,6 +2681,29 @@
     }
   }
 
+  /* quiz.js(퀴즈/가입/로그인 화면)가 쓰는 최소 브리지 */
+  window.TPApp = {
+    getState: () => state,
+    getGuitars: () => state.guitars,
+    getPref: getUserPref,
+    savePref(pref) {
+      state.userPrefs[getCurrentUserKey()] = pref;
+      state.algoEnabled = true;
+      state.sortBy = 'recommend';
+      const sel = document.getElementById('sortSelect');
+      if (sel) sel.value = 'recommend';
+      saveState();
+      syncHeaderAndAlgoUI();
+      renderExplore();
+    },
+    applyRecommendedSort() { renderExplore(); },
+    loginAs,
+    go: switchView,
+    toast: showToast,
+    escapeHtml,
+    formatPrice
+  };
+
   async function init() {
     loadState();
     bindEvents();
@@ -2717,6 +2718,8 @@
     renderCatalogStats();
     syncHeaderAndAlgoUI();
     renderExplore();
+    // 첫 페이지: 취향 퀴즈를 아직 안 푼 방문자는 퀴즈로 시작, 푼 적 있으면 탐색 화면으로.
+    if (!location.hash && !getUserPref()) state.view = 'quiz';
     route({ initial: true });
   }
 
