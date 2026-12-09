@@ -305,6 +305,18 @@ body {
 
 .tp-hidden { display: none !important; }
 
+/* 부트 뷰: index.html head 스크립트가 <html data-boot-view="…"> 를 설정하면
+   app.js 라우팅이 끝나기 전까지 해당 뷰만 표시한다(다른 뷰 깜빡임 방지). */
+html[data-boot-view] main > section[id^="view-"] { display: none !important; }
+html[data-boot-view="quiz"] #view-quiz,
+html[data-boot-view="login"] #view-login,
+html[data-boot-view="signup"] #view-signup,
+html[data-boot-view="explore"] #view-explore,
+html[data-boot-view="detail"] #view-detail,
+html[data-boot-view="compare"] #view-compare,
+html[data-boot-view="used"] #view-used,
+html[data-boot-view="mypage"] #view-mypage { display: block !important; }
+
 /* Utility fallbacks matching Tailwind classes used in markup/templates */
 .flex { display: flex; }
 .flex-col { flex-direction: column; }

@@ -6,6 +6,36 @@
   <meta name="theme-color" content="#F5F5EC" />
   <meta name="description" content="TonePick은 전 세계 일렉기타의 공식 스펙, 원 통화 가격, 실측 비율 도면 오버레이 비교, 공개 리뷰·평점 요약을 한눈에 탐색할 수 있는 일렉기타 카탈로그 워크스페이스입니다." />
   <title>TonePick — 일렉기타 스펙 비교 · 도면 오버레이 · 맞춤 추천</title>
+  <script>
+    /* 부트 뷰 결정(렌더 이전): 새로고침 시 맞춤 추천 등 다른 뷰가 먼저 보이지 않도록
+       현재 URL 해시/히스토리 상태로 첫 화면을 정해 <html data-boot-view>에 기록한다.
+       css/style.css 의 [data-boot-view] 규칙이 해당 뷰만 표시하고, app.js init() 이
+       라우팅을 마치면 속성을 제거한다. 판정 로직은 app.js route()/init() 과 동일해야 한다. */
+    (function () {
+      try {
+        var h = location.hash || '';
+        var v = null;
+        if (/^#\/guitar\//.test(h)) v = 'detail';
+        else if (/^#\/(quiz|login|signup)$/.test(h)) v = h.slice(2);
+        else if (/^#\/?explore(\?.*)?$/.test(h)) v = 'explore';
+        else if (h) v = 'explore';
+        else {
+          var sv = history.state && history.state.view;
+          if (sv === 'compare' || sv === 'used' || sv === 'mypage') v = sv;
+          else {
+            var hasPref = false;
+            try {
+              var saved = JSON.parse(localStorage.getItem('tonepick_guitar_studio_v3') || '{}');
+              var key = saved.currentUser && saved.currentUser.email ? saved.currentUser.email : 'guest';
+              hasPref = !!(saved.userPrefs && saved.userPrefs[key]);
+            } catch (e) { /* 저장소 접근 불가 → 선호 없음으로 간주 */ }
+            v = hasPref ? 'explore' : 'quiz';
+          }
+        }
+        document.documentElement.setAttribute('data-boot-view', v);
+      } catch (e) { /* 실패 시 기본 마크업 그대로 */ }
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />

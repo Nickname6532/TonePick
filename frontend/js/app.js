@@ -2083,6 +2083,8 @@
     }
   }
 
+  let bootPaintedView = null;
+
   function showView(viewName, opts) {
     opts = opts || {};
     const prevView = state.view;
@@ -2101,7 +2103,9 @@
         if (isActive) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
-      if ((viewName === 'quiz' || viewName === 'login' || viewName === 'signup') && window.TPQuiz) window.TPQuiz.onShow(viewName);
+      // init() 이 데이터 로딩 전에 이미 그린 부트 뷰는 입력 중인 폼이 지워지지 않도록 다시 그리지 않는다.
+      const alreadyPainted = opts.initial && bootPaintedView === viewName;
+      if ((viewName === 'quiz' || viewName === 'login' || viewName === 'signup') && window.TPQuiz && !alreadyPainted) window.TPQuiz.onShow(viewName);
       if (viewName === 'explore') renderExplore();
       if (viewName === 'used') renderUsedView();
       if (viewName === 'compare') renderCompareView();
@@ -3070,6 +3074,12 @@
     loadState();
     bindEvents();
     bindIngestEvents();
+    // 데이터 로딩 전에도 부트 뷰(index.html head 스크립트가 결정)가 비어 보이지 않도록 먼저 그린다.
+    const bootView = document.documentElement.getAttribute('data-boot-view');
+    if ((bootView === 'quiz' || bootView === 'login' || bootView === 'signup') && window.TPQuiz) {
+      window.TPQuiz.onShow(bootView);
+      bootPaintedView = bootView;
+    }
     try {
       await loadRemoteData();
     } catch (e) {
@@ -3085,8 +3095,11 @@
     if (initialExploreHash) {
       state.view = 'explore';
       state.explorePage = initialExploreHash.page;
-    } else if (!location.hash && !getUserPref()) {
-      state.view = 'quiz';
+    } else if (!location.hash) {
+      // 해시 없는 화면(도면 비교·중고매물·마이페이지)은 새로고침 시 히스토리 상태로 복원한다.
+      const savedView = history.state && history.state.view;
+      if (savedView === 'compare' || savedView === 'used' || savedView === 'mypage') state.view = savedView;
+      else if (!getUserPref()) state.view = 'quiz';
     }
     lastExploreFilterSig = getExploreFilterSig();
     renderExplore();
@@ -3098,6 +3111,8 @@
       );
     }
     route({ initial: true });
+    document.documentElement.removeAttribute('data-boot-view');
+    bootPaintedView = null;
   }
 
   if (document.readyState === 'loading') {
