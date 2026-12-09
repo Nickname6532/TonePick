@@ -1,14 +1,19 @@
 package tonepick;
 
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Properties;
 import java.util.UUID;
 
 /**
@@ -23,6 +28,8 @@ public final class AuthSecurityTest {
         testArgon2idWithPepper();
         testAesGcmAeadAndTamperAndAadSwap();
         testKeyRotationAndBlindIndex();
+        testSqlExceptionMappingTo503();
+        testDevSecretsFileCreatedWith0600Permissions();
         testDatabaseGracefulFallbackWhenUnavailable();
         testPostgresIntegrationAndDbTamper();
         System.out.println("ALL_TESTS_PASSED (" + passed + " assertions)");
@@ -146,6 +153,82 @@ public final class AuthSecurityTest {
         assertTrue(Arrays.equals(bi1, bi2), "email blind index normalizes case and whitespace");
         assertTrue(!Arrays.equals(bi1, bi3), "distinct emails yield distinct blind indexes");
         System.out.println("[PASS] Key rotation (v1->v2) and HMAC-SHA256 blind index normalization");
+    }
+
+    private static void testSqlExceptionMappingTo503() {
+        String[] unavailableStates = {"3D000", "28000", "28P01", "53300", "08001", "57P01"};
+        for (String state : unavailableStates) {
+            AuthService.AuthException mapped = AuthService.mapSqlException(new SQLException("pg error " + state, state));
+            assertEquals(503, mapped.statusCode(), "SQLState " + state + " must map to 503");
+            assertEquals("authentication database unavailable", mapped.getMessage(),
+                    "SQLState " + state + " must return unavailable message");
+        }
+
+        // null SQLState -> 503
+        AuthService.AuthException nullState = AuthService.mapSqlException(new SQLException("driver error"));
+        assertEquals(503, nullState.statusCode(), "null SQLState maps to 503");
+
+        // Chained getNextException() with 3D000 -> 503
+        SQLException outerNext = new SQLException("outer", "XX000");
+        outerNext.setNextException(new SQLException("db missing", "3D000"));
+        AuthService.AuthException nextMapped = AuthService.mapSqlException(outerNext);
+        assertEquals(503, nextMapped.statusCode(), "chained getNextException(3D000) maps to 503");
+
+        // Chained getCause() with 28P01 -> 503
+        SQLException outerCause = new SQLException("outer", "XX000", new SQLException("auth failed", "28P01"));
+        AuthService.AuthException causeMapped = AuthService.mapSqlException(outerCause);
+        assertEquals(503, causeMapped.statusCode(), "chained getCause(28P01) maps to 503");
+
+        // Non-availability SQLState (syntax error 42601) -> 500
+        AuthService.AuthException syntaxErr = AuthService.mapSqlException(new SQLException("syntax error", "42601"));
+        assertEquals(500, syntaxErr.statusCode(), "SQLState 42601 maps to 500");
+        assertEquals("database error", syntaxErr.getMessage(), "SQLState 42601 message");
+
+        // Real PostgreSQL 3D000 against nonexistent DB name on localhost:5432
+        String defaultUser = System.getProperty("user.name", "postgres");
+        Database missingDb = new Database(
+                "jdbc:postgresql://localhost:5432/tonepick_nonexistent_qa_3d000_check",
+                defaultUser,
+                "",
+                null);
+        assertTrue(!missingDb.tryInitialize(), "nonexistent DB tryInitialize returns false");
+        assertTrue(!missingDb.isHealthy(), "nonexistent DB reports unhealthy");
+        CryptoConfig cfg = new CryptoConfig(1, Map.of(1, CryptoConfig.randomKeyBytes()), CryptoConfig.randomKeyBytes(), null, false);
+        AuthService authMissingDb = new AuthService(new UserRepository(missingDb), new PasswordHasher(19456, 2, 1, null), new PiiCipher(cfg));
+        AuthService.AuthException live3d000 = assertThrows(AuthService.AuthException.class,
+                () -> authMissingDb.login("qa@tonepick.test", "password1234"),
+                "login against 3D000 nonexistent DB throws AuthException");
+        assertEquals(503, live3d000.statusCode(), "live 3D000 maps to HTTP 503");
+        assertEquals("authentication database unavailable", live3d000.getMessage(), "live 3D000 unavailable message");
+        System.out.println("[PASS] SQLState 3D000/28000/28P01/53300/08001/57P01 & chain mapping to 503");
+    }
+
+    private static void testDevSecretsFileCreatedWith0600Permissions() throws Exception {
+        Path tmpDir = Files.createTempDirectory("tonepick-dev-secrets-test-");
+        Path secretsFile = tmpDir.resolve(".dev-secrets.properties");
+        try {
+            Properties created = CryptoConfig.loadOrCreateDevSecrets(secretsFile);
+            assertTrue(Files.isRegularFile(secretsFile), "dev secrets file created");
+            String perms = PosixFilePermissions.toString(Files.getPosixFilePermissions(secretsFile));
+            assertEquals("rw-------", perms, "dev secrets file must be created with 0600 (rw-------) permissions");
+            assertTrue(Base64.getDecoder().decode(created.getProperty("TONEPICK_ENC_KEY")).length == 32,
+                    "generated TONEPICK_ENC_KEY is 32 bytes");
+            assertTrue(Base64.getDecoder().decode(created.getProperty("TONEPICK_BLIND_INDEX_KEY")).length == 32,
+                    "generated TONEPICK_BLIND_INDEX_KEY is 32 bytes");
+
+            // Re-loading preserves keys and 0600 permissions
+            Properties reloaded = CryptoConfig.loadOrCreateDevSecrets(secretsFile);
+            assertEquals(created.getProperty("TONEPICK_ENC_KEY"), reloaded.getProperty("TONEPICK_ENC_KEY"),
+                    "reload preserves TONEPICK_ENC_KEY");
+            assertEquals(created.getProperty("TONEPICK_BLIND_INDEX_KEY"), reloaded.getProperty("TONEPICK_BLIND_INDEX_KEY"),
+                    "reload preserves TONEPICK_BLIND_INDEX_KEY");
+            assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(secretsFile)),
+                    "reloaded file retains 0600 permissions");
+            System.out.println("[PASS] Local dev secrets file created atomically with 0600 (rw-------) permissions");
+        } finally {
+            Files.deleteIfExists(secretsFile);
+            Files.deleteIfExists(tmpDir);
+        }
     }
 
     private static void testDatabaseGracefulFallbackWhenUnavailable() {

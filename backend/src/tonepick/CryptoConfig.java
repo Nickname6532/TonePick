@@ -4,14 +4,18 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.FileAttribute;
 import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.Collections;
-import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -35,6 +39,9 @@ final class CryptoConfig {
     static final int KEY_BYTES = 32;
 
     private static final String DEV_SECRETS_FILE = ".dev-secrets.properties";
+    private static final Set<PosixFilePermission> OWNER_ONLY_PERMS = PosixFilePermissions.fromString("rw-------");
+    private static final FileAttribute<Set<PosixFilePermission>> OWNER_ONLY_ATTR =
+            PosixFilePermissions.asFileAttribute(OWNER_ONLY_PERMS);
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private final int activeKeyVersion;
@@ -156,11 +163,12 @@ final class CryptoConfig {
         return buf;
     }
 
-    private static Properties loadOrCreateDevSecrets(Path path) throws IOException {
+    static Properties loadOrCreateDevSecrets(Path path) throws IOException {
+        Path normalized = path.toAbsolutePath().normalize();
         Properties props = new Properties();
         boolean changed = false;
-        if (Files.isRegularFile(path)) {
-            try (InputStream in = Files.newInputStream(path)) {
+        if (Files.isRegularFile(normalized)) {
+            try (InputStream in = Files.newInputStream(normalized)) {
                 props.load(in);
             }
         }
@@ -172,24 +180,36 @@ final class CryptoConfig {
             props.setProperty("TONEPICK_BLIND_INDEX_KEY", Base64.getEncoder().encodeToString(randomKeyBytes()));
             changed = true;
         }
-        if (changed || !Files.exists(path)) {
-            Files.createDirectories(path.getParent());
-            try (OutputStream out = Files.newOutputStream(path)) {
-                props.store(out, "TonePick local development secrets (DO NOT COMMIT; set env vars in production)");
+        if (changed || !Files.exists(normalized)) {
+            Path parent = normalized.getParent();
+            if (parent != null) {
+                Files.createDirectories(parent);
             }
-            setOwnerOnlyPermissions(path);
+            Path tmp = createOwnerOnlyTempFile(parent != null ? parent : Path.of("."));
+            try {
+                try (OutputStream out = Files.newOutputStream(tmp, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
+                    props.store(out, "TonePick local development secrets (DO NOT COMMIT; set env vars in production)");
+                }
+                try {
+                    Files.move(tmp, normalized, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                } catch (AtomicMoveNotSupportedException e) {
+                    Files.move(tmp, normalized, StandardCopyOption.REPLACE_EXISTING);
+                }
+            } catch (IOException | RuntimeException e) {
+                Files.deleteIfExists(tmp);
+                throw e;
+            }
         }
         return props;
     }
 
-    private static void setOwnerOnlyPermissions(Path path) {
+    private static Path createOwnerOnlyTempFile(Path dir) throws IOException {
         try {
-            Set<PosixFilePermission> perms = EnumSet.of(
-                    PosixFilePermission.OWNER_READ,
-                    PosixFilePermission.OWNER_WRITE);
-            Files.setPosixFilePermissions(path, perms);
-        } catch (UnsupportedOperationException | IOException e) {
-            System.err.println("[TonePick Security] Could not set 0600 permissions on " + path + ": " + e.getMessage());
+            return Files.createTempFile(dir, ".dev-secrets-", ".tmp", OWNER_ONLY_ATTR);
+        } catch (UnsupportedOperationException e) {
+            System.err.println("[TonePick Security] POSIX file attributes unsupported on " + dir
+                    + "; falling back to default temp file permissions.");
+            return Files.createTempFile(dir, ".dev-secrets-", ".tmp");
         }
     }
 

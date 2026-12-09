@@ -7,10 +7,15 @@ import java.security.SecureRandom;
 import java.sql.SQLException;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayDeque;
 import java.util.Base64;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -255,13 +260,54 @@ final class AuthService {
         return false;
     }
 
-    private static AuthException mapSqlException(SQLException e) {
-        String state = e.getSQLState();
-        // 08xxx: Connection Exception, 57Pxx: Operator Intervention / Admin Shutdown
-        if (state == null || state.startsWith("08") || state.startsWith("57")) {
+    static AuthException mapSqlException(SQLException e) {
+        if (e == null) {
+            return new AuthException(503, "authentication database unavailable");
+        }
+        Set<Throwable> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+        Deque<Throwable> queue = new ArrayDeque<>();
+        queue.add(e);
+        boolean sawExplicitSqlState = false;
+
+        while (!queue.isEmpty()) {
+            Throwable cur = queue.poll();
+            if (cur == null || !visited.add(cur)) {
+                continue;
+            }
+            if (cur instanceof SQLException sqlEx) {
+                String state = sqlEx.getSQLState();
+                if (state != null && !state.isBlank()) {
+                    sawExplicitSqlState = true;
+                    if (isUnavailableSqlState(state)) {
+                        return new AuthException(503, "authentication database unavailable");
+                    }
+                }
+                if (sqlEx.getNextException() != null) {
+                    queue.add(sqlEx.getNextException());
+                }
+            }
+            if (cur.getCause() != null) {
+                queue.add(cur.getCause());
+            }
+        }
+
+        if (!sawExplicitSqlState) {
             return new AuthException(503, "authentication database unavailable");
         }
         return new AuthException(500, "database error");
+    }
+
+    private static boolean isUnavailableSqlState(String state) {
+        // 08xxx: Connection Exception
+        // 28xxx: Invalid Authorization Specification (28000 / 28P01)
+        // 3Dxxx: Invalid Catalog Name / DB does not exist (3D000)
+        // 53xxx: Insufficient Resources / too many connections (53300)
+        // 57xxx: Operator Intervention / Admin Shutdown (57P01 / 57P03)
+        return state.startsWith("08")
+                || state.startsWith("28")
+                || state.startsWith("3D")
+                || state.startsWith("53")
+                || state.startsWith("57");
     }
 
     static final class AuthException extends RuntimeException {
