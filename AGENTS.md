@@ -67,6 +67,9 @@ node scripts/audit_catalog.js --no-network
 # JS 구문 검증
 node --check frontend/js/*.js
 
+# 추천 로직 단위 테스트
+node scripts/test_recommend.js
+
 # 정적 배포 번들 생성 (구현 완료 후)
 node scripts/export_static_bundle.js
 ```
