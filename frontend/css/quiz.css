@@ -264,9 +264,12 @@
 }
 .tq-result-main { min-inline-size: 0; }
 .tq-result-brand { font-size: 13px; font-weight: 700; color: var(--color-on-surface-muted); }
-.tq-result-name { margin: 2px 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; overflow-wrap: anywhere; }
-.tq-result-link { color: var(--color-on-surface); text-decoration: none; }
+.tq-result-name { margin: 0 0 2px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; overflow-wrap: anywhere; }
+.tq-result-link { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--color-on-surface); text-decoration: none; }
 .tq-result-link:hover { text-decoration: underline; text-decoration-color: var(--color-primary); }
+/* 링크는 하나만 두고, 포커스 링은 카드 전체에 표시 */
+.tq-result-link:focus-visible { outline: none; }
+.tq-result-card:has(.tq-result-link:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 /* 카드 전체를 링크 영역으로(48px 이상 터치 영역) */
 .tq-result-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--tq-radius); }
 .tq-result-price { font-size: 15px; font-weight: 800; color: var(--color-on-primary-container); }
@@ -330,8 +333,8 @@
   cursor: pointer;
   border-radius: 12px;
 }
-.ta-check { display: flex; align-items: center; gap: 12px; min-block-size: 48px; font-size: 14px; color: var(--color-on-surface-variant); cursor: pointer; }
-.ta-checkbox { inline-size: 24px; block-size: 24px; flex: none; accent-color: var(--color-primary); }
+.ta-check { display: flex; align-items: center; gap: 12px; min-block-size: 48px; padding-block: 4px; font-size: 14px; color: var(--color-on-surface-variant); cursor: pointer; }
+.ta-checkbox { inline-size: 28px; block-size: 28px; flex: none; accent-color: var(--color-primary); }
 .ta-banner { display: none; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--color-error-container); color: var(--color-on-error-container); font-size: 14px; font-weight: 700; }
 .ta-banner-on { display: block; }
 .ta-switch { margin: 22px 0 0; text-align: center; }
