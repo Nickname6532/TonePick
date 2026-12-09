@@ -22,10 +22,31 @@ const OUT = path.join(DATA, "guitars.official.lineup.json");
 const CATALOG = path.join(DATA, "guitars.catalog.json");
 const REPORT = path.join(dir, "lineup_report.json");
 
+const normKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "");
+function loadDomesticKeys() {
+  const readJson = (name, fallback) => {
+    const p = path.join(DATA, name);
+    return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : fallback;
+  };
+  const base = readJson("manufacturers.json", []);
+  const overrides = readJson("manufacturers.overrides.json", {});
+  const extra = readJson("manufacturers.extra.json", []);
+  const mfrs = base.map((m) => ({ ...m, ...(overrides[m.id] || {}) })).concat(extra);
+  const keys = new Set();
+  for (const m of mfrs) {
+    if (!m || m.origin !== "domestic") continue;
+    for (const v of [m.id, m.nameEn, m.nameKo]) {
+      const k = normKey(v);
+      if (k) keys.add(k);
+    }
+  }
+  return keys;
+}
+
 const BIG_FOREIGN = new Set(["Fender", "Gibson", "Ibanez", "Yamaha", "PRS", "ESP", "LTD", "Epiphone", "Squier", "Martin", "Taylor",
   "Jackson", "Charvel", "Gretsch", "Takamine", "Guild", "Music Man", "Washburn", "Ovation", "Kramer"]);
-const BIG_DOMESTIC = new Set(["Cort", "Samick"]);
-const DOMESTIC = new Set(["Cort", "Samick", "Crafter"]);
+const BIG_DOMESTIC = new Set(["Cort", "Samick", "콜트", "삼익"].map(normKey));
+const DOMESTIC = loadDomesticKeys();
 const STR_KEYS = ["bodyWood", "neckWood", "frets", "scaleLength", "headstockDesign", "pickupConfig", "pickupSelector",
   "volumeKnobs", "toneKnobs", "bridgeType", "nutType", "positionMark", "pushPull", "activePassive", "killswitch", "pickguardStyle"];
 const NUM_RANGE = { scaleMm: [550, 762], lengthMm: [600, 1250], widthMm: [200, 460] };
@@ -104,10 +125,12 @@ async function pool(items, n, fn) {
   await pool(rows, 5, async (r) => {
     if (!r || typeof r.brand !== "string" || typeof r.model !== "string" || !r.model.trim()) { stat.rejected.push("malformed row"); return; }
     if (r.saleStatus && r.saleStatus !== "판매중") { stat.rejected.push(r.brand + " " + r.model + " (not on sale)"); return; }
+    const brand = r.brand.trim();
+    const brandKey = normKey(brand);
     const rec = {
-      brand: r.brand.trim(),
+      brand,
       model: r.model.trim().slice(0, 120),
-      brandTier: DOMESTIC.has(r.brand) ? (BIG_DOMESTIC.has(r.brand) ? "국내 대기업" : "국내 중소·부티크") : (BIG_FOREIGN.has(r.brand) ? "해외 대기업" : "해외 중소·부티크"),
+      brandTier: DOMESTIC.has(brandKey) ? (BIG_DOMESTIC.has(brandKey) ? "국내 대기업" : "국내 브랜드") : (BIG_FOREIGN.has(brand) ? "해외 대기업" : "해외 중소·부티크"),
       dataStatus: "official",
       saleStatus: "판매중",
       verifiedAt: today,
