@@ -1347,6 +1347,7 @@ a.tp-source-card:hover {
 
 .tp-bp-layer {
   position: absolute;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1361,18 +1362,33 @@ a.tp-source-card:hover {
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
+  object-position: center;
   filter: url(#tpTintBlue) drop-shadow(0 0 6px rgba(59, 130, 246, 0.55));
 }
 .tp-bp-img-b {
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
+  object-position: center;
   filter: url(#tpTintCoral) drop-shadow(0 0 6px rgba(244, 63, 94, 0.55));
 }
 .tp-bp-img-raw {
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
+  object-position: center;
+}
+.tp-bp-layer > img.tp-bp-img-pending {
+  visibility: hidden;
+}
+.tp-bp-layer > img.tp-bp-img-rotated {
+  inline-size: var(--tp-bp-inner-h, 100%);
+  block-size: var(--tp-bp-inner-w, 100%);
+  max-inline-size: none;
+  max-block-size: none;
+  flex: 0 0 auto;
+  transform: rotate(90deg);
+  transform-origin: center center;
 }
 .tp-bp-dim-fallback {
   inline-size: 100%;
