@@ -1782,7 +1782,7 @@ h1, h2, h3, h4, label, p, li, td, th, a, span, div {
 .tp-grid-2 > *,
 .tp-grid-filters > *,
 .tp-grid-guitars > *,
-.flex > *:not(.tp-btn):not(.tp-nav-btn):not(.tp-switch):not(.tp-chip-btn):not(.tp-mfr-pill):not(.tp-tab-btn):not(.tp-header-brand):not(.tp-segmented-btn) {
+.flex > *:not(.tp-btn):not(.tp-nav-btn):not(.tp-switch):not(.tp-chip-btn):not(.tp-mfr-pill):not(.tp-tab-btn):not(.tp-header-brand):not(.tp-segmented-btn):not(.tp-page-btn) {
   min-inline-size: 0;
   min-width: 0;
 }
@@ -1821,5 +1821,175 @@ img, svg, canvas {
     inline-size: 100%;
     justify-content: flex-start;
     gap: 4px;
+  }
+}
+
+/* =====================================================================
+   Catalog Results Header & Accessible Pagination (48x48px Targets)
+   ===================================================================== */
+.tp-results-header {
+  scroll-margin-top: calc(var(--tp-header-height, 84px) + 14px);
+}
+
+.tp-pagination-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 28px;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.tp-pagination-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-inline-size: 100%;
+}
+
+.tp-page-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.tp-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: var(--tap-target-min);
+  min-block-size: var(--tap-target-min);
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(28, 36, 23, 0.04);
+  transition: background-color var(--dur-state) var(--ease-studio),
+              border-color var(--dur-state) var(--ease-studio),
+              color var(--dur-state) var(--ease-studio),
+              box-shadow var(--dur-state) var(--ease-studio),
+              transform 120ms var(--ease-studio);
+}
+
+.tp-page-btn:active:not(:disabled):not([aria-current="page"]) {
+  transform: scale(0.97);
+}
+
+.tp-page-btn:not(:disabled):not([aria-current="page"]):hover {
+  background-color: var(--color-primary-container);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary-container);
+  box-shadow: 0 2px 8px rgba(63, 107, 43, 0.12);
+}
+
+.tp-page-btn[aria-current="page"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(63, 107, 43, 0.28);
+  cursor: default;
+}
+
+.tp-page-btn:disabled {
+  background-color: var(--color-surface-container);
+  border-color: var(--color-outline-variant);
+  color: var(--color-on-surface-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.tp-page-num {
+  padding: 0 10px;
+}
+
+.tp-page-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tp-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 20px;
+  min-block-size: var(--tap-target-min);
+  color: var(--color-on-surface-muted);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.tp-pagination-meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-muted);
+  text-align: center;
+}
+
+@media (max-width: 639px) {
+  .tp-page-nav {
+    padding: 0;
+  }
+  .tp-page-nav-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .tp-results-header {
+    scroll-margin-top: calc(var(--tp-header-height, 144px) + 12px);
+  }
+  .tp-pagination-list {
+    gap: 4px;
+  }
+  .tp-page-num {
+    padding: 0 6px;
+  }
+  .tp-page-ellipsis {
+    min-inline-size: 16px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-page-btn:active:not(:disabled):not([aria-current="page"]) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tp-page-btn[aria-current="page"] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
   }
 }

@@ -335,9 +335,9 @@
       </div>
 
       <!-- Result Header & Quick Compare Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div id="exploreResultsHeader" class="tp-results-header flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 style="font-size:17px;font-weight:800;margin:0;">전체 기타</h2>
+          <h2 id="exploreResultsHeading" tabindex="-1" style="font-size:17px;font-weight:800;margin:0;">전체 기타</h2>
           <span id="resultCountBadge" class="tp-pill tp-pill-blue tp-tabular">0대</span>
           <span id="catalogStats" class="tp-tabular" style="font-size:13px;color:var(--color-on-surface-muted);font-weight:600;"></span>
         </div>
@@ -349,11 +349,15 @@
         </div>
       </div>
 
+      <!-- Screen-reader live region for page navigation announcements -->
+      <div id="explorePageLive" class="tp-sr-only" aria-live="polite" aria-atomic="true"></div>
+
       <!-- Guitar Cards Grid -->
       <div id="guitarGrid" class="tp-grid-guitars"></div>
-      <div id="loadMoreWrap" class="tp-hidden" style="text-align:center;margin-block-start:20px;">
-        <button id="loadMoreBtn" type="button" class="tp-btn tp-btn-soft" style="padding-inline:24px;"></button>
-      </div>
+      <nav id="explorePagination" class="tp-pagination-wrap tp-hidden" aria-label="카탈로그 페이지 탐색">
+        <ol id="explorePaginationList" class="tp-pagination-list"></ol>
+        <p id="explorePageMeta" class="tp-pagination-meta tp-tabular"></p>
+      </nav>
 
       <!-- Empty State -->
       <div id="emptyStateBox" class="tp-card tp-hidden" style="padding:48px 20px;text-align:center;">

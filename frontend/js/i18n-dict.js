@@ -643,5 +643,9 @@ window.TP_I18N_DICT = [
   '이 브라우저에서는 계정을 저장할 수 없어요. 시크릿 모드나 저장소 차단 설정을 확인해 주세요. || This browser can\'t store accounts. Check private mode or storage-blocking settings. || このブラウザではアカウントを保存できません。シークレットモードやストレージのブロック設定をご確認ください。 || 此浏览器无法保存账号,请检查隐私模式或存储拦截设置。',
   '가입이 완료됐어요. 환영해요! || You\'re signed up. Welcome! || 登録が完了しました。ようこそ! || 注册完成,欢迎!',
   '가입 처리 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요. || Something went wrong while signing up. Please try again shortly. || 登録処理中に問題が発生しました。しばらくしてからもう一度お試しください。 || 注册时出现问题,请稍后重试。',
-  '이메일 또는 비밀번호가 일치하지 않아요. 다시 확인해 주세요. || Email or password doesn\'t match. Please check again. || メールアドレスまたはパスワードが一致しません。もう一度ご確認ください。 || 邮箱或密码不匹配,请再检查一下。'
+  '이메일 또는 비밀번호가 일치하지 않아요. 다시 확인해 주세요. || Email or password doesn\'t match. Please check again. || メールアドレスまたはパスワードが一致しません。もう一度ご確認ください。 || 邮箱或密码不匹配,请再检查一下。',
+  '카탈로그 페이지 탐색 || Catalog pagination || カタログのページ移動 || 目录分页导航',
+  '이전 페이지 || Previous page || 前のページ || 上一页',
+  '다음 페이지 || Next page || 次のページ || 下一页',
+  '이전 || Previous || 前へ || 上一页'
 ];
