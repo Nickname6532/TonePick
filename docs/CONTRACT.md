@@ -199,6 +199,27 @@ TonePick/
 }
 ```
 
+### 3.4 PostgreSQL 사용자 계정·세션 스키마 (`backend/sql/schema.sql`)
+사용자 계정은 단방향 비밀번호 해시(Argon2id PHC)와 AEAD 개인정보 암호화(AES-256-GCM + AAD) + 검색용 Blind Index(HMAC-SHA256)를 분리해 PostgreSQL에 저장하며, 평문 이메일·표시 이름·비밀번호·세션 토큰은 DB에 저장하지 않습니다.
+
+- `users`:
+  - `id UUID PRIMARY KEY`
+  - `email_blind_index BYTEA UNIQUE NOT NULL CHECK (octet_length(email_blind_index) = 32)` (정규화 이메일 HMAC-SHA256)
+  - `email_encrypted TEXT NOT NULL` (`v<keyVersion>:<b64nonce>:<b64ciphertext+tag>`, AES-256-GCM + `user_id`/`email` AAD)
+  - `display_name_encrypted TEXT NOT NULL` (`v<keyVersion>:<b64nonce>:<b64ciphertext+tag>`, AES-256-GCM + `user_id`/`display_name` AAD)
+  - `password_hash TEXT NOT NULL` (`$argon2id$v=19$m=65536,t=3,p=1$<b64salt>$<b64hash>`)
+  - `key_version SMALLINT NOT NULL DEFAULT 1`
+  - `failed_login_attempts INT NOT NULL DEFAULT 0`
+  - `locked_until TIMESTAMPTZ`
+  - `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`
+  - `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`
+- `user_sessions`:
+  - `token_hash BYTEA PRIMARY KEY CHECK (octet_length(token_hash) = 32)` (세션 토큰 SHA-256 해시)
+  - `user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE`
+  - `expires_at TIMESTAMPTZ NOT NULL`
+  - `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`
+  - 인덱스: `idx_user_sessions_user_id(user_id)`, `idx_user_sessions_expires_at(expires_at)`
+
 ---
 
 ## 4. 백엔드 REST API & 정적 폴백 계약
@@ -214,6 +235,10 @@ TonePick/
 | `GET` | `/api/requests` | 요청 목록 | 기존 유지 |
 | `POST` | `/api/requests` | 요청 제출 | 기존 유지 (`status=pending` 강제) |
 | `PATCH` | `/api/requests/{id}` | 요청 상태 변경 (어드민) | 기존 유지 |
+| `POST` | `/api/auth/register` | 회원가입 (`{email, password, displayName}`) | 신규 — 입력 검증 400, 중복 이메일 409, 성공 201 `{id, email, displayName, createdAt}` (비밀번호 해시·키 미반환) |
+| `POST` | `/api/auth/login` | 로그인 (`{email, password}`) | 신규 — 미존재/오류 동일 401(더미 Argon2id 검증), 5회 실패 잠금 429, 성공 200 + `HttpOnly; SameSite=Lax; Path=/` 쿠키(HTTPS 시 `Secure`) |
+| `GET` | `/api/auth/me` | 현재 세션 사용자 조회 | 신규 — 세션 쿠키 검증 후 복호화된 `{id, email, displayName, createdAt}` 반환, 미인증 401 |
+| `POST` | `/api/auth/logout` | 로그아웃 | 신규 — DB 세션 무효화 및 세션 쿠키 만료(`Max-Age=0`), 200 `{"ok":true}` |
 
 ### 정적 배포 폴백 계약 (Cloudflare Pages 대비)
 - `scripts/export_static_bundle.js`는 `Store.java`와 **완전히 동일한 중복 제거·리뷰 병합·제조사 통계 집계 로직**으로 아래 3개 파일을 생성한다:
@@ -237,6 +262,7 @@ TonePick/
 
 ## 5. 절대 준수 원칙 (위반 시 즉시 반려)
 1. **번들러/프레임워크 도입 금지**: 정적 HTML/CSS/Vanilla JS + Java 무의존성 백엔드 구조 유지.
+   - **승인된 외부 JAR 예외 (1건)**: PostgreSQL 연동 및 Argon2id 보안 해싱에 한해 `backend/lib/postgresql-42.7.15.jar`와 `backend/lib/bcprov-jdk18on-1.87.jar` 2개 JAR만 허용하며, 공식 체크섬 대조 및 `backend/lib/SHA256SUMS` 검증을 유지한다.
 2. **가짜 데이터·임의 추정 금지**: 공식/공개 출처 없는 가짜 가격·리뷰·도면 생성 금지, 임의 환율 환산 금지, 봇 차단/CAPTCHA 우회 금지.
 3. **오프라인 안전 CSS 유지**: Tailwind CDN 실패 시에도 `.tp-*` 클래스로 레이아웃이 완전히 유지되어야 함.
 4. **다국어 무결성**: UI 문구 추가/변경 시 `frontend/js/i18n-dict.js` 4개 언어(`ko`/`en`/`ja`/`zh`) 동기화 필수.
