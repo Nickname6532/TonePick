@@ -8,8 +8,11 @@
 
   var Rec = window.TPRec;
   var ANY = Rec.ANY;
-  var QUESTIONS = Rec.QUESTIONS;
-  var TOTAL = QUESTIONS.length;
+  /* 질문 세트는 첫 단계(기타 종류)의 답에 따라 달라진다. */
+  function curType() { return quiz.answers.type === 'acoustic' ? 'acoustic' : 'electric'; }
+  function qs() { return Rec.questionsFor(curType()); }
+  function total() { return qs().length; }
+  function typeWord(t) { return (t || curType()) === 'acoustic' ? '어쿠스틱 기타' : '일렉기타'; }
   var USERS_KEY = 'tonepick.users.v1';
 
   function app() { return window.TPApp; }
@@ -28,7 +31,7 @@
   }
 
   function optionLabel(qid, value) {
-    var q = QUESTIONS.filter(function (x) { return x.id === qid; })[0];
+    var q = (qid === 'type' ? [Rec.TYPE_QUESTION] : qs()).filter(function (x) { return x.id === qid; })[0];
     var o = q && q.options.filter(function (x) { return x.value === value; })[0];
     return o ? o.label : '';
   }
@@ -46,11 +49,28 @@
     quiz.step = -1;
     quiz.showingResult = false;
     var prev = savedAnswers();
+    var A = app();
+    var picked = quiz.answers.type || (A && A.getGuitarType && A.getGuitarType()) || '';
+    var T = Rec.TYPE_QUESTION;
+    var cards = T.options.map(function (o, idx) {
+      var id = 'tq-type-' + idx;
+      return '<label class="tq-type tq-type-' + esc(o.value) + '" for="' + id + '">' +
+        '<input type="radio" class="tq-radio tq-type-radio" name="type" id="' + id + '" value="' + esc(o.value) + '"' + (picked === o.value ? ' checked' : '') + ' />' +
+        '<span class="tq-type-art" aria-hidden="true"></span>' +
+        '<span class="tq-type-body">' +
+          '<span class="tq-type-label">' + esc(o.label) + '</span>' +
+          '<span class="tq-type-desc">' + esc(o.desc) + '</span>' +
+        '</span>' +
+        '<span class="tq-check" aria-hidden="true"></span>' +
+      '</label>';
+    }).join('');
     stage(
       '<div class="tq-intro">' +
         '<p class="tq-kicker">30초 맞춤 기타 추천</p>' +
-        '<h1 id="quizHeading" tabindex="-1" class="tq-title tq-title-xl">나에게 딱 맞는 일렉기타,<br />질문 ' + TOTAL + '개면 충분해요</h1>' +
-        '<p class="tq-sub">사운드, 색상, 픽업, 연주 스타일, 예산, 경력까지 한 번에 하나씩만 물어볼게요. 정답은 없어요.</p>' +
+        '<h1 id="quizHeading" tabindex="-1" class="tq-title tq-title-xl">나에게 딱 맞는 기타,<br />먼저 종류부터 골라 볼까요?</h1>' +
+        '<p class="tq-sub" id="quizHint">고른 종류에 맞춰 질문과 추천 기준이 달라져요. 정답은 없어요.</p>' +
+        '<div class="tq-types" role="radiogroup" aria-labelledby="quizHeading" aria-describedby="quizHint">' + cards + '</div>' +
+        '<p class="tq-error" id="quizError" role="alert"></p>' +
         '<ul class="tq-points" aria-label="추천 방식 안내">' +
           '<li>공식 출처로 확인된 스펙만 사용해요</li>' +
           '<li>원화 가격은 환율 환산 없이 그대로 비교해요</li>' +
@@ -61,15 +81,45 @@
           (prev ? '<button type="button" class="tq-ghost" id="quizPrevResultBtn">이전 추천 결과 보기</button>' : '') +
         '</div>' +
       '</div>', 'tq-fade', quiet);
-    $('quizStartBtn').addEventListener('click', function () { quiz.answers = {}; goStep(0, 'fwd'); });
+    function begin(t) {
+      quiz.answers = { type: t };
+      if (A && A.setGuitarType) A.setGuitarType(t);
+      goStep(0, 'fwd');
+    }
+    document.querySelectorAll('.tq-type-radio').forEach(function (r) {
+      r.addEventListener('change', function () {
+        quiz.answers.type = r.value;
+        $('quizError').textContent = '';
+        if (A && A.setGuitarType) A.setGuitarType(r.value, { silent: true });
+      });
+      // 마우스/터치로 고르면 바로 시작. 키보드는 '시작하기'를 눌러 이동한다.
+      r.addEventListener('click', function (e) {
+        if (e.detail > 0) setTimeout(function () { begin(r.value); }, reducedMotion() ? 0 : 200);
+      });
+    });
+    $('quizStartBtn').addEventListener('click', function () {
+      var t = quiz.answers.type;
+      if (!t) {
+        $('quizError').textContent = '기타 종류를 하나 선택해 주세요.';
+        var first = document.querySelector('.tq-type-radio');
+        if (first) first.focus();
+        return;
+      }
+      begin(t);
+    });
     var pr = $('quizPrevResultBtn');
-    if (pr) pr.addEventListener('click', function () { quiz.answers = Object.assign({}, prev); renderResult(); });
+    if (pr) pr.addEventListener('click', function () {
+      quiz.answers = Object.assign({}, prev);
+      if (A && A.setGuitarType) A.setGuitarType(curType());
+      renderResult();
+    });
   }
 
   function goStep(i, dir) {
     quiz.dir = dir;
     quiz.step = i;
-    var q = QUESTIONS[i];
+    var TOTAL = total();
+    var q = qs()[i];
     var cur = quiz.answers[q.id];
     var pct = Math.round((i / TOTAL) * 100);
     var opts = q.options.map(function (o, idx) {
@@ -132,7 +182,7 @@
   }
 
   function summaryChips() {
-    return QUESTIONS.map(function (q) {
+    return [Rec.TYPE_QUESTION].concat(qs()).map(function (q) {
       var v = quiz.answers[q.id];
       if (!v || v === ANY) return '';
       return '<li class="tq-chip">' + esc(optionLabel(q.id, v)) + '</li>';
@@ -188,7 +238,7 @@
           '<a class="tq-ghost tq-save-btn" href="#/signup">회원가입</a></div>') +
       '</div>', 'tq-fade');
     $('quizExploreBtn').addEventListener('click', function () { A.applyRecommendedSort(); A.go('explore'); });
-    $('quizRetryBtn').addEventListener('click', function () { quiz.answers = {}; goStep(0, 'fwd'); });
+    $('quizRetryBtn').addEventListener('click', function () { quiz.answers = {}; renderIntro(); });
   }
 
   /* =====================================================================

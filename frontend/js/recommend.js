@@ -148,6 +148,85 @@
       ]
     }
   ];
+  var BUDGET_QUESTION = QUESTIONS[QUESTIONS.length - 1];
+
+  /* 어쿠스틱 퀴즈(종류 선택 이후 7문항). 어쿠스틱은 바디 계열·줄 종류·전기 연결·상판 목재 중심이다. */
+  var ACOUSTIC_STYLE_HINTS = {
+    strum: { bodies: ['dreadnought', 'jumbo', 'auditorium'], subs: ['steel', 'electro'] },
+    finger: { bodies: ['auditorium', 'small'], subs: ['steel', 'electro', 'classical'] },
+    folk: { bodies: ['dreadnought', 'auditorium'], subs: ['steel', 'electro'] },
+    classic: { bodies: ['classical'], subs: ['classical'] },
+    stage: { bodies: ['dreadnought', 'jumbo', 'auditorium'], subs: ['electro'] }
+  };
+
+  var ACOUSTIC_QUESTIONS = [
+    {
+      id: 'experience',
+      title: '기타를 얼마나 쳐 보셨나요?',
+      hint: '경력에 맞는 난이도와 구성을 골라 드려요.',
+      options: [
+        { value: 'beginner', label: '이제 막 시작했어요', desc: '첫 통기타를 찾고 있어요' },
+        { value: 'hobby', label: '1~3년 정도 쳤어요', desc: '취미로 꾸준히 연주해요' },
+        { value: 'intermediate', label: '3년 이상 쳤어요', desc: '버스킹이나 공연 경험이 있어요' },
+        { value: 'pro', label: '전문적으로 연주해요', desc: '레코딩·세션·강습을 해요' }
+      ]
+    },
+    {
+      id: 'style',
+      title: '주로 어떻게 연주하나요?',
+      hint: '연주 방식에 어울리는 바디와 구성을 우선 추천해요.',
+      options: [
+        { value: 'strum', label: '코드 반주 · 노래', desc: '스트러밍으로 노래를 부르며 연주' },
+        { value: 'finger', label: '핑거스타일 · 솔로', desc: '섬세한 멜로디와 베이스를 함께' },
+        { value: 'folk', label: '포크 · 컨트리 · 블루그래스', desc: '힘 있고 또렷한 플랫피킹' },
+        { value: 'classic', label: '클래식 · 보사노바', desc: '나일론 줄의 부드러운 소리' },
+        { value: 'stage', label: '버스킹 · 공연', desc: '앰프나 PA에 연결해서 연주' }
+      ]
+    },
+    {
+      id: 'strings',
+      title: '어떤 줄을 쓰는 기타가 좋나요?',
+      hint: '스틸 줄은 쨍하고 밝고, 나일론 줄은 부드럽고 손이 편해요.',
+      options: [
+        { value: 'steel', label: '스틸 줄 (통기타)', desc: '밝고 또렷한 대표적인 통기타 소리' },
+        { value: 'classical', label: '나일론 줄 (클래식)', desc: '부드럽고 따뜻하며 손끝이 편해요' },
+        { value: ANY, label: '잘 모르겠어요', desc: '상관없어요' }
+      ]
+    },
+    {
+      id: 'sound',
+      title: '원하는 소리는 어떤 느낌인가요?',
+      hint: '상판·바디 목재가 확인된 모델에서 가점을 드려요.',
+      options: [
+        { value: 'bright', label: '맑고 또렷한 소리', desc: '스프루스 상판 계열' },
+        { value: 'warm', label: '따뜻하고 부드러운 소리', desc: '마호가니 · 시더 계열' },
+        { value: ANY, label: '잘 모르겠어요', desc: '상관없어요' }
+      ]
+    },
+    {
+      id: 'body',
+      title: '어떤 크기의 바디가 편한가요?',
+      hint: '바디가 클수록 소리가 풍성하고, 작을수록 안고 치기 편해요.',
+      options: [
+        { value: 'dreadnought', label: '드레드노트', desc: '가장 흔한 크기, 힘 있는 저음' },
+        { value: 'auditorium', label: '오디토리움 · OM', desc: '균형 잡힌 소리와 편한 연주감' },
+        { value: 'jumbo', label: '점보', desc: '큰 몸집, 풍성한 울림' },
+        { value: 'small', label: '파러 · 콘서트 · 미니', desc: '작고 가벼워 여행·연습에 좋아요' },
+        { value: ANY, label: '상관없어요', desc: '소리와 가격이 먼저예요' }
+      ]
+    },
+    {
+      id: 'pickup',
+      title: '앰프나 PA에 연결할 일이 있나요?',
+      hint: '픽업이 내장된 모델은 공연·녹음에 편해요.',
+      options: [
+        { value: 'electro', label: '네, 픽업이 있으면 좋아요', desc: '버스킹 · 공연 · 녹음' },
+        { value: 'plain', label: '아니요, 생소리로 칠 거예요', desc: '집이나 연습실에서 연주' },
+        { value: ANY, label: '상관없어요', desc: '' }
+      ]
+    },
+    BUDGET_QUESTION
+  ];
 
   function isKnown(v) {
     return v !== undefined && v !== null && v !== '' && v !== MISSING;
@@ -163,16 +242,96 @@
     return '';
   }
 
-  var ACOUSTIC_RE = /acoustic|dreadnought|jumbo|classical|auditorium|grand|parlor|concert|j-?45|j-?200|sj-?200|hummingbird|travel|어쿠스틱|클래식/i;
+  /* 첫 단계: 기타 종류. 이 답에 따라 이후 질문 세트가 달라진다. */
+  var TYPE_QUESTION = {
+    id: 'type',
+    title: '어떤 기타를 찾으세요?',
+    hint: '종류에 따라 이후 질문과 추천 기준이 달라져요.',
+    options: [
+      { value: 'electric', label: '일렉기타', desc: '밴드 사운드 · 앰프 연결 · 다양한 톤' },
+      { value: 'acoustic', label: '어쿠스틱 기타', desc: '통기타 · 핑거스타일 · 클래식' }
+    ]
+  };
 
-  /* 어쿠스틱/정보 부족 모델은 일렉기타 추천 대상에서 제외한다. */
-  function isEligible(g) {
+  function questionsFor(type) {
+    return type === 'acoustic' ? ACOUSTIC_QUESTIONS : QUESTIONS;
+  }
+
+  function GT() { return root.TPGuitarType || null; }
+
+  /* 추천 대상: 선택한 종류(판별불가는 양쪽에 포함)이면서 스펙 단서가 있는 모델. 종류 판별은 guitar-type.js 한 곳에서만 한다. */
+  function isEligible(g, type) {
     if (!g || g.dataStatus === 'catalog') return false;
     if (g.partsReplaced) return false;
+    type = type === 'acoustic' ? 'acoustic' : 'electric';
+    var gt = GT();
+    var t = gt ? gt.typeOf(g) : 'unknown';
+    if (t !== 'unknown' && t !== type) return false;
     var body = isKnown(g.bodyShape) ? String(g.bodyShape) : '';
     var pu = isKnown(g.pickupConfig) ? String(g.pickupConfig) : '';
-    if (ACOUSTIC_RE.test(body) || ACOUSTIC_RE.test(pu)) return false;
-    return !!(body || pu);
+    return !!(body || pu || (type === 'acoustic' && t === 'acoustic'));
+  }
+
+  function scoreAcoustic(g, a) {
+    var gt = GT();
+    var earned = 0;
+    var possible = 0;
+    var reasons = [];
+    var cautions = [];
+    var cls = gt ? gt.bodyClass(g) : '';
+    var sub = gt ? gt.subtypeOf(g) : '';
+    var wood = isKnown(g.bodyWood) ? String(g.bodyWood) : '';
+
+    function add(weight, hit, reason) {
+      possible += weight;
+      if (hit) {
+        earned += weight;
+        if (reason) reasons.push(reason);
+      }
+    }
+
+    if (isKnown(a.body) && a.body !== ANY) add(20, cls === a.body, '바디 크기');
+    if (isKnown(a.strings) && a.strings !== ANY) add(18, (a.strings === 'classical') === (sub === 'classical'), '줄 종류');
+    if (isKnown(a.pickup) && a.pickup !== ANY) add(12, (a.pickup === 'electro') === (sub === 'electro'), '픽업 구성');
+    if (isKnown(a.sound) && a.sound !== ANY && wood) {
+      var bright = /spruce|스프루스/i.test(wood);
+      var warm = /mahogany|cedar|마호가니|시더/i.test(wood);
+      if (bright || warm) add(8, a.sound === 'bright' ? bright : warm, '소리 느낌');
+    }
+    var hint = ACOUSTIC_STYLE_HINTS[a.style];
+    if (hint) {
+      possible += 10;
+      var hit = 0;
+      if (hint.bodies.indexOf(cls) !== -1) hit += 6;
+      if (hint.subs.indexOf(sub) !== -1) hit += 4;
+      earned += hit;
+      if (hit >= 6) reasons.push('연주 스타일');
+    }
+    return finishScore(g, a, earned, possible, reasons, cautions);
+  }
+
+  function finishScore(g, a, earned, possible, reasons, cautions) {
+    var band = BUDGET_BANDS[a.budget];
+    if (band) {
+      var krw = Number(g.priceKrw) || 0;
+      if (krw > 0) {
+        possible += 10;
+        if (krw >= band.min && krw <= band.max) {
+          earned += 10;
+          reasons.push('예산 범위');
+        } else if (krw > band.max * 1.25) {
+          earned = Math.max(0, earned - 8);
+          cautions.push('예산 초과');
+        } else if (krw > band.max) {
+          cautions.push('예산 약간 초과');
+        } else if (krw >= band.min * 0.75) {
+          earned += 4;
+        }
+      }
+    }
+    var percent = possible > 0 ? Math.round(35 + (64 * earned) / possible) : 50;
+    percent = Math.max(0, Math.min(99, percent));
+    return { score: percent, reasons: reasons, cautions: cautions, earned: earned, possible: possible };
   }
 
   function isCompact(g) {
@@ -186,6 +345,7 @@
   /* 한 모델의 취향 일치도. earned/possible 로 0~99% 환산, reasons 는 일치한 항목 이름. */
   function scoreGuitar(g, a) {
     a = a || {};
+    if (a.type === 'acoustic') return scoreAcoustic(g, a);
     var earned = 0;
     var possible = 0;
     var reasons = [];
@@ -227,28 +387,7 @@
       }
     }
 
-    var band = BUDGET_BANDS[a.budget];
-    if (band) {
-      var krw = Number(g.priceKrw) || 0;
-      if (krw > 0) {
-        possible += 10;
-        if (krw >= band.min && krw <= band.max) {
-          earned += 10;
-          reasons.push('예산 범위');
-        } else if (krw > band.max * 1.25) {
-          earned = Math.max(0, earned - 8);
-          cautions.push('예산 초과');
-        } else if (krw > band.max) {
-          cautions.push('예산 약간 초과');
-        } else if (krw >= band.min * 0.75) {
-          earned += 4;
-        }
-      }
-    }
-
-    var percent = possible > 0 ? Math.round(35 + (64 * earned) / possible) : 50;
-    percent = Math.max(0, Math.min(99, percent));
-    return { score: percent, reasons: reasons, cautions: cautions, earned: earned, possible: possible };
+    return finishScore(g, a, earned, possible, reasons, cautions);
   }
 
   /* 상위 N개 추천. 같은 브랜드는 limitPerBrand 개까지만 노출(다양성). 결정적 정렬. */
@@ -256,7 +395,7 @@
     opts = opts || {};
     var limit = opts.limit || 3;
     var perBrand = opts.limitPerBrand || 2;
-    var ranked = (guitars || []).filter(isEligible).map(function (g) {
+    var ranked = (guitars || []).filter(function (g) { return isEligible(g, answers && answers.type); }).map(function (g) {
       var r = scoreGuitar(g, answers);
       return { guitar: g, score: r.score, reasons: r.reasons, cautions: r.cautions, earned: r.earned };
     });
@@ -283,10 +422,11 @@
   function toLegacyPref(a) {
     return {
       purpose: a.experience === 'beginner' || a.experience === 'hobby' ? 'beginner' : 'upgrade',
-      bodyShape: a.body && a.body !== ANY ? a.body : '',
+      type: a.type === 'acoustic' ? 'acoustic' : 'electric',
+      bodyShape: a.type !== 'acoustic' && a.body && a.body !== ANY ? a.body : '',
       color: a.color && a.color !== ANY ? a.color : '',
-      tone: a.sound && a.sound !== ANY ? a.sound : '',
-      pickup: a.pickup && a.pickup !== ANY ? a.pickup : '',
+      tone: a.type !== 'acoustic' && a.sound && a.sound !== ANY ? a.sound : '',
+      pickup: a.type !== 'acoustic' && a.pickup && a.pickup !== ANY ? a.pickup : '',
       quiz: a
     };
   }
@@ -294,6 +434,9 @@
   var api = {
     ANY: ANY,
     QUESTIONS: QUESTIONS,
+    ACOUSTIC_QUESTIONS: ACOUSTIC_QUESTIONS,
+    TYPE_QUESTION: TYPE_QUESTION,
+    questionsFor: questionsFor,
     BUDGET_BANDS: BUDGET_BANDS,
     canonPickup: canonPickup,
     isEligible: isEligible,

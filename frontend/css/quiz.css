@@ -400,3 +400,53 @@
 @media (max-width: 767px) {
   #openIngestBtn { display: none; }
 }
+
+/* ---------- 기타 종류 선택 카드 (퀴즈 첫 단계) ---------- */
+.tq-types {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-block: 18px 14px;
+}
+@media (min-width: 520px) {
+  .tq-types { grid-template-columns: 1fr 1fr; }
+}
+.tq-type {
+  position: relative;
+  display: grid;
+  grid-template-rows: 92px auto;
+  overflow: hidden;
+  border-radius: var(--tq-radius);
+  border: 2px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color 160ms var(--tq-ease), transform 160ms var(--tq-ease), box-shadow 160ms var(--tq-ease);
+}
+.tq-type:hover { box-shadow: 0 8px 24px rgba(28, 36, 23, 0.1); }
+.tq-type:active { transform: scale(0.985); }
+.tq-type-art { display: block; position: relative; }
+.tq-type-electric .tq-type-art {
+  background:
+    linear-gradient(180deg, transparent 55%, rgba(214, 154, 30, 0.38)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 14px),
+    linear-gradient(135deg, #1B1F2A, #3A4152);
+}
+.tq-type-acoustic .tq-type-art {
+  background:
+    radial-gradient(ellipse at 30% 120%, rgba(255, 236, 205, 0.55), transparent 60%),
+    repeating-linear-gradient(100deg, rgba(90, 52, 18, 0.12) 0 3px, transparent 3px 11px),
+    linear-gradient(135deg, #B27B45, #8A5428);
+}
+.tq-type-body { display: grid; gap: 2px; padding: 12px 52px 14px 16px; }
+.tq-type-label { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-on-surface); }
+.tq-type-desc { font-size: 14px; color: var(--color-on-surface-muted); }
+.tq-type .tq-check { position: absolute; inset-inline-end: 14px; inset-block-end: 16px; }
+.tq-type-electric:has(.tq-radio:checked) { border-color: var(--type-electric); }
+.tq-type-acoustic:has(.tq-radio:checked) { border-color: var(--type-acoustic); }
+.tq-type:has(.tq-radio:checked) .tq-check {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.6L12 5.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.tq-type:has(.tq-radio:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.tq-types + .tq-error { margin-block-end: 10px; }
