@@ -46,7 +46,11 @@
      ===================================================================== */
   const STORAGE_KEY = 'tonepick_guitar_studio_v3';
 
+  const GT = window.TPGuitarType;
+  const TYPE_KEY = 'tonepick.guitarType.v1';
+
   const state = {
+    guitarType: 'electric', // 'electric' | 'acoustic' — 종류에 따라 필터·추천·스펙 항목이 달라진다
     view: 'explore',
     lastListView: 'explore',
     guitars: [],
@@ -75,7 +79,9 @@
       killswitch: 'ALL',
       pickguardStyle: 'ALL',
       nutType: 'ALL',
-      toneFeel: 'ALL'
+      toneFeel: 'ALL',
+      bodyClass: 'ALL',
+      acousticSubtype: 'ALL'
     },
     mfrOrigin: 'all', // all | overseas | domestic
     mfrDirectoryOpen: false,
@@ -104,7 +110,17 @@
     aiRevealedIds: {}
   };
 
+  function readStoredType() {
+    try {
+      const t = localStorage.getItem(TYPE_KEY);
+      return t === 'acoustic' || t === 'electric' ? t : null;
+    } catch (e) { return null; }
+  }
+
   function loadState() {
+    const storedType = readStoredType();
+    if (storedType) state.guitarType = storedType;
+    document.documentElement.setAttribute('data-guitar-type', state.guitarType);
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
@@ -338,7 +354,7 @@
     const topLeftStatus = `<div style="position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:5;display:flex;gap:4px;flex-wrap:wrap;">${renderSaleStatusBadge(g)}${g.killswitch === '있음' ? '<span class="tp-pill tp-pill-red" style="font-size:11px;">킬스위치</span>' : ''}</div>`;
     const bottomLeftSpecs = isDetail ? '' : `
       <div style="position:absolute;inset-block-end:8px;inset-inline-start:8px;z-index:4;display:flex;gap:4px;flex-wrap:wrap;max-inline-size:74%;">
-        ${[g.bodyShape, g.pickupConfig, g.frets]
+        ${(GT && GT.typeOf(g) === 'acoustic' ? [g.bodyShape, SUBTYPE_LABELS[GT.subtypeOf(g)], g.scaleLength] : [g.bodyShape, g.pickupConfig, g.frets])
           .filter((v) => v && v !== MISSING)
           .map((v) => `<span class="tp-pill" style="background:rgba(255,255,255,0.94);font-size:11px;border:1px solid var(--color-outline-variant);">${escapeHtml(v)}</span>`)
           .join('')}
@@ -625,8 +641,48 @@
     'brand', 'brandTier', 'saleStatus', 'bodyShape', 'bodyWood', 'neckWood', 'frets', 'sizeCategory',
     'headstockDesign', 'headstockMatching', 'pickupConfig', 'pickupSelector',
     'toneKnobs', 'volumeKnobs', 'bridgeType', 'scaleLength', 'positionMark',
-    'pushPull', 'activePassive', 'killswitch', 'pickguardStyle', 'nutType', 'toneFeel'
+    'pushPull', 'activePassive', 'killswitch', 'pickguardStyle', 'nutType', 'toneFeel',
+    'bodyClass', 'acousticSubtype'
   ];
+
+  /* 종류별로 의미가 있는 필터만 보여 준다(없으면 양쪽). 값이 하나도 없는 필터는 자동으로 숨긴다. */
+  const FILTER_ONLY_TYPE = {
+    bodyShape: 'electric', bridgeType: 'electric', frets: 'electric', headstockMatching: 'electric', pickupSelector: 'electric',
+    volumeKnobs: 'electric', toneKnobs: 'electric', pushPull: 'electric', activePassive: 'electric', killswitch: 'electric',
+    pickguardStyle: 'electric', bodyClass: 'acoustic', acousticSubtype: 'acoustic'
+  };
+  const BODY_CLASS_LABELS = {
+    dreadnought: '드레드노트', jumbo: '점보', auditorium: '오디토리움 · OM', small: '파러 · 콘서트 · 미니', classical: '클래식 바디', other: '기타 바디'
+  };
+  const SUBTYPE_LABELS = { steel: '스틸 줄 (통기타)', classical: '나일론 줄 (클래식)', electro: '픽업 내장 (일렉-어쿠스틱)' };
+  const TYPE_TEXT = {
+    electric: {
+      title: '내 취향에 딱 맞는 일렉기타, 스펙부터 도면까지 한눈에',
+      lead: '바디쉐입·목재·픽업·스케일·킬스위치까지 원하는 조건을 고르고, 평점·리뷰 요약과 공식 홈페이지로 바로 이동하세요.',
+      list: '전체 일렉기타'
+    },
+    acoustic: {
+      title: '내 취향에 딱 맞는 어쿠스틱 기타, 바디 크기부터 픽업까지 한눈에',
+      lead: '바디 크기·줄 종류·목재·스케일·픽업까지 원하는 조건을 고르고, 평점·리뷰 요약과 공식 홈페이지로 바로 이동하세요.',
+      list: '전체 어쿠스틱 기타'
+    }
+  };
+
+  function filterValue(g, key) {
+    if (key === 'bodyClass') return GT ? GT.bodyClass(g) : '';
+    if (key === 'acousticSubtype') return GT ? GT.subtypeOf(g) : '';
+    return g[key];
+  }
+
+  function filterValueLabel(key, v) {
+    if (key === 'bodyClass') return BODY_CLASS_LABELS[v] || v;
+    if (key === 'acousticSubtype') return SUBTYPE_LABELS[v] || v;
+    return v;
+  }
+
+  function typeVisible(g) {
+    return !GT || GT.matchesType(g, state.guitarType);
+  }
 
   const FILTER_LABELS = {
     brand: '브랜드',
@@ -651,14 +707,60 @@
     killswitch: '킬스위치',
     pickguardStyle: '픽가드',
     nutType: '너트',
-    toneFeel: '톤 느낌'
+    toneFeel: '톤 느낌',
+    bodyClass: '바디 크기',
+    acousticSubtype: '줄 · 픽업'
   };
+
+  /* ---- 기타 종류 선택(일렉 / 어쿠스틱) ---- */
+  function renderTypeSwitches() {
+    document.querySelectorAll('.tp-type-switch').forEach((box) => {
+      box.innerHTML = ['electric', 'acoustic'].map((t) => {
+        const m = GT.META[t];
+        return `<button type="button" class="tp-type-btn tp-type-btn-${t}" data-type="${t}" aria-pressed="${state.guitarType === t ? 'true' : 'false'}">` +
+          `<span class="tp-type-dot" aria-hidden="true"></span><span>${escapeHtml(m.label)}</span></button>`;
+      }).join('');
+    });
+  }
+
+  function syncTypeUI() {
+    document.documentElement.setAttribute('data-guitar-type', state.guitarType);
+    renderTypeSwitches();
+    const txt = TYPE_TEXT[state.guitarType];
+    const set = (id, v) => { const el = document.getElementById(id); if (el && el.textContent !== v) el.textContent = v; };
+    set('exploreHeading', txt.title);
+    set('exploreLead', txt.lead);
+    set('exploreResultsHeading', txt.list);
+  }
+
+  function setGuitarType(t) {
+    if (t !== 'electric' && t !== 'acoustic') return;
+    const changed = t !== state.guitarType;
+    state.guitarType = t;
+    try { localStorage.setItem(TYPE_KEY, t); } catch (e) { /* 저장소 접근 불가 */ }
+    if (!changed) { syncTypeUI(); return; }
+    // 종류가 바뀌면 선택지(필터 항목·값)가 달라지므로 필터를 초기화한다.
+    FILTER_FIELDS.forEach((k) => { state.filters[k] = 'ALL'; });
+    state.explorePage = 1;
+    syncTypeUI();
+    populateFilterOptions();
+    if (state.view === 'explore') {
+      syncExploreHash(1, { replace: true });
+      renderExplore();
+    } else if (state.view === 'used') {
+      renderUsedView();
+    }
+  }
 
   function populateFilterOptions() {
     document.querySelectorAll('.filter-control').forEach((sel) => {
       const key = sel.dataset.filter;
       const prev = state.filters[key] || 'ALL';
-      let values = Array.from(new Set(state.guitars.map((g) => g[key]).filter(Boolean))).sort();
+      const only = FILTER_ONLY_TYPE[key];
+      const wrap = sel.closest('div');
+      const scope = state.guitars.filter(typeVisible);
+      let values = Array.from(new Set(scope.map((g) => filterValue(g, key)).filter((v) => v && v !== MISSING))).sort();
+      if (key === 'bodyClass' && GT) values = GT.BODY_CLASSES.filter((v) => values.includes(v));
       let labels = null;
       if (key === 'brand') {
         const counts = new Map();
@@ -678,8 +780,12 @@
         }));
       }
       sel.innerHTML = '<option value="ALL">전체</option>' +
-        values.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(labels ? labels.get(v) : v)}</option>`).join('');
+        values.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(labels ? labels.get(v) : filterValueLabel(key, v))}</option>`).join('');
       sel.value = values.includes(prev) ? prev : 'ALL';
+      if (!values.includes(prev)) state.filters[key] = 'ALL';
+      if (wrap && wrap.parentElement && !wrap.classList.contains('tp-card')) {
+        wrap.classList.toggle('tp-hidden', (only && only !== state.guitarType) || (key !== 'brand' && values.length === 0));
+      }
     });
   }
 
@@ -699,12 +805,13 @@
     const variants = I18N ? I18N.queryVariants(state.filters.search) : [state.filters.search.trim().toLowerCase()];
     const q = variants.length > 0;
     let list = state.guitars.filter((g) => {
+      if (!typeVisible(g)) return false;
       for (const key of FILTER_FIELDS) {
         const val = state.filters[key];
         if (!val || val === 'ALL') continue;
         if (key === 'brand') {
           if (!brandMatchesFilter(g.brand, val)) return false;
-        } else if (g[key] !== val) {
+        } else if (filterValue(g, key) !== val) {
           return false;
         }
       }
@@ -760,7 +867,7 @@
     }
     for (const key of FILTER_FIELDS) {
       if (state.filters[key] && state.filters[key] !== 'ALL') {
-        chips.push({ key, label: `${FILTER_LABELS[key]}: ${state.filters[key]}` });
+        chips.push({ key, label: `${FILTER_LABELS[key]}: ${filterValueLabel(key, state.filters[key])}` });
       }
     }
     if (chips.length === 0) {
@@ -893,7 +1000,7 @@
   function renderUsedView() {
     const inputEl = document.getElementById('usedSearchInput');
     const variants = I18N ? I18N.queryVariants(inputEl ? inputEl.value : '') : [];
-    let list = state.guitars.filter(isUsedListing);
+    let list = state.guitars.filter(isUsedListing).filter(typeVisible);
     if (variants.length > 0) {
       list = list.filter((g) => {
         const hay = [g.brand, g.model, g.bodyShape, g.pickupConfig, manufacturerNames(g.brand)].join(' ').toLowerCase();
@@ -922,7 +1029,7 @@
 
   function getExploreFilterSig() {
     const pref = state.algoEnabled ? getUserPref() : null;
-    return JSON.stringify([state.filters, state.sortBy, state.algoEnabled, pref]);
+    return JSON.stringify([state.filters, state.sortBy, state.algoEnabled, pref, state.guitarType]);
   }
 
   function getPaginationLayoutMode() {
@@ -1437,7 +1544,12 @@
     `;
     document.getElementById('detailTitle').textContent = g.model;
 
-    const specRows = [
+    const isAcoustic = GT && GT.typeOf(g) === 'acoustic';
+    const ELECTRIC_ONLY_SPECS = ['헤드 매칭', '픽업 셀렉터', '볼륨 노브', '톤 노브', '푸쉬풀 노브', '액티브/패시브', '킬스위치 유무', '픽가드 스타일'];
+    const acousticSpecs = isAcoustic ? [
+      ['바디 크기', BODY_CLASS_LABELS[GT.bodyClass(g)] || MISSING], ['줄 · 픽업', SUBTYPE_LABELS[GT.subtypeOf(g)] || MISSING]
+    ] : [];
+    const specRows = acousticSpecs.concat([
       ['바디 쉐입', g.bodyShape], ['바디 목재', g.bodyWood], ['넥 목재', g.neckWood],
       ['프렛 수', g.frets], ['크기 / 실측', g.lengthMm ? `${g.sizeCategory} (${g.lengthMm}×${g.widthMm}mm)` : MISSING],
       ['프렛 스케일', g.scaleMm ? `${g.scaleLength} (${g.scaleMm}mm)` : g.scaleLength], ['헤드 디자인', g.headstockDesign],
@@ -1446,7 +1558,7 @@
       ['브릿지 타입', g.bridgeType], ['포지션마크', g.positionMark], ['푸쉬풀 노브', g.pushPull],
       ['액티브/패시브', g.activePassive], ['킬스위치 유무', g.killswitch],
       ['픽가드 스타일', g.pickguardStyle], ['너트 재질', g.nutType], ['전체 톤 느낌', g.toneFeel]
-    ];
+    ]).filter(([k]) => !(isAcoustic && ELECTRIC_ONLY_SPECS.includes(k)));
 
     const officialHref = safeUrl(g.officialUrl);
     const dealerHref = safeUrl(g.dealerSearchUrl);
@@ -2283,6 +2395,10 @@
 
   function bindEvents() {
     bindInputModalityTracker();
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('.tp-type-btn');
+      if (btn) setGuitarType(btn.dataset.type);
+    });
     bindTablistKeyboard();
 
     // Navigation
@@ -3078,6 +3194,8 @@
       state.explorePage = 1;
       renderExplore();
     },
+    getGuitarType: () => state.guitarType,
+    setGuitarType,
     loginAs,
     isStatic: isStaticModeActive,
     go: switchView,
@@ -3102,6 +3220,7 @@
     } catch (e) {
       showToast('서버에 연결할 수 없어 데이터를 불러오지 못했습니다. 백엔드를 실행했는지 확인해 주세요.');
     }
+    syncTypeUI();
     populateFilterOptions();
     renderManufacturerCoverage();
     renderCatalogStats();

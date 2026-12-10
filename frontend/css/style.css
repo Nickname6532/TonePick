@@ -2005,3 +2005,95 @@ img, svg, canvas {
     color: HighlightText;
   }
 }
+
+/* =====================================================================
+   Guitar Type Accent (일렉 / 어쿠스틱) — DESIGN.md "Guitar Type Accent" 와 1:1
+   - 그린·카키 기본 토큰은 그대로 두고, 종류별 "포인트" 토큰만 추가한다.
+   - 일렉 = 어두운 무대·메탈(차콜 + 앰버 조명), 어쿠스틱 = 따뜻한 우드(월넛 + 크림).
+   - <html data-guitar-type="electric|acoustic"> 로 전환(app.js · index.html head).
+   ===================================================================== */
+:root {
+  --type-electric: #2A2F3C;
+  --type-electric-soft: #E8EAF0;
+  --type-electric-ink: #1B1F2A;
+  --type-electric-glow: #D69A1E;
+  --type-electric-surface: #F1F2F6;
+  --type-acoustic: #8A5428;
+  --type-acoustic-soft: #F6ECDD;
+  --type-acoustic-ink: #5A3412;
+  --type-acoustic-glow: #C98F54;
+  --type-acoustic-surface: #FBF5EA;
+
+  --type-accent: var(--type-electric);
+  --type-accent-soft: var(--type-electric-soft);
+  --type-accent-ink: var(--type-electric-ink);
+  --type-accent-glow: var(--type-electric-glow);
+  --type-accent-surface: var(--type-electric-surface);
+}
+html[data-guitar-type="acoustic"] {
+  --type-accent: var(--type-acoustic);
+  --type-accent-soft: var(--type-acoustic-soft);
+  --type-accent-ink: var(--type-acoustic-ink);
+  --type-accent-glow: var(--type-acoustic-glow);
+  --type-accent-surface: var(--type-acoustic-surface);
+}
+
+.tp-header { position: sticky; }
+.tp-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 3px;
+  background: linear-gradient(90deg, var(--type-accent) 0%, var(--type-accent-glow) 55%, transparent 100%);
+  pointer-events: none;
+}
+.tp-hero-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, var(--type-accent-soft) 100%);
+  border-color: color-mix(in srgb, var(--type-accent) 24%, transparent);
+}
+.tp-photo-box,
+.tp-photo-box-detail {
+  background: var(--type-accent-surface);
+}
+
+/* 종류 선택 스위치 (세그먼트형, 48px 이상 터치 영역) */
+.tp-type-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 2px 12px;
+}
+.tp-type-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: var(--tap-target-min);
+  min-inline-size: var(--tap-target-min);
+  padding: 0 18px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color var(--dur-state) var(--ease-studio),
+              color var(--dur-state) var(--ease-studio),
+              border-color var(--dur-state) var(--ease-studio);
+}
+.tp-type-btn:hover { background: var(--color-surface-container); }
+.tp-type-btn:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.tp-type-dot {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+.tp-type-btn-electric .tp-type-dot { background: linear-gradient(135deg, #8A93A6, var(--type-electric) 70%); box-shadow: 0 0 0 2px var(--type-electric-glow); }
+.tp-type-btn-acoustic .tp-type-dot { background: radial-gradient(circle at 50% 50%, #3B2412 0 30%, var(--type-acoustic-glow) 32% 100%); }
+.tp-type-btn[aria-pressed="true"] { color: #fff; }
+.tp-type-btn-electric[aria-pressed="true"] { background: var(--type-electric); border-color: var(--type-electric); }
+.tp-type-btn-acoustic[aria-pressed="true"] { background: var(--type-acoustic); border-color: var(--type-acoustic); }
+.tp-type-btn[aria-pressed="true"]:hover { filter: brightness(1.08); }
