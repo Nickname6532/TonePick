@@ -50,7 +50,10 @@
     quiz.showingResult = false;
     var prev = savedAnswers();
     var A = app();
-    var picked = quiz.answers.type || (A && A.getGuitarType && A.getGuitarType()) || '';
+    // 기본값을 미리 체크하지 않는다: 일렉/어쿠스틱을 직접 고른 뒤에만 시작할 수 있다.
+    // (이미 이 퀴즈에서 고른 값이나 저장된 이전 결과의 종류만 복원한다.)
+    var picked = quiz.answers.type || (prev && prev.type) || '';
+    if (picked) quiz.answers.type = picked;
     var T = Rec.TYPE_QUESTION;
     var cards = T.options.map(function (o, idx) {
       var id = 'tq-type-' + idx;
@@ -77,7 +80,7 @@
           '<li>결과는 이 브라우저에 저장돼요</li>' +
         '</ul>' +
         '<div class="tq-actions">' +
-          '<button type="button" class="tq-cta" id="quizStartBtn">시작하기</button>' +
+          '<button type="button" class="tq-cta" id="quizStartBtn" aria-disabled="' + (picked ? 'false' : 'true') + '">시작하기</button>' +
           (prev ? '<button type="button" class="tq-ghost" id="quizPrevResultBtn">이전 추천 결과 보기</button>' : '') +
         '</div>' +
       '</div>', 'tq-fade', quiet);
@@ -90,11 +93,8 @@
       r.addEventListener('change', function () {
         quiz.answers.type = r.value;
         $('quizError').textContent = '';
+        $('quizStartBtn').setAttribute('aria-disabled', 'false');
         if (A && A.setGuitarType) A.setGuitarType(r.value, { silent: true });
-      });
-      // 마우스/터치로 고르면 바로 시작. 키보드는 '시작하기'를 눌러 이동한다.
-      r.addEventListener('click', function (e) {
-        if (e.detail > 0) setTimeout(function () { begin(r.value); }, reducedMotion() ? 0 : 200);
       });
     });
     $('quizStartBtn').addEventListener('click', function () {
@@ -170,13 +170,6 @@
         quiz.answers[q.id] = r.value;
         $('quizError').textContent = '';
         $('quizNextBtn').setAttribute('aria-disabled', 'false');
-      });
-      // 마우스/터치로 고르면 자동으로 다음 질문(토스 방식). 키보드는 직접 '다음'을 눌러 이동한다.
-      r.addEventListener('click', function (e) {
-        if (e.detail > 0 && !last) {
-          quiz.answers[q.id] = r.value;
-          setTimeout(function () { if (quiz.step === i) goStep(i + 1, 'fwd'); }, reducedMotion() ? 0 : 260);
-        }
       });
     });
   }
