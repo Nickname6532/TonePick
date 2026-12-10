@@ -232,14 +232,35 @@ body {
 /* =====================================================================
    Progressive Enhancement: View Transitions & Scroll-Driven Animations
    ===================================================================== */
-@view-transition {
-  navigation: auto;
-}
+/* 화면(뷰) 전환: 140~240ms · ease-out · transform/opacity 만. 헤더는 고정, 본문(main)만 페이드 + 8px 슬라이드.
+   View Transitions API 가 없으면 아래 .tp-view-enter(app.js showView) 폴백이 같은 모션을 쓴다. */
+.tp-header { view-transition-name: tp-header; }
+#mainContent { view-transition-name: tp-main; }
 
+::view-transition-group(root),
+::view-transition-group(tp-main),
+::view-transition-group(tp-header),
+::view-transition-old(tp-header),
+::view-transition-new(tp-header),
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: var(--dur-view);
-  animation-timing-function: var(--ease-studio);
+  animation: none;
+}
+::view-transition-old(tp-main) {
+  animation: tpVtOut 140ms var(--ease-studio) both;
+}
+::view-transition-new(tp-main) {
+  animation: tpVtIn 220ms var(--ease-studio) both;
+}
+@keyframes tpVtOut { to { opacity: 0; } }
+@keyframes tpVtIn { from { opacity: 0; transform: translateY(8px); } }
+
+@keyframes tpViewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tp-view-enter { animation: tpViewIn 200ms var(--ease-studio) both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -624,7 +645,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   transition: background-color var(--dur-state) var(--ease-studio),
               color var(--dur-state) var(--ease-studio),
               border-color var(--dur-state) var(--ease-studio),
-              transform 120ms var(--ease-studio),
+              transform 140ms var(--ease-studio),
               box-shadow var(--dur-state) var(--ease-studio);
 }
 .tp-btn:active {
@@ -1896,7 +1917,7 @@ img, svg, canvas {
               border-color var(--dur-state) var(--ease-studio),
               color var(--dur-state) var(--ease-studio),
               box-shadow var(--dur-state) var(--ease-studio),
-              transform 120ms var(--ease-studio);
+              transform 140ms var(--ease-studio);
 }
 
 .tp-page-btn:active:not(:disabled):not([aria-current="page"]) {

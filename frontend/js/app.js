@@ -778,8 +778,10 @@
     if (state.view === 'explore') {
       syncExploreHash(1, { replace: true });
       renderExplore();
+      playEnter(document.getElementById('guitarGrid'));
     } else if (state.view === 'used') {
       renderUsedView();
+      playEnter(document.getElementById('usedGrid'));
     }
   }
 
@@ -2268,12 +2270,29 @@
 
   let bootPaintedView = null;
 
+  /* 한 번 재생되는 진입 모션(.tp-view-enter). 끝나면 클래스를 제거해 transform 이 남지 않게 한다. */
+  function playEnter(el) {
+    if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    el.classList.remove('tp-view-enter');
+    void el.offsetWidth;
+    el.classList.add('tp-view-enter');
+    const done = (e) => {
+      if (e.target !== el || e.animationName !== 'tpViewIn') return; // 자식 요소의 animationend 는 무시
+      el.classList.remove('tp-view-enter');
+      el.removeEventListener('animationend', done);
+    };
+    el.addEventListener('animationend', done);
+  }
+
   function showView(viewName, opts) {
     opts = opts || {};
     const prevView = state.view;
     const isKeyboardNav = lastInputModality === 'keyboard';
     if (viewName !== 'detail' && viewName !== 'login' && viewName !== 'signup') state.lastListView = viewName;
     state.view = viewName;
+
+    const transitionApi = typeof document.startViewTransition === 'function' &&
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
     function applyDomUpdate() {
       ['quiz', 'login', 'signup', 'explore', 'compare', 'mypage', 'admin', 'detail', 'used'].forEach((v) => {
@@ -2294,6 +2313,8 @@
       if (viewName === 'compare') renderCompareView();
       if (viewName === 'mypage') renderMyPage();
       if (viewName === 'admin') renderAdminView();
+      // View Transitions API 가 없을 때의 폴백: 새로 보이는 뷰만 페이드 + 8px 슬라이드(CSS 가 reduced-motion 을 처리)
+      if (!opts.initial && prevView !== viewName && !transitionApi) playEnter(document.getElementById(`view-${viewName}`));
       if (opts.restoreScroll) {
         requestAnimationFrame(() => window.scrollTo({ top: listScrollY, behavior: 'instant' }));
       } else if (opts.scrollTop) {

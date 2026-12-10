@@ -138,7 +138,7 @@
       '<div class="tq-top">' +
         '<button type="button" class="tq-back" id="quizBackBtn" aria-label="이전 질문으로"><span aria-hidden="true">←</span></button>' +
         '<div class="tq-progress" role="progressbar" aria-label="질문 진행률" aria-valuemin="1" aria-valuemax="' + TOTAL + '" aria-valuenow="' + (i + 1) + '" aria-valuetext="' + TOTAL + '개 중 ' + (i + 1) + '번째">' +
-          '<span class="tq-progress-fill" style="inline-size:' + Math.max(pct, 4) + '%"></span>' +
+          '<span class="tq-progress-fill" style="transform:scaleX(' + (Math.max(pct, 4) / 100) + ')"></span>' +
         '</div>' +
         '<span class="tq-count tp-tabular" aria-hidden="true">' + (i + 1) + ' / ' + TOTAL + '</span>' +
       '</div>' +

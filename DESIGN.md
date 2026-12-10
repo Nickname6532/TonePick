@@ -47,6 +47,19 @@ colors:
   blueprint-a: "#3B82F6"
   blueprint-b: "#F43F5E"
   on-blueprint: "#DAE2FD"
+guitar-type:
+  electric:
+    accent: "#2A2F3C"
+    accent-soft: "#E8EAF0"
+    accent-ink: "#1B1F2A"
+    accent-glow: "#D69A1E"
+    surface: "#F1F2F6"
+  acoustic:
+    accent: "#8A5428"
+    accent-soft: "#F6ECDD"
+    accent-ink: "#5A3412"
+    accent-glow: "#C98F54"
+    surface: "#FBF5EA"
 typography:
   display-hero:
     fontFamily: "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Inter, Segoe UI, sans-serif"
@@ -234,12 +247,28 @@ When `backdrop-filter` is unsupported or `prefers-reduced-transparency: reduce` 
 
 Motion communicates state and spatial continuity without slowing down catalog exploration.
 
-- **Interactive Transitions**: Explicit property transitions only (`background-color`, `border-color`, `color`, `transform`, `box-shadow`, `opacity`) at `160ms–200ms` using `cubic-bezier(0.22, 1, 0.36, 1)`. Never use `transition: all`.
-- **View Transitions (Progressive Enhancement)**: SPA view switches (`explore`, `detail`, `compare`, `used`, `mypage`, `admin`) wrap DOM updates in `document.startViewTransition` when supported and `prefers-reduced-motion: no-preference` is active, routing keyboard focus to the destination heading on completion.
+- **Interactive Transitions**: Explicit property transitions only (`background-color`, `border-color`, `color`, `transform`, `box-shadow`, `opacity`) at `140ms–240ms` using `cubic-bezier(0.22, 1, 0.36, 1)` (ease-out). Only `transform` / `opacity` are animated for movement; colors may cross-fade. Never use `transition: all` and never use infinite animations (no looping skeleton shimmer).
+- **View Transitions (Progressive Enhancement)**: SPA view switches (`explore`, `detail`, `compare`, `used`, `mypage`, `admin`) wrap DOM updates in `document.startViewTransition` when supported and `prefers-reduced-motion: no-preference` is active, routing keyboard focus to the destination heading on completion. The header keeps a fixed `view-transition-name` (`tp-header`, no animation) and only `#mainContent` (`tp-main`) fades out in `140ms` and in with an `8px` upward slide over `220ms`. Without the API, `app.js` plays the same fade + 8px slide (`.tp-view-enter`, `200ms`) on the newly shown view.
 - **Scroll-Driven Animations (Progressive Enhancement)**:
   - A hairline top scroll progress indicator uses `@supports (animation-timeline: scroll())` under `@media (prefers-reduced-motion: no-preference)`.
   - Catalog cards entering the viewport apply a subtle compositor-only reveal (`opacity`, `transform`) under `@supports ((animation-timeline: view()) and (animation-range: entry))` and `@media (prefers-reduced-motion: no-preference)`, while defaulting to `opacity: 1` at rest.
 - **Reduced Motion**: Under `@media (prefers-reduced-motion: reduce)`, all view-transition animations, scroll-driven effects, and spatial translations are suppressed while preserving immediate state color feedback.
+
+## Guitar Type Accent (Electric / Acoustic)
+
+The user picks a guitar type first (quiz step 1 or the type switch on Explore / Used views). The choice is stored in `localStorage` (`tonepick.guitarType.v1`) and mirrored on `<html data-guitar-type="electric|acoustic">`, which swaps only the **accent** tokens below. The green/khaki Toss-style foundation (`primary`, `secondary`, surfaces, neutrals) is unchanged.
+
+| Token (`:root`) | Electric (dark stage / metal) | Acoustic (warm wood / nature) |
+| --- | --- | --- |
+| `--type-*-accent` | `#2A2F3C` charcoal steel (13:1 on white) | `#8A5428` walnut (6.0:1 on white) |
+| `--type-*-soft` | `#E8EAF0` | `#F6ECDD` |
+| `--type-*-ink` | `#1B1F2A` | `#5A3412` |
+| `--type-*-glow` | `#D69A1E` amber stage light | `#C98F54` honey wood |
+| `--type-*-surface` | `#F1F2F6` photo placeholder | `#FBF5EA` photo placeholder |
+
+Active aliases `--type-accent`, `--type-accent-soft`, `--type-accent-ink`, `--type-accent-glow`, `--type-accent-surface` follow the current type. Used for: header 3px accent line, hero card gradient end, product photo placeholder, type switch pressed state, quiz type cards. Never used for primary buttons or body text.
+
+Type-specific content (the data has no `guitarType` field yet, so `js/guitar-type.js` infers it and prefers `guitarType` / `acousticSubtype` when present; undeterminable entries stay `unknown` and appear under both types): different quiz question sets, filters (acoustic: strings/pickup, body size; electric: body shape, bridge, frets, knobs, killswitch), and detail spec rows.
 
 ## Voice & Content Strategy
 
