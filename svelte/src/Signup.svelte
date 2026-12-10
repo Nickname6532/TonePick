@@ -66,7 +66,7 @@
 <div class="ta-card">
   <p class="tq-kicker">TonePick 시작하기</p>
   <h1 id="signupHeading" tabindex="-1" class="tq-title">회원가입</h1>
-  <p class="tq-sub">가입하면 취향 추천 결과와 좋아요·즐겨찾기가 계정에 저장돼요.</p>
+  <p class="tq-sub">가입하면 취향 추천 결과와 즐겨찾기가 계정에 저장돼요.</p>
   <form id="signupForm" class="ta-form" novalidate onsubmit={submit}>
     <p class="ta-banner" class:ta-banner-on={!!formError} id="signupFormError" role="alert">{formError}</p>
     <Field id="suName" name="name" type="text" auto="nickname" label="이름 (닉네임)" placeholder="예) 기타하는 곰"

@@ -248,7 +248,6 @@
             <select id="sortSelect" class="tp-select" style="inline-size:auto;min-inline-size:164px;" aria-label="정렬 기준">
               <option value="recommend">정렬: 추천/인기순</option>
               <option value="ratingDesc">평점 높은순</option>
-              <option value="likes">좋아요 많은순</option>
               <option value="priceAsc">가격 낮은순</option>
               <option value="priceDesc">가격 높은순</option>
               <option value="name">이름순</option>
@@ -539,7 +538,7 @@
                 <span id="myRoleBadge" class="tp-pill">게스트</span>
               </div>
               <div id="myUserEmail" style="font-size:13.5px;color:var(--color-on-surface-muted);margin-block-start:2px;">
-                로그인하면 좋아요·즐겨찾기·취향 추천·기타 요청 내역이 저장됩니다.
+                로그인하면 즐겨찾기·취향 추천·기타 요청 내역이 저장됩니다.
               </div>
             </div>
           </div>
@@ -557,9 +556,6 @@
       <div class="tp-tablist" role="tablist" aria-label="마이페이지 항목">
         <button type="button" role="tab" aria-selected="true" class="tp-tab-btn my-tab-btn" data-mytab="favorites">
           <span>즐겨찾기</span> (<span id="myFavCount" class="tp-tabular">0</span>)
-        </button>
-        <button type="button" role="tab" aria-selected="false" class="tp-tab-btn my-tab-btn" data-mytab="likes">
-          <span>좋아요</span> (<span id="myLikeCount" class="tp-tabular">0</span>)
         </button>
         <button type="button" role="tab" aria-selected="false" class="tp-tab-btn my-tab-btn" data-mytab="requests">
           <span>내 기타 추가 요청</span> (<span id="myReqCount" class="tp-tabular">0</span>)

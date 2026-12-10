@@ -56,7 +56,7 @@
   {#if !quiz.signedIn && !quiz.isStatic}
     <div class="tq-save">
       <div><strong class="tq-save-title">결과를 계정에 저장해 둘까요?</strong>
-        <p class="tq-save-desc">가입하면 좋아요·즐겨찾기와 함께 추천 결과가 남아요.</p></div>
+        <p class="tq-save-desc">가입하면 즐겨찾기와 함께 추천 결과가 남아요.</p></div>
       <a class="tq-ghost tq-save-btn" href="#/signup">회원가입</a>
     </div>
   {/if}

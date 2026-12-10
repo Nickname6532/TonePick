@@ -99,7 +99,6 @@
     showCallouts: true,
     onlyDiff: false,
     currentUser: null, // { email, name, role: 'user'|'admin' }
-    userLikes: {},
     userFavorites: {},
     userPrefs: {},
     algoEnabled: false,
@@ -126,7 +125,6 @@
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (saved.currentUser) state.currentUser = saved.currentUser;
-      if (saved.userLikes) state.userLikes = saved.userLikes;
       if (saved.userFavorites) state.userFavorites = saved.userFavorites;
       if (saved.userPrefs) state.userPrefs = saved.userPrefs;
       if (typeof saved.algoEnabled === 'boolean') state.algoEnabled = saved.algoEnabled;
@@ -142,7 +140,6 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         currentUser: state.currentUser,
-        userLikes: state.userLikes,
         userFavorites: state.userFavorites,
         userPrefs: state.userPrefs,
         algoEnabled: state.algoEnabled,
@@ -419,10 +416,6 @@
 
   function getUserPref() {
     return state.userPrefs[getCurrentUserKey()] || null;
-  }
-
-  function getLikedList() {
-    return state.userLikes[getCurrentUserKey()] || [];
   }
 
   function getFavList() {
@@ -876,7 +869,6 @@
         if (cb !== ca) return cb - ca;
         return b.likes - a.likes;
       }
-      if (state.sortBy === 'likes') return b.likes - a.likes;
       if (state.sortBy === 'priceAsc' || state.sortBy === 'priceDesc') {
         const ka = priceSortKey(a), kb = priceSortKey(b);
         if (ka === null && kb === null) return 0;
@@ -917,7 +909,6 @@
   }
 
   function renderGuitarCard(g, idx) {
-    const liked = getLikedList().includes(g.id);
     const faved = getFavList().includes(g.id);
     const inCompare = state.compareIds.includes(g.id);
     const compareSlot = state.compareIds[0] === g.id ? 'A' : (state.compareIds[1] === g.id ? 'B' : null);
@@ -942,7 +933,7 @@
     return `
       <article class="tp-card tp-card-hover flex flex-col justify-between" style="padding:18px;position:relative;">
         <div>
-          <!-- Top Brand Metadata & Accessible 48px Like/Save Controls -->
+          <!-- Top Brand Metadata & Accessible 48px Save Controls -->
           <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
             <div class="flex items-center gap-1.5 flex-wrap" style="min-inline-size:0;">
               <span class="tp-pill" style="font-weight:800;color:var(--color-on-surface);">${escapeHtml(g.brand)}</span>
@@ -951,9 +942,6 @@
               ${matchScore !== null ? `<span class="tp-pill tp-pill-green tp-tabular">${matchScore}% 일치</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" class="icon-like-btn tp-btn ${liked ? 'tp-btn-danger' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${liked ? 'true' : 'false'}">
-                <span>좋아요</span> <span class="tp-tabular">${g.likes}</span><span class="tp-sr-only"> (${escapeHtml(g.model)})</span>
-              </button>
               <button type="button" class="icon-fav-btn tp-btn ${faved ? 'tp-btn-amber' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${faved ? 'true' : 'false'}">
                 <span>${faved ? '저장됨' : '저장'}</span><span class="tp-sr-only"> (${escapeHtml(g.model)})</span>
               </button>
@@ -1582,7 +1570,6 @@
   function renderDetailModalContent() {
     const g = state.guitars.find((x) => x.id === state.activeDetailId);
     if (!g) return;
-    const liked = getLikedList().includes(g.id);
     const faved = getFavList().includes(g.id);
     const aiOpen = !!state.aiRevealedIds[g.id];
 
@@ -1669,9 +1656,6 @@
               </a>` : ''}
           </div>
           <div class="flex flex-wrap gap-2">
-            <button id="detailLikeBtn" type="button" class="tp-btn ${liked ? 'tp-btn-danger' : 'tp-btn-gray'}" aria-pressed="${liked ? 'true' : 'false'}" style="flex:1;">
-              ${liked ? '좋아요 완료' : '좋아요'} (<span class="tp-tabular">${g.likes}</span>)
-            </button>
             <button id="detailFavBtn" type="button" class="tp-btn ${faved ? 'tp-btn-amber' : 'tp-btn-gray'}" aria-pressed="${faved ? 'true' : 'false'}" style="flex:1;">
               ${faved ? '즐겨찾기됨' : '즐겨찾기'}
             </button>
@@ -2069,7 +2053,7 @@
     document.getElementById('myUserName').textContent = user ? user.name : '게스트 (로그인해 주세요)';
     document.getElementById('myRoleBadge').textContent = user ? (user.role === 'admin' ? '임시 어드민' : '일반 유저') : '게스트';
     document.getElementById('myRoleBadge').className = `tp-pill ${user && user.role === 'admin' ? 'tp-pill-red' : 'tp-pill-blue'}`;
-    document.getElementById('myUserEmail').textContent = user ? user.email : '로그인하면 좋아요·즐겨찾기·취향 추천·요청 내역이 계정에 저장됩니다.';
+    document.getElementById('myUserEmail').textContent = user ? user.email : '로그인하면 즐겨찾기·취향 추천·요청 내역이 계정에 저장됩니다.';
     document.getElementById('myAuthBtn').textContent = user ? '로그아웃' : '로그인';
 
     const pref = getUserPref();
@@ -2078,11 +2062,9 @@
       : '아직 취향 추천 프로필이 설정되지 않았습니다. 오른쪽 <b>[취향 추천 재설정]</b>을 눌러 맞춤 추천을 시작해 보세요.';
 
     const favIds = getFavList();
-    const likeIds = getLikedList();
     const myReqs = state.requests.filter((r) => r.requesterEmail === getCurrentUserKey() || (!user && r.requesterEmail === 'guest'));
 
     document.getElementById('myFavCount').textContent = String(favIds.length);
-    document.getElementById('myLikeCount').textContent = String(likeIds.length);
     document.getElementById('myReqCount').textContent = String(myReqs.length);
 
     document.querySelectorAll('.my-tab-btn').forEach((btn) => {
@@ -2090,14 +2072,14 @@
     });
 
     const container = document.getElementById('myPageContent');
-    if (state.myPageTab === 'favorites' || state.myPageTab === 'likes') {
-      const ids = state.myPageTab === 'favorites' ? favIds : likeIds;
+    if (state.myPageTab === 'favorites') {
+      const ids = favIds;
       const items = state.guitars.filter((g) => ids.includes(g.id));
       if (items.length === 0) {
         container.innerHTML = `
           <div class="tp-card" style="padding:40px 20px;text-align:center;">
             <div style="font-size:16px;font-weight:800;margin-block-end:6px;">아직 저장한 기타가 없어요</div>
-            <p style="font-size:13.5px;color:var(--color-on-surface-muted);margin:0;">기타 탐색 화면에서 좋아요나 저장 버튼을 눌러 담아보세요.</p>
+            <p style="font-size:13.5px;color:var(--color-on-surface-muted);margin:0;">기타 탐색 화면에서 저장 버튼을 눌러 담아보세요.</p>
           </div>`;
       } else {
         container.innerHTML = `<div class="tp-grid-guitars">${items.map(renderGuitarCard).join('')}</div>`;
@@ -2385,26 +2367,6 @@
     showToast('로그아웃되었습니다.');
   }
 
-  function toggleLike(id) {
-    const key = getCurrentUserKey();
-    if (!state.userLikes[key]) state.userLikes[key] = [];
-    const g = state.guitars.find((x) => x.id === id);
-    if (!g) return;
-    const idx = state.userLikes[key].indexOf(id);
-    if (idx >= 0) {
-      state.userLikes[key].splice(idx, 1);
-      g.likes = Math.max(0, g.likes - 1);
-    } else {
-      state.userLikes[key].push(id);
-      g.likes += 1;
-      showToast(`"${g.model}" 좋아요!`);
-    }
-    saveState();
-    renderExplore();
-    if (state.view === 'mypage') renderMyPage();
-    if (state.activeDetailId === id) renderDetailModalContent();
-  }
-
   function toggleFavorite(id) {
     const key = getCurrentUserKey();
     if (!state.userFavorites[key]) state.userFavorites[key] = [];
@@ -2594,9 +2556,6 @@
         return;
       }
 
-      const likeBtn = e.target.closest('.icon-like-btn');
-      if (likeBtn) { toggleLike(likeBtn.dataset.id); return; }
-
       const favBtn = e.target.closest('.icon-fav-btn');
       if (favBtn) { toggleFavorite(favBtn.dataset.id); return; }
 
@@ -2623,7 +2582,6 @@
         renderDetailModalContent();
         return;
       }
-      if (e.target.closest('#detailLikeBtn')) { toggleLike(state.activeDetailId); return; }
       if (e.target.closest('#detailFavBtn')) { toggleFavorite(state.activeDetailId); return; }
       if (e.target.closest('#detailCompareBtn')) { toggleCompareItem(state.activeDetailId); return; }
 
