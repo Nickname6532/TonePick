@@ -23,6 +23,7 @@ guitar_site/
     js/config.js           API 주소 설정
     js/api.js              백엔드 REST 클라이언트
     js/app.js              화면/상태 로직
+    js/tp-svelte.js        퀴즈·로그인·가입 화면 (Svelte 5 빌드 결과, 소스는 svelte/)
     js/i18n.js, i18n-dict.js  다국어(ko/en/ja/zh) + 한영 자판 변환 검색
   scripts/                 run.sh, fetch_manufacturers.py, build_catalog.js
   legacy/                  분리 전 단일 파일 원본 (tonepick.original.html)

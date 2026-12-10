@@ -21,6 +21,7 @@
 
 ## 2. 절대 준수 원칙
 1. **무빌드 / 무의존성 구조 유지**: 프론트엔드는 정적 HTML/CSS/Vanilla JS, 백엔드는 JDK 17+ 표준 라이브러리(`backend/src/tonepick/`)만 사용합니다. 번들러·프레임워크·외부 패키지 무단 도입 금지.
+   - **승인된 예외 (Svelte 섬)**: 맞춤 추천 퀴즈·로그인·가입 화면만 Svelte 5로 작성하며 소스는 `svelte/`(저장소 루트, `package.json`·Vite)에 둡니다. 빌드 결과 `frontend/js/tp-svelte.js`를 커밋하므로 `frontend/` 배포와 `./scripts/run.sh` 실행에는 빌드가 필요 없습니다. 소스를 고쳤다면 `cd svelte && npm install && npm run build`로 결과물을 다시 만들어 함께 커밋하세요. 그 외 화면은 기존 Vanilla JS를 유지합니다.
 2. **오프라인 안전 폴백**: Tailwind CDN 차단 시에도 `frontend/css/style.css`의 `.tp-*` 클래스로 레이아웃이 깨지지 않아야 합니다.
 3. **정직한 데이터 원칙**:
    - Cloudflare/403/CAPTCHA 봇 차단 우회 절대 금지.

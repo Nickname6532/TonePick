@@ -1,0 +1,14 @@
+{
+  "name": "tonepick-svelte-islands",
+  "private": true,
+  "type": "module",
+  "description": "TonePick 퀴즈·로그인·가입 화면(Svelte 5). 빌드 결과(../frontend/js/tp-svelte.js)를 커밋하므로 배포·실행에는 빌드가 필요 없다.",
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.60.2",
+    "vite": "^8.4.2"
+  }
+}
