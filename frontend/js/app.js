@@ -345,7 +345,31 @@
     `;
   }
 
-  function renderGuitarPhotoBox(g, isDetail) {
+  /* Shopify 계열 CDN(cdn.shopify.com, /cdn/shop/)은 같은 이미지를 width 파라미터로 줄여 주는 공식 기능이 있다.
+     목록은 카드 폭에 맞는 크기만 받도록 width 를 제한한다(원본이 더 작으면 그대로). 다른 호스트 URL 은 건드리지 않는다. */
+  function sizedImageUrl(raw, maxWidth) {
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== 'https:') return raw;
+      if (u.hostname !== 'cdn.shopify.com' && !u.pathname.includes('/cdn/shop/')) return raw;
+      const cur = parseInt(u.searchParams.get('width'), 10);
+      if (Number.isFinite(cur) && cur > 0 && cur <= maxWidth) return raw;
+      u.searchParams.set('width', String(maxWidth));
+      u.searchParams.delete('height');
+      return u.toString();
+    } catch (e) {
+      return raw;
+    }
+  }
+
+  const CARD_IMG_WIDTH = 720;
+  const DETAIL_IMG_WIDTH = 1200;
+  /* 데스크톱에서만 첫 줄(첫 화면에 걸치는 카드 3장)을 즉시 받는다. 모바일은 카드가 접힌 영역 아래라 전부 lazy. */
+  function eagerCardCount() {
+    return window.matchMedia && window.matchMedia('(min-width: 1024px)').matches ? 3 : 0;
+  }
+
+  function renderGuitarPhotoBox(g, isDetail, idx) {
     const cls = isDetail ? 'tp-photo-box-detail' : 'tp-photo-box';
     const soldCls = g.saleStatus === '품절' ? 'tp-photo-soldout' : '';
     const partsBadge = g.partsReplaced
@@ -362,10 +386,17 @@
 
     const imgUrl = safeUrl(g.imageUrl);
     if (imgUrl) {
+      const shownUrl = sizedImageUrl(imgUrl, isDetail ? DETAIL_IMG_WIDTH : CARD_IMG_WIDTH);
+      const origAttr = shownUrl !== imgUrl ? `data-orig="${escapeHtml(imgUrl)}" ` : '';
+      const visibleList = state.view === 'explore' || state.view === 'used'; // 숨겨진 화면의 이미지는 즉시 받지 않는다
+      const first = visibleList && !isDetail && Number.isInteger(idx) && idx < eagerCardCount();
+      const loadAttrs = isDetail || first
+        ? `loading="eager" fetchpriority="${isDetail ? 'high' : 'auto'}"`
+        : 'loading="lazy"';
       return `
         <div class="${cls}">
           ${topLeftStatus}
-          <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)}" loading="lazy" referrerpolicy="no-referrer" class="tp-guitar-photo ${soldCls}" onerror="this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='block';}" />
+          <img src="${escapeHtml(shownUrl)}" ${origAttr}alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)}" width="${isDetail ? 480 : 320}" height="${isDetail ? 248 : 184}" ${loadAttrs} decoding="async" referrerpolicy="no-referrer" class="tp-guitar-photo ${soldCls}" onload="this.classList.add('is-loaded')" onerror="if(this.dataset.orig){this.src=this.dataset.orig;this.removeAttribute('data-orig');return;}this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='block';}" />
           <div style="display:none;inline-size:100%;block-size:100%;padding:8px;">${buildHonestNoPhotoBox(g)}</div>
           ${bottomLeftSpecs}
           ${partsBadge}
@@ -883,7 +914,7 @@
     `).join('');
   }
 
-  function renderGuitarCard(g) {
+  function renderGuitarCard(g, idx) {
     const liked = getLikedList().includes(g.id);
     const faved = getFavList().includes(g.id);
     const inCompare = state.compareIds.includes(g.id);
@@ -929,7 +960,7 @@
 
           <!-- Official Photo + Title & Price/Rating Trigger -->
           <button type="button" class="open-detail-trigger tp-card-trigger" data-id="${escapeHtml(g.id)}">
-            ${renderGuitarPhotoBox(g, false)}
+            ${renderGuitarPhotoBox(g, false, idx)}
             <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;letter-spacing:-0.02em;line-height:1.3;color:var(--color-on-surface);">${escapeHtml(g.model)}</h3>
             <div class="tp-card-price-row">
               <span class="tp-price-text">${escapeHtml(formatPrice(g))}</span>
@@ -1233,6 +1264,30 @@
     }
   }
 
+  /* 다음 페이지 첫 줄 이미지를 브라우저가 한가할 때 낮은 우선순위로 미리 받아 둔다(데이터 절약 모드 제외). */
+  let prefetchedImgs = [];
+  function prefetchNextPageImages(list, fromIdx) {
+    prefetchedImgs = [];
+    if (state.view !== 'explore') return;
+    const conn = navigator.connection || {};
+    if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+    const urls = list.slice(fromIdx, fromIdx + 24).map((g) => safeUrl(g.imageUrl)).filter(Boolean)
+      .map((u) => sizedImageUrl(u, CARD_IMG_WIDTH)).slice(0, 3);
+    if (urls.length === 0) return;
+    const run = () => {
+      prefetchedImgs = urls.map((u) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.fetchPriority = 'low';
+        im.referrerPolicy = 'no-referrer';
+        im.src = u;
+        return im;
+      });
+    };
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1200);
+  }
+
   function renderExplore() {
     const list = getFilteredGuitars();
     const totalItems = list.length;
@@ -1271,6 +1326,7 @@
       const startIdx = (clampedPage - 1) * PAGE_SIZE;
       grid.innerHTML = list.slice(startIdx, startIdx + PAGE_SIZE).map(renderGuitarCard).join('');
       renderExplorePagination(totalItems, clampedPage);
+      prefetchNextPageImages(list, startIdx + PAGE_SIZE);
     }
     if (state.view === 'used') renderUsedView();
   }
@@ -3206,6 +3262,7 @@
 
   async function init() {
     loadState();
+    syncTypeUI(); // 종류 스위치는 데이터 로딩 전에 먼저 그려 레이아웃 이동을 막는다
     bindEvents();
     bindIngestEvents();
     // 데이터 로딩 전에도 부트 뷰(index.html head 스크립트가 결정)가 비어 보이지 않도록 먼저 그린다.

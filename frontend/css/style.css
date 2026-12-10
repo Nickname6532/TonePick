@@ -2097,3 +2097,32 @@ html[data-guitar-type="acoustic"] {
 .tp-type-btn-electric[aria-pressed="true"] { background: var(--type-electric); border-color: var(--type-electric); }
 .tp-type-btn-acoustic[aria-pressed="true"] { background: var(--type-acoustic); border-color: var(--type-acoustic); }
 .tp-type-btn[aria-pressed="true"]:hover { filter: brightness(1.08); }
+
+/* =====================================================================
+   Image rendering performance (placeholder · fade-in · off-screen skip)
+   - 이미지가 오기 전에는 종류별 연한 면(placeholder)만 보이고, 로드되면 opacity 로만 나타난다.
+   - 무한 애니메이션 없음 · transform/opacity 만 사용.
+   ===================================================================== */
+.tp-guitar-photo {
+  opacity: 0;
+  transition: transform var(--dur-enter) var(--ease-studio),
+              opacity var(--dur-enter) var(--ease-studio);
+}
+.tp-guitar-photo.is-loaded { opacity: 1; }
+.tp-photo-soldout.is-loaded { opacity: 1; }
+@media (scripting: none) {
+  .tp-guitar-photo { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-guitar-photo { transition: none; }
+}
+/* 화면 밖 카드는 렌더링을 건너뛴다. 높이는 첫 렌더 이후 auto 로 기억된다. */
+.tp-grid-guitars > .tp-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 460px;
+}
+
+/* 제조사 현황 패널은 데이터 로딩 뒤에 채워지므로 비어 있을 때도 같은 높이를 예약해 레이아웃 시프트(CLS)를 막는다. */
+.tp-mfr-coverage { min-block-size: 335px; }
+@media (min-width: 640px) { .tp-mfr-coverage { min-block-size: 240px; } }
+@media (min-width: 1024px) { .tp-mfr-coverage { min-block-size: 180px; } }
