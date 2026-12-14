@@ -2,6 +2,7 @@
  {
   "brand": "Aria Pro II",
   "model": "212-MK2 -Bowery-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -20,6 +21,7 @@
  {
   "brand": "Aria Pro II",
   "model": "615-GH -Nashville-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -37,6 +39,7 @@
  {
   "brand": "Aria Pro II",
   "model": "615-MK2 -Nashville-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -54,6 +57,7 @@
  {
   "brand": "Aria Pro II",
   "model": "615-WJ -Nashville-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -71,6 +75,7 @@
  {
   "brand": "Aria Pro II",
   "model": "714-DG -Fullerton-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -88,6 +93,7 @@
  {
   "brand": "Aria Pro II",
   "model": "714-MK2 -Fullerton-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -105,6 +111,7 @@
  {
   "brand": "Aria Pro II",
   "model": "714-STD -Fullerton-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -122,6 +129,7 @@
  {
   "brand": "Aria Pro II",
   "model": "718-MK2 -Brooklyn-",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -139,6 +147,8 @@
  {
   "brand": "Aria Pro II",
   "model": "AD-10",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -157,6 +167,8 @@
  {
   "brand": "Aria Pro II",
   "model": "AF-10 mini",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -173,6 +185,8 @@
  {
   "brand": "Aria Pro II",
   "model": "AF-10CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -191,6 +205,8 @@
  {
   "brand": "Aria Pro II",
   "model": "APE-100",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -208,6 +224,8 @@
  {
   "brand": "Aria Pro II",
   "model": "ARIA-101",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -226,6 +244,8 @@
  {
   "brand": "Aria Pro II",
   "model": "ARIA-101CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -244,6 +264,8 @@
  {
   "brand": "Aria Pro II",
   "model": "ARIA-101DP -Delta Player-",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -262,6 +284,8 @@
  {
   "brand": "Aria Pro II",
   "model": "ARIA-101UP -Urban Player-",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -280,6 +304,8 @@
  {
   "brand": "Aria Pro II",
   "model": "ARIA-111",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -298,6 +324,8 @@
  {
   "brand": "Aria Pro II",
   "model": "ARIA-111CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -316,6 +344,7 @@
  {
   "brand": "Aria Pro II",
   "model": "DM-206JR",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -333,6 +362,7 @@
  {
   "brand": "Aria Pro II",
   "model": "J-1",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -351,6 +381,7 @@
  {
   "brand": "Aria Pro II",
   "model": "J-2",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -369,6 +400,7 @@
  {
   "brand": "Aria Pro II",
   "model": "J-B'tone - Baritone",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -384,6 +416,7 @@
  {
   "brand": "Aria Pro II",
   "model": "MAC-DLX",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -401,6 +434,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-350CST",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -418,6 +452,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-350PF",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -435,6 +470,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-350PG",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -452,6 +488,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-350RK",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -469,6 +506,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-350RR",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -486,6 +524,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-350STD",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -503,6 +542,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-590STD",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -520,6 +560,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-F1500",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -537,6 +578,7 @@
  {
   "brand": "Aria Pro II",
   "model": "PE-R100",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -554,6 +596,7 @@
  {
   "brand": "Aria Pro II",
   "model": "STG-400",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -572,6 +615,7 @@
  {
   "brand": "Aria Pro II",
   "model": "TA-TONIC",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -590,6 +634,7 @@
  {
   "brand": "Aria Pro II",
   "model": "TEG-400",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -607,6 +652,7 @@
  {
   "brand": "Bacchus",
   "model": "BJM-1-RSM/R-LX",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -624,6 +670,7 @@
  {
   "brand": "Bacchus",
   "model": "BST-2 KI-RSM/R-CTM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -640,6 +687,7 @@
  {
   "brand": "Bacchus",
   "model": "BST-2-RSM/R-LX",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -657,6 +705,7 @@
  {
   "brand": "Bacchus",
   "model": "BTE-1-RSM/M-TTPG",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -673,6 +722,7 @@
  {
   "brand": "Bacchus",
   "model": "BTE-1-RSM/R-LX",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -689,6 +739,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-FM-Year of The Horse'26 HH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -707,6 +758,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-SKR-Year of The Horse WSE'26 HH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -725,6 +777,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-SKR-Year of The Horse WSE'26 PH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -742,6 +795,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-TOCHI-Year of The Horse WSE'26 HH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -760,6 +814,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-TOCHI-Year of The Horse WSE'26 PH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -777,6 +832,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-Year of The Horse WSE'26 HH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -795,6 +851,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-Year of The Horse WSE'26 PH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -812,6 +869,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-Year of The Horse'26 HH/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -830,6 +888,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-Year of The Horse'26 MM/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -847,6 +906,7 @@
  {
   "brand": "Bacchus",
   "model": "DUKE-Year of The Horse'26 PP/R",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -864,6 +924,7 @@
  {
   "brand": "Bacchus",
   "model": "EMPIRE-Premium/EM #107372",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -880,6 +941,7 @@
  {
   "brand": "Bacchus",
   "model": "EMPIRE-Premium/FT #107371",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -896,6 +958,7 @@
  {
   "brand": "Bacchus",
   "model": "G-STUDIO-Premium/FT #107397",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -912,6 +975,7 @@
  {
   "brand": "Bacchus",
   "model": "G-STUDIO-Premium/SKR #107392",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -928,6 +992,7 @@
  {
   "brand": "Bacchus",
   "model": "GS-HOLLOW",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -947,6 +1012,7 @@
  {
   "brand": "Bacchus",
   "model": "GS-HOLLOW-CTM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -965,6 +1031,7 @@
  {
   "brand": "Bacchus",
   "model": "SURF-Premium/FK #107369",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -981,6 +1048,7 @@
  {
   "brand": "Bacchus",
   "model": "SURF-Premium/FW #107370",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -996,6 +1064,7 @@
  {
   "brand": "Bacchus",
   "model": "T-CUSTOM-Premium/FS #107368",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1011,6 +1080,7 @@
  {
   "brand": "Bacchus",
   "model": "T-CUSTOM-Premium/QT #107367",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1026,6 +1096,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCAN1E-BM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1040,6 +1112,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCAN1EC-SSO",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1054,6 +1128,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCFL1-SSO",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1068,6 +1144,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCFL1E-BM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1082,6 +1160,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCFL1EC-BM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1096,6 +1176,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCFL1EC-SSO",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1111,6 +1193,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCLL1E-RDM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1125,6 +1209,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCLL2E-BLBL-AE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1139,6 +1225,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCLL2E-RDBL-AE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1153,6 +1241,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCRAN2EC-RDBLR",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1168,6 +1258,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCRAN2EC-RRE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1184,6 +1276,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCTL2EC-BLBL-AE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1199,6 +1293,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCTL2EC-BLBL-AE-HH-BLK",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1215,6 +1311,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCTL2EC-BLBL-AE-HH-SUN",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1231,6 +1329,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCTL2EC-BLBL-AE-HUM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1246,6 +1346,8 @@
  {
   "brand": "Cole Clark",
   "model": "CCTL2EC-BLBL-AE-SUN",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1261,6 +1363,8 @@
  {
   "brand": "Cordoba",
   "model": "C3M",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1278,6 +1382,8 @@
  {
   "brand": "Cordoba",
   "model": "C4-CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1295,6 +1401,8 @@
  {
   "brand": "Cordoba",
   "model": "C5",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1312,6 +1420,8 @@
  {
   "brand": "Cordoba",
   "model": "C5 Lefty",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1329,6 +1439,8 @@
  {
   "brand": "Cordoba",
   "model": "C5 SP",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1346,6 +1458,8 @@
  {
   "brand": "Cordoba",
   "model": "C5-CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1363,6 +1477,8 @@
  {
   "brand": "Cordoba",
   "model": "C5-CE Lefty",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1380,6 +1496,8 @@
  {
   "brand": "Cordoba",
   "model": "C5-CE SP",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1397,6 +1515,8 @@
  {
   "brand": "Cordoba",
   "model": "C5-CET Limited",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1414,6 +1534,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 12 Cinnamon Burst",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1431,6 +1553,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 12 Maple",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1448,6 +1572,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 12 Natural CD",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1463,6 +1589,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 12 Rose II",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1480,6 +1608,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 12 White Sands",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1497,6 +1627,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 14 Maple",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1512,6 +1644,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 5",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1529,6 +1663,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion 5 Edge Burst",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1546,6 +1682,8 @@
  {
   "brand": "Cordoba",
   "model": "Fusion Orchestra CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1563,6 +1701,8 @@
  {
   "brand": "Cordoba",
   "model": "Orchestra CE Pro",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1580,6 +1720,8 @@
  {
   "brand": "Cordoba",
   "model": "Orchestra CE Tear Drop Burst",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1597,6 +1739,7 @@
  {
   "brand": "E-II",
   "model": "ARROW Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1610,6 +1753,7 @@
  {
   "brand": "E-II",
   "model": "BTL Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1623,6 +1767,7 @@
  {
   "brand": "E-II",
   "model": "EC Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1636,6 +1781,7 @@
  {
   "brand": "E-II",
   "model": "EX Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1649,6 +1795,7 @@
  {
   "brand": "E-II",
   "model": "FRX Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1662,6 +1809,7 @@
  {
   "brand": "E-II",
   "model": "HORIZON Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1676,6 +1824,7 @@
  {
   "brand": "E-II",
   "model": "HRF Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1689,6 +1838,7 @@
  {
   "brand": "E-II",
   "model": "M Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1703,6 +1853,7 @@
  {
   "brand": "E-II",
   "model": "MAVERICK Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1716,6 +1867,7 @@
  {
   "brand": "E-II",
   "model": "SN Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1729,6 +1881,7 @@
  {
   "brand": "E-II",
   "model": "ST Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1742,6 +1895,7 @@
  {
   "brand": "E-II",
   "model": "SV Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1755,6 +1909,7 @@
  {
   "brand": "E-II",
   "model": "T Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1769,6 +1924,7 @@
  {
   "brand": "E-II",
   "model": "VP Series",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1782,6 +1938,7 @@
  {
   "brand": "Edwards",
   "model": "E-ARROW",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1795,6 +1952,7 @@
  {
   "brand": "Edwards",
   "model": "E-CY",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1808,6 +1966,7 @@
  {
   "brand": "Edwards",
   "model": "E-EC",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1821,6 +1980,7 @@
  {
   "brand": "Edwards",
   "model": "E-HORIZON",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1834,6 +1994,7 @@
  {
   "brand": "Edwards",
   "model": "E-LS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1847,6 +2008,7 @@
  {
   "brand": "Edwards",
   "model": "E-M-II",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1860,6 +2022,7 @@
  {
   "brand": "Edwards",
   "model": "E-MAVERICK",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1875,6 +2038,7 @@
  {
   "brand": "Edwards",
   "model": "E-MYSTIQUE",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1888,6 +2052,7 @@
  {
   "brand": "Edwards",
   "model": "E-SA",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1901,6 +2066,7 @@
  {
   "brand": "Edwards",
   "model": "E-SNAPPER",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1914,6 +2080,7 @@
  {
   "brand": "Edwards",
   "model": "E-ST",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1927,6 +2094,7 @@
  {
   "brand": "Edwards",
   "model": "E-TE",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1940,6 +2108,7 @@
  {
   "brand": "Edwards",
   "model": "E-THROBBER",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1953,6 +2122,7 @@
  {
   "brand": "Edwards",
   "model": "E-VIPER",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1966,6 +2136,7 @@
  {
   "brand": "Fender",
   "model": "Brad Paisley Esquire®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1981,6 +2152,7 @@
  {
   "brand": "Fender",
   "model": "Brad Paisley Road Worn® Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -1997,6 +2169,8 @@
  {
   "brand": "Fender",
   "model": "California Standard Redondo™",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2013,6 +2187,8 @@
  {
   "brand": "Fender",
   "model": "California Standard Redondo™ CE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2029,6 +2205,8 @@
  {
   "brand": "Fender",
   "model": "California Standard Redondo™ Mini with Bag",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2045,6 +2223,8 @@
  {
   "brand": "Fender",
   "model": "CC-60S All-Mahogany Concert",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2061,6 +2241,8 @@
  {
   "brand": "Fender",
   "model": "CC-60s Concert Pack V2, All-Mahogany",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2077,6 +2259,8 @@
  {
   "brand": "Fender",
   "model": "CC-60s Concert Pack V2, Black",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2093,6 +2277,8 @@
  {
   "brand": "Fender",
   "model": "CD-60S Dreadnought",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2109,6 +2295,8 @@
  {
   "brand": "Fender",
   "model": "CD-60S Dreadnought Pack V2, Natural",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2125,6 +2313,8 @@
  {
   "brand": "Fender",
   "model": "CD-60S Dreadnought, All-Mahogany",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2141,6 +2331,7 @@
  {
   "brand": "Fender",
   "model": "Chris Shiflett Telecaster® Deluxe",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2157,6 +2348,8 @@
  {
   "brand": "Fender",
   "model": "CN-25 Nylon 3/4",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2173,6 +2366,7 @@
  {
   "brand": "Fender",
   "model": "Eric Clapton Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2189,6 +2383,7 @@
  {
   "brand": "Fender",
   "model": "Eric Johnson Stratocaster® Maple",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2205,6 +2400,8 @@
  {
   "brand": "Fender",
   "model": "FA-125 Dreadnought",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2221,6 +2418,8 @@
  {
   "brand": "Fender",
   "model": "FA-125CE Dreadnought",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2237,6 +2436,8 @@
  {
   "brand": "Fender",
   "model": "FA-25 Dreadnought",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2253,6 +2454,7 @@
  {
   "brand": "Fender",
   "model": "Fender EOB Sustainer Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2269,6 +2471,7 @@
  {
   "brand": "Fender",
   "model": "Jack White Triplecaster® Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2285,6 +2488,7 @@
  {
   "brand": "Fender",
   "model": "James Burton Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2301,6 +2505,7 @@
  {
   "brand": "Fender",
   "model": "Jeff Beck Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2317,6 +2522,7 @@
  {
   "brand": "Fender",
   "model": "Jim Root Jazzmaster® V4",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2333,6 +2539,7 @@
  {
   "brand": "Fender",
   "model": "Jim Root Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2349,6 +2556,7 @@
  {
   "brand": "Fender",
   "model": "Jimi Hendrix™ Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2365,6 +2573,7 @@
  {
   "brand": "Fender",
   "model": "Jimmie Vaughan Tex-Mex™ Strat®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2381,6 +2590,7 @@
  {
   "brand": "Fender",
   "model": "Jimmy Page Mirror Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2397,6 +2607,7 @@
  {
   "brand": "Fender",
   "model": "Johnny Marr Jaguar®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2413,6 +2624,8 @@
  {
   "brand": "Fender",
   "model": "Limited Edition California Debut Redondo™, Desert Sand",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2428,6 +2641,7 @@
  {
   "brand": "Fender",
   "model": "Player II Jaguar®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2444,6 +2658,7 @@
  {
   "brand": "Fender",
   "model": "Player II Mustang®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2460,6 +2675,7 @@
  {
   "brand": "Fender",
   "model": "Player II Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2476,6 +2692,7 @@
  {
   "brand": "Fender",
   "model": "Player II Stratocaster® HSS",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2493,6 +2710,7 @@
  {
   "brand": "Fender",
   "model": "Player II Stratocaster® Left-Handed",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2509,6 +2727,7 @@
  {
   "brand": "Fender",
   "model": "Player II Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2525,6 +2744,7 @@
  {
   "brand": "Fender",
   "model": "Player II Telecaster® HH",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2542,6 +2762,7 @@
  {
   "brand": "Fender",
   "model": "Player II Telecaster® Left-Handed",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2558,6 +2779,7 @@
  {
   "brand": "Fender",
   "model": "Richie Kotzen Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2574,6 +2796,7 @@
  {
   "brand": "Fender",
   "model": "Robert Cray Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2590,6 +2813,7 @@
  {
   "brand": "Fender",
   "model": "Steve Lacy People Pleaser Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2606,6 +2830,7 @@
  {
   "brand": "Fender",
   "model": "Stevie Ray Vaughan Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2622,6 +2847,7 @@
  {
   "brand": "Fender",
   "model": "Susan Tedeschi Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2638,6 +2864,7 @@
  {
   "brand": "Fender",
   "model": "Tash Sultana Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2654,6 +2881,7 @@
  {
   "brand": "Fender",
   "model": "Tom DeLonge Starcaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2671,6 +2899,7 @@
  {
   "brand": "Fender",
   "model": "Tom DeLonge Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2687,6 +2916,7 @@
  {
   "brand": "Fender",
   "model": "Troy Van Leeuwen Jazzmaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2703,6 +2933,7 @@
  {
   "brand": "Fender",
   "model": "Yngwie Malmsteen Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2719,6 +2950,8 @@
  {
   "brand": "Furch",
   "model": "Blue CM a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2740,6 +2973,8 @@
  {
   "brand": "Furch",
   "model": "Blue Deluxe CM a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2761,6 +2996,8 @@
  {
   "brand": "Furch",
   "model": "Blue Deluxe SW a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2782,6 +3019,8 @@
  {
   "brand": "Furch",
   "model": "Blue Master's Choice Gc-TW a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2803,6 +3042,8 @@
  {
   "brand": "Furch",
   "model": "Blue Performance CM a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2824,6 +3065,8 @@
  {
   "brand": "Furch",
   "model": "Blue Performance SW a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2845,6 +3088,8 @@
  {
   "brand": "Furch",
   "model": "Blue Plus CM a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2866,6 +3111,8 @@
  {
   "brand": "Furch",
   "model": "Blue Plus SW a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2887,6 +3134,8 @@
  {
   "brand": "Furch",
   "model": "Blue SW a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2908,6 +3157,8 @@
  {
   "brand": "Furch",
   "model": "Dark Yellow Deluxe RR a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2929,6 +3180,8 @@
  {
   "brand": "Furch",
   "model": "Dark Yellow RR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2950,6 +3203,8 @@
  {
   "brand": "Furch",
   "model": "Green Deluxe TR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2971,6 +3226,8 @@
  {
   "brand": "Furch",
   "model": "Green Master's Choice Gc-TR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -2992,6 +3249,8 @@
  {
   "brand": "Furch",
   "model": "Green Performance TR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3013,6 +3272,8 @@
  {
   "brand": "Furch",
   "model": "Green TR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3034,6 +3295,8 @@
  {
   "brand": "Furch",
   "model": "Yellow CR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3055,6 +3318,8 @@
  {
   "brand": "Furch",
   "model": "Yellow Deluxe CR a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3076,6 +3341,8 @@
  {
   "brand": "Furch",
   "model": "Yellow Deluxe SR a 2026",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3097,6 +3364,8 @@
  {
   "brand": "Furch",
   "model": "Yellow Master's Choice Gc-TR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3118,6 +3387,8 @@
  {
   "brand": "Furch",
   "model": "Yellow Performance CR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3139,6 +3410,8 @@
  {
   "brand": "Furch",
   "model": "Yellow Performance SR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3160,6 +3433,8 @@
  {
   "brand": "Furch",
   "model": "Yellow SR a",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3181,6 +3456,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-AC",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3194,6 +3470,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-EC",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3207,6 +3484,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-HORIZON",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3220,6 +3498,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-LP",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3233,6 +3512,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-LS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3246,6 +3526,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-M-II",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3259,6 +3540,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-MYSTIQUE",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3272,6 +3554,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-PB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3284,6 +3567,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-SG",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3298,6 +3582,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-SNAPPER",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3311,6 +3596,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-ST",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3324,6 +3610,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-TE",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3337,6 +3624,7 @@
  {
   "brand": "GrassRoots",
   "model": "G-THROBBER",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3350,6 +3638,7 @@
  {
   "brand": "Hagstrom",
   "model": "Adina",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3368,6 +3657,7 @@
  {
   "brand": "Hagstrom",
   "model": "Alvar",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3383,6 +3673,7 @@
  {
   "brand": "Hagstrom",
   "model": "Fantomen",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3401,6 +3692,7 @@
  {
   "brand": "Hagstrom",
   "model": "Fantomen Custom",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3417,6 +3709,7 @@
  {
   "brand": "Hagstrom",
   "model": "HJ500",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3432,6 +3725,7 @@
  {
   "brand": "Hagstrom",
   "model": "HJ800",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3447,6 +3741,7 @@
  {
   "brand": "Hagstrom",
   "model": "HL550",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3464,6 +3759,7 @@
  {
   "brand": "Hagstrom",
   "model": "Krona",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3481,6 +3777,7 @@
  {
   "brand": "Hagstrom",
   "model": "Krona 7",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3498,6 +3795,7 @@
  {
   "brand": "Hagstrom",
   "model": "Megin",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3515,6 +3813,7 @@
  {
   "brand": "Hagstrom",
   "model": "Pat Smear Signature",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3532,6 +3831,7 @@
  {
   "brand": "Hagstrom",
   "model": "Super Swede",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3549,6 +3849,7 @@
  {
   "brand": "Hagstrom",
   "model": "Swede",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3566,6 +3867,7 @@
  {
   "brand": "Hagstrom",
   "model": "Tremar HJ500",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3581,6 +3883,7 @@
  {
   "brand": "Hagstrom",
   "model": "Ultra Max",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3598,6 +3901,7 @@
  {
   "brand": "Hagstrom",
   "model": "Ultra Max – Danko Jones Signature",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3615,6 +3919,7 @@
  {
   "brand": "Hagstrom",
   "model": "Ultra Swede",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3632,6 +3937,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLD-65AE NT",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3648,6 +3955,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLF-50E Anth Metallic",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3663,6 +3972,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLF-50E Purple Metallic",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3678,6 +3989,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLG-70SR CE 12 SBK",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3692,6 +4005,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLO-65AE NT",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3708,6 +4023,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLO-65SE Slate Blue",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3724,6 +4041,8 @@
  {
   "brand": "Harley Benton",
   "model": "CLP-12SM BRS Solid Top LH",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3743,6 +4062,8 @@
  {
   "brand": "Harley Benton",
   "model": "Crossover-SA CE NAT",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3760,6 +4081,8 @@
  {
   "brand": "Harley Benton",
   "model": "Crossover-SR CE SBK",
+  "guitarType": "acoustic",
+  "acousticSubtype": "classical",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3777,6 +4100,8 @@
  {
   "brand": "Harley Benton",
   "model": "Custom Line CLJ-412E LH 3-VS",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3795,6 +4120,8 @@
  {
   "brand": "Harley Benton",
   "model": "Custom Line CLJ-412E LH NT",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3811,6 +4138,8 @@
  {
   "brand": "Harley Benton",
   "model": "Custom Line King-12 CE NT",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3828,6 +4157,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35Plus Rotary CH",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3846,6 +4176,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35Plus Rotary TBK",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3864,6 +4195,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35Plus Rotary VS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3882,6 +4214,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35TL Burgundy",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3900,6 +4233,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35TL Golden Mist",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3918,6 +4252,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35TL LH Pelham Blue",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3936,6 +4271,7 @@
  {
   "brand": "Harley Benton",
   "model": "HB-35TL Pelham Blue",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3954,6 +4290,7 @@
  {
   "brand": "Harley Benton",
   "model": "JA-60HA CA over SB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3970,6 +4307,7 @@
  {
   "brand": "Harley Benton",
   "model": "MAX Fusion LH Signature Holographic",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -3987,6 +4325,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-550 Plus Fluence FTF",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4005,6 +4344,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-550 Plus Fluence PAF",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4023,6 +4363,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Custom Plus Fluence BCF",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4041,6 +4382,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Custom Plus Fluence FR VB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4059,6 +4401,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Custom Plus Fluence OCF",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4077,6 +4420,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Custom Plus Fluence TBF",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4095,6 +4439,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Custom Plus Fluence VB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4113,6 +4458,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Special Hybrid MGS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4131,6 +4477,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Special Hybrid SBS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4149,6 +4496,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Special Hybrid SMS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4167,6 +4515,7 @@
  {
   "brand": "Harley Benton",
   "model": "SC-Special Hybrid VWS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4185,6 +4534,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-62HA MN BK",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4201,6 +4551,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH DS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4218,6 +4569,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH LH PM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4235,6 +4587,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH PM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4252,6 +4605,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH RBM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4269,6 +4623,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH RR",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4286,6 +4641,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH TG",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4303,6 +4659,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH VT MM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4320,6 +4677,7 @@
  {
   "brand": "Harley Benton",
   "model": "ST-Modern Plus HH VT RM",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4337,6 +4695,7 @@
  {
   "brand": "Harley Benton",
   "model": "TE-62HA MN LPB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4353,6 +4712,7 @@
  {
   "brand": "Killer",
   "model": "KG-Exploder Flame top",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4370,6 +4730,7 @@
  {
   "brand": "Killer",
   "model": "KG-Exploder II",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4388,6 +4749,7 @@
  {
   "brand": "Killer",
   "model": "KG-Exploder II BIB",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4406,6 +4768,7 @@
  {
   "brand": "Killer",
   "model": "KG-Exploder II Flame Top",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4424,6 +4787,7 @@
  {
   "brand": "Killer",
   "model": "KG-Exploder Musha ′22",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4442,6 +4806,7 @@
  {
   "brand": "Killer",
   "model": "KG-Exploder SE",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4460,6 +4825,7 @@
  {
   "brand": "Killer",
   "model": "KG-Fascist &prime;23",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4478,6 +4844,7 @@
  {
   "brand": "Killer",
   "model": "KG-Prime 21 the spirit",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4496,6 +4863,7 @@
  {
   "brand": "Killer",
   "model": "KG-Prime Akira Takasaki Signature 2026 Loudness 45th anniversary limited",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4514,6 +4882,7 @@
  {
   "brand": "Killer",
   "model": "KG-Violator Deacon &prime;24 KG SSS",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4533,6 +4902,7 @@
  {
   "brand": "Killer",
   "model": "KG-Violator Deacon &prime;24 Lace Sensor Custom SSH",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4551,6 +4921,7 @@
  {
   "brand": "Killer",
   "model": "KG-Violator Deacon Akira Takasaki custom 3S",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4569,6 +4940,7 @@
  {
   "brand": "Music Man",
   "model": "Albert Lee HSS",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4586,6 +4958,7 @@
  {
   "brand": "Music Man",
   "model": "Axis 30th Anniversary",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4603,6 +4976,7 @@
  {
   "brand": "Music Man",
   "model": "Axis Premium One Piece",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4621,6 +4995,7 @@
  {
   "brand": "Music Man",
   "model": "Dustin Kensrue",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4638,6 +5013,7 @@
  {
   "brand": "Music Man",
   "model": "Jason Richardson HT",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4658,6 +5034,7 @@
  {
   "brand": "Music Man",
   "model": "JP15",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4676,6 +5053,7 @@
  {
   "brand": "Music Man",
   "model": "Majesty",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4694,6 +5072,7 @@
  {
   "brand": "Music Man",
   "model": "Majesty Premium Select",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4711,6 +5090,7 @@
  {
   "brand": "Music Man",
   "model": "Rabea Massaad",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4729,6 +5109,7 @@
  {
   "brand": "Music Man",
   "model": "Ryan &quot;Fluff&quot; Bruce",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4748,6 +5129,7 @@
  {
   "brand": "Ormsby",
   "model": "Australian Production - Hypemachine H3 (7 String)",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4769,6 +5151,7 @@
  {
   "brand": "Ormsby",
   "model": "Floyd Rose Hype GTR Run 18 - Standard Scale: Blue Burst",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4790,6 +5173,7 @@
  {
   "brand": "Ormsby",
   "model": "Floyd Rose Hype GTR Run 18 - Standard Scale: High Alert",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4811,6 +5195,7 @@
  {
   "brand": "Ormsby",
   "model": "Floyd Rose Hype GTR Run 18 - Standard Scale: Magenta",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4832,6 +5217,7 @@
  {
   "brand": "Ormsby",
   "model": "Floyd Rose Hype GTR Run 18 - Standard Scale: Seafoam",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4853,6 +5239,7 @@
  {
   "brand": "Ormsby",
   "model": "Floyd Rose Hype GTR Run 18 - Standard Scale: Tuxedo Black",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4874,6 +5261,7 @@
  {
   "brand": "Ormsby",
   "model": "Floyd Rose Hype GTR Run 18 - Standard Scale: Walnut",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4895,6 +5283,7 @@
  {
   "brand": "Ormsby",
   "model": "GTR Hype - Blue Bon Bon [2026 Small Batch Release]",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4916,6 +5305,7 @@
  {
   "brand": "Ormsby",
   "model": "GTR Hype - Dahlia Black [2026 Small Batch Release]",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4937,6 +5327,7 @@
  {
   "brand": "Ormsby",
   "model": "GTR Hype - Red Dead [2026 Small Batch Release]",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4958,6 +5349,7 @@
  {
   "brand": "Ormsby",
   "model": "GTR Hype - Silver Burst [2026 Small Batch Release]",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -4979,6 +5371,7 @@
  {
   "brand": "Ormsby",
   "model": "GTR Hype - Sofia Blue [2026 Small Batch Release]",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5000,6 +5393,7 @@
  {
   "brand": "Ormsby",
   "model": "Headless Metal V GTR Run 16 - Icy Cool",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5021,6 +5415,7 @@
  {
   "brand": "Ormsby",
   "model": "Headless Metal V GTR Run 16 - Pine Lime",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5042,6 +5437,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTI - EVERTUNE (Multiscale) - Dahlia Black",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5063,6 +5459,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTI - EVERTUNE (Multiscale) - Red Dead",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5084,6 +5481,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTI - EVERTUNE (Multiscale) - Sophia Blue",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5105,6 +5503,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTI - EVERTUNE (Multiscale) - Walnut",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5126,6 +5525,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTR Run 18 - Standard Scale: HIgh Alert",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5147,6 +5547,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTR Run 18 - Standard Scale: Magenta",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5168,6 +5569,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTR Run 18 - Standard Scale: Seafoam",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5189,6 +5591,7 @@
  {
   "brand": "Ormsby",
   "model": "Hype GTR Run 18 - Standard Scale: Tuxedo Black",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5210,6 +5613,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 1996 AFG (Amber Fireglo)",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5223,6 +5627,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 325C58",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5236,6 +5641,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 325C64",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5250,6 +5656,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 330/12W",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5263,6 +5670,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 330W",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5277,6 +5685,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 350/12V63 Liverpool",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5290,6 +5699,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 350V63 Liverpool",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5303,6 +5713,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 360/12C63",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5316,6 +5727,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 360/12W",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5329,6 +5741,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 360W",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5343,6 +5756,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 381/12V69",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5356,6 +5770,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 381V69",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5369,6 +5784,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 5002V58",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5382,6 +5798,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 660",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5395,6 +5812,7 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 660/12",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5408,6 +5826,8 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 700C Comstock",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5422,6 +5842,8 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 700S Shasta",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5436,6 +5858,8 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 730L Laramie",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5450,6 +5874,8 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 730S Shiloh",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5464,6 +5890,8 @@
  {
   "brand": "Rickenbacker",
   "model": "Model 760J Jazz-bo",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5477,6 +5905,7 @@
  {
   "brand": "Schecter Japan",
   "model": "AR-07",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5490,6 +5919,7 @@
  {
   "brand": "Schecter Japan",
   "model": "BH-1-STD-24",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5503,6 +5933,7 @@
  {
   "brand": "Schecter Japan",
   "model": "EX-22-STD-FRT",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5516,6 +5947,7 @@
  {
   "brand": "Schecter Japan",
   "model": "KR-24-2H-FXD",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5529,6 +5961,7 @@
  {
   "brand": "Schecter Japan",
   "model": "MZ-1",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5542,6 +5975,7 @@
  {
   "brand": "Schecter Japan",
   "model": "NV-3-24-AL",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5555,6 +5989,7 @@
  {
   "brand": "Schecter Japan",
   "model": "PT-24-CTM-FXD",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5568,6 +6003,7 @@
  {
   "brand": "Schecter Japan",
   "model": "S-PT-CTM-H",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5581,6 +6017,7 @@
  {
   "brand": "Schecter Japan",
   "model": "SD-2-24-AL",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5594,6 +6031,7 @@
  {
   "brand": "Schecter Japan",
   "model": "ST-CTM-VTR",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5607,6 +6045,7 @@
  {
   "brand": "Schecter Japan",
   "model": "TR-PT-TH",
+  "guitarType": "electric",
   "brandTier": "해외 하이엔드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5620,6 +6059,7 @@
  {
   "brand": "Sigma",
   "model": "ATA-100E",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5634,6 +6074,8 @@
  {
   "brand": "Sigma",
   "model": "GRCE-2-SB",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5648,6 +6090,8 @@
  {
   "brand": "Sigma",
   "model": "GWCE-2-BKW",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5662,6 +6106,7 @@
  {
   "brand": "Sigma",
   "model": "HBA-102H-TBB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5676,6 +6121,7 @@
  {
   "brand": "Sigma",
   "model": "HBA-102H-TR",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5690,6 +6136,7 @@
  {
   "brand": "Sigma",
   "model": "HBA-102P-VSB",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5704,6 +6151,7 @@
  {
   "brand": "Sigma",
   "model": "HBSA-102P-AN",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5718,6 +6166,7 @@
  {
   "brand": "Sigma",
   "model": "HBW-102H-DS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5732,6 +6181,8 @@
  {
   "brand": "Sigma",
   "model": "MA-2",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5746,6 +6197,8 @@
  {
   "brand": "Sigma",
   "model": "MA-2E",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5760,6 +6213,8 @@
  {
   "brand": "Sigma",
   "model": "MA-6",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5774,6 +6229,8 @@
  {
   "brand": "Sigma",
   "model": "MA-6E",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5788,6 +6245,7 @@
  {
   "brand": "Sigma",
   "model": "SATA-200E",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5802,6 +6260,8 @@
  {
   "brand": "Sigma",
   "model": "SATA-400",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5816,6 +6276,7 @@
  {
   "brand": "Sigma",
   "model": "SATA-400E",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5830,6 +6291,8 @@
  {
   "brand": "Sigma",
   "model": "SMA-6",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5844,6 +6307,8 @@
  {
   "brand": "Sigma",
   "model": "SMA-6E",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5858,6 +6323,8 @@
  {
   "brand": "Sigma",
   "model": "SMA-8",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5872,6 +6339,8 @@
  {
   "brand": "Sigma",
   "model": "SMA-8E",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5886,6 +6355,8 @@
  {
   "brand": "Sigma",
   "model": "TW-16E-BKW",
+  "guitarType": "acoustic",
+  "acousticSubtype": "electro",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5900,6 +6371,7 @@
  {
   "brand": "Squier",
   "model": "Affinity Series® Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5916,6 +6388,7 @@
  {
   "brand": "Squier",
   "model": "Affinity Series® Stratocaster® HSS Pack",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5933,6 +6406,7 @@
  {
   "brand": "Squier",
   "model": "Affinity Series® Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5949,6 +6423,7 @@
  {
   "brand": "Squier",
   "model": "Classic Vibe '60s Jazzmaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5965,6 +6440,7 @@
  {
   "brand": "Squier",
   "model": "Classic Vibe '70s Jaguar®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5981,6 +6457,7 @@
  {
   "brand": "Squier",
   "model": "Fender® x Hello Kitty® Black Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -5997,6 +6474,7 @@
  {
   "brand": "Squier",
   "model": "Fender® x Hello Kitty® White Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6013,6 +6491,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Affinity Series® Jaguar®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6029,6 +6508,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Affinity Series® Jaguar®, Metallic Black",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6045,6 +6525,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Affinity Series® Starcaster® Deluxe",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6061,6 +6542,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Affinity Series® Stratocaster® HH, Metallic Black",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6078,6 +6560,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Affinity Series® Telecaster® Thinline",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6094,6 +6577,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Affinity Series® Telecaster®, Metallic Black",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6110,6 +6594,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Classic Vibe™ '60s Custom Esquire®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6125,6 +6610,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Classic Vibe™ 60s Custom Telecaster® SH with Bigsby",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6142,6 +6628,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Debut Collection™ Stratocaster®, Sonic Blue",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6158,6 +6645,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Debut Collection™ Telecaster®, Sonic Blue",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6174,6 +6662,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Paranormal Jazzmaster® XII",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6190,6 +6679,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Paranormal Troublemaker Telecaster® Deluxe, Ice Blue Metallic",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6206,6 +6696,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Squier Sonic® Mustang®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6222,6 +6713,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Squier Sonic® Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6238,6 +6730,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Squier Sonic® Stratocaster® HT H",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6254,6 +6747,7 @@
  {
   "brand": "Squier",
   "model": "Limited Edition Squier Sonic® Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6270,6 +6764,7 @@
  {
   "brand": "Squier",
   "model": "Mini Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6286,6 +6781,7 @@
  {
   "brand": "Squier",
   "model": "Squier Sonic® Stratocaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6302,6 +6798,7 @@
  {
   "brand": "Squier",
   "model": "Squier Sonic® Stratocaster® HSS",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6319,6 +6816,7 @@
  {
   "brand": "Squier",
   "model": "Squier Sonic® Stratocaster® HT",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6335,6 +6833,7 @@
  {
   "brand": "Squier",
   "model": "Squier Sonic® Stratocaster® HT H",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6351,6 +6850,7 @@
  {
   "brand": "Squier",
   "model": "Squier Sonic® Stratocaster® Left-Handed",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6367,6 +6867,7 @@
  {
   "brand": "Squier",
   "model": "Squier Sonic® Telecaster®",
+  "guitarType": "electric",
   "brandTier": "해외 대기업",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6383,6 +6884,7 @@
  {
   "brand": "Tokai",
   "model": "Breezysound",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6398,6 +6900,7 @@
  {
   "brand": "Tokai",
   "model": "Goldstar HSS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6414,6 +6917,7 @@
  {
   "brand": "Tokai",
   "model": "Goldstar SSS",
+  "guitarType": "electric",
   "brandTier": "해외 중견/부티크",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6430,6 +6934,8 @@
  {
   "brand": "Zamar",
   "model": "HP-ZMM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6447,6 +6953,8 @@
  {
   "brand": "Zamar",
   "model": "HP-ZSM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6464,6 +6972,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-BD",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6481,6 +6991,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-BGA",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6498,6 +7010,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-BOM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6515,6 +7029,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-BTA",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6532,6 +7048,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MRD",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6549,6 +7067,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MRDC",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6566,6 +7086,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MRDS",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6583,6 +7105,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MRMJC",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6600,6 +7124,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MROM",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6617,6 +7143,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MROMC",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6634,6 +7162,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-MRTA",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6651,6 +7181,8 @@
  {
   "brand": "Zamar",
   "model": "ZM-RD",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6668,6 +7200,7 @@
  {
   "brand": "윌로우스",
   "model": "2026 Sunset Classic (제작기간:5개월)",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6685,6 +7218,7 @@
  {
   "brand": "윌로우스",
   "model": "2026 Sunset Modern",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6702,6 +7236,7 @@
  {
   "brand": "윌로우스",
   "model": "2026 Sunset Standard Relic",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6719,6 +7254,7 @@
  {
   "brand": "윌로우스",
   "model": "Sunset Standard Relic -3SB- (Sold Out)",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6736,6 +7272,7 @@
  {
   "brand": "윌로우스",
   "model": "Sunset Standard Relic -FRD- (Sold Out)",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6753,6 +7290,7 @@
  {
   "brand": "코로나",
   "model": "Classic TE",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6768,6 +7306,7 @@
  {
   "brand": "코로나",
   "model": "Gravity NT",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6782,6 +7321,7 @@
  {
   "brand": "코로나",
   "model": "Modern Plus",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6796,6 +7336,7 @@
  {
   "brand": "코로나",
   "model": "Modern Plus HSS",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6810,6 +7351,7 @@
  {
   "brand": "코로나",
   "model": "Modern Plus HSS Mahogany",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6824,6 +7366,7 @@
  {
   "brand": "코로나",
   "model": "Modern Plus Mahogany",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6838,6 +7381,7 @@
  {
   "brand": "코로나",
   "model": "Modern Plus SE",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6852,6 +7396,7 @@
  {
   "brand": "코로나",
   "model": "Modern Standard",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6867,6 +7412,7 @@
  {
   "brand": "코로나",
   "model": "Modern Standard Mahogany",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6882,6 +7428,7 @@
  {
   "brand": "코로나",
   "model": "Modern Standard T",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6897,6 +7444,7 @@
  {
   "brand": "코로나",
   "model": "Modern Standard T Mahogany",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6912,6 +7460,7 @@
  {
   "brand": "코로나",
   "model": "Prestige Standard",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6926,6 +7475,7 @@
  {
   "brand": "코로나",
   "model": "Standard Plus ST",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6941,6 +7491,7 @@
  {
   "brand": "코로나",
   "model": "Standard ST",
+  "guitarType": "electric",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6956,6 +7507,8 @@
  {
   "brand": "피어리스",
   "model": "PD-75 BEVEL",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6975,6 +7528,8 @@
  {
   "brand": "피어리스",
   "model": "PD-75 NATURE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -6992,6 +7547,8 @@
  {
   "brand": "피어리스",
   "model": "PD-75 PASSION",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -7011,6 +7568,8 @@
  {
   "brand": "피어리스",
   "model": "PGAC-75 BEVEL",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -7030,6 +7589,8 @@
  {
   "brand": "피어리스",
   "model": "PGAC-75 NATURE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -7049,6 +7610,8 @@
  {
   "brand": "피어리스",
   "model": "PGAC-75 PASSION",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -7068,6 +7631,8 @@
  {
   "brand": "피어리스",
   "model": "POM-75 NATURE",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
@@ -7087,6 +7652,8 @@
  {
   "brand": "피어리스",
   "model": "POM-75 PASSION",
+  "guitarType": "acoustic",
+  "acousticSubtype": "steel",
   "brandTier": "국내 브랜드",
   "dataStatus": "official",
   "saleStatus": "판매중",
