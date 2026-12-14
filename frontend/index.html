@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#F5F5EC" />
-  <meta name="description" content="TonePick은 전 세계 일렉기타의 공식 스펙, 원 통화 가격, 실측 비율 도면 오버레이 비교, 공개 리뷰·평점 요약을 한눈에 탐색할 수 있는 일렉기타 카탈로그 워크스페이스입니다." />
+  <meta name="description" content="TonePick은 일렉·어쿠스틱 기타의 공식 스펙, 원 통화 가격, 실측 비율 도면 오버레이, 공개 리뷰·평점 요약을 비교하는 카탈로그 워크스페이스입니다." />
   <title>TonePick — 일렉기타 스펙 비교 · 도면 오버레이 · 맞춤 추천</title>
   <script>
     /* 부트 뷰 결정(렌더 이전): 새로고침 시 맞춤 추천 등 다른 뷰가 먼저 보이지 않도록
@@ -154,7 +154,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="tp-hero-copy">
             <h1 id="exploreHeading" tabindex="-1" class="tp-page-title">
-              내 취향에 딱 맞는 일렉기타, 스펙부터 도면까지 한눈에
+              일렉기타 스펙과 실측 도면을 비교하세요
             </h1>
             <p id="exploreLead" class="tp-lead tp-lead-gap">
               바디쉐입·목재·픽업·스케일·킬스위치까지 원하는 조건을 고르고, 평점·리뷰 요약과 공식 홈페이지로 바로 이동하세요.
@@ -224,7 +224,7 @@
           <div class="tp-mfr-dir-controls">
             <div class="tp-mfr-search-wrap">
               <label for="mfrDirSearch" class="tp-sr-only">제조사 이름으로 검색</label>
-              <input id="mfrDirSearch" type="search" class="tp-input" placeholder="제조사 이름 검색 (예: Fender, 펜더, Cort, 콜트)" />
+              <input id="mfrDirSearch" type="search" class="tp-input" placeholder="제조사 검색" />
             </div>
             <label for="mfrOnlyWithModels" class="tp-check-label">
               <input id="mfrOnlyWithModels" type="checkbox" />
@@ -241,7 +241,7 @@
         <div class="flex flex-col sm:flex-row gap-3 mb-4">
           <div class="tp-flex-1">
             <label for="searchInput" class="tp-sr-only">기타 검색</label>
-            <input id="searchInput" type="search" class="tp-input" placeholder="브랜드, 모델명, 톤 느낌, 픽업으로 검색 (예: Fender, 24프렛, 킬스위치, 메탈)" title="한영 자판 변환 검색 지원 (예: rkxk = 기타)" />
+            <input id="searchInput" type="search" class="tp-input" placeholder="브랜드 · 모델명 · 스펙 검색" title="한영 자판 변환 검색 지원 (예: rkxk = 기타)" />
           </div>
           <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             <label for="sortSelect" class="tp-sr-only">정렬 기준</label>
@@ -422,7 +422,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
             <h2 id="compareHeading" tabindex="-1" class="tp-section-title">
-              한 캔버스에서 두 기타의 사이즈·기능 한눈에 비교
+              두 기타의 실측 치수와 주요 스펙 비교
             </h2>
             <p class="tp-lead">
               기타 A(블루)와 기타 B(코랄)의 전장·바디폭·스케일·프렛·픽업·특수 기능을 실측 비율로 겹쳐서 확인하세요.
@@ -578,7 +578,7 @@
           이 화면에는 중고매물로 확인된 기타만 표시되며 신품 판매 모델은 나오지 않습니다. 실시간 매물과 시세는 카드의 뮬 링크에서 확인하세요.
         </p>
         <label for="usedSearchInput" class="tp-sr-only">중고매물 안에서 브랜드·모델명 검색</label>
-        <input id="usedSearchInput" type="search" class="tp-input" placeholder="중고매물 안에서 브랜드·모델명 검색" title="한영 자판 변환 검색 지원 (예: rkxk = 기타)" />
+        <input id="usedSearchInput" type="search" class="tp-input" placeholder="중고매물 브랜드 · 모델명 검색" title="한영 자판 변환 검색 지원 (예: rkxk = 기타)" />
       </div>
       <div id="usedGrid" class="tp-grid-guitars"></div>
       <div id="usedEmptyBox" class="tp-card tp-hidden tp-empty-card">

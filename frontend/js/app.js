@@ -681,12 +681,12 @@
   const SUBTYPE_LABELS = { steel: '스틸 줄 (통기타)', classical: '나일론 줄 (클래식)', electro: '픽업 내장 (일렉-어쿠스틱)' };
   const TYPE_TEXT = {
     electric: {
-      title: '내 취향에 딱 맞는 일렉기타, 스펙부터 도면까지 한눈에',
+      title: '일렉기타 스펙과 실측 도면을 비교하세요',
       lead: '바디쉐입·목재·픽업·스케일·킬스위치까지 원하는 조건을 고르고, 평점·리뷰 요약과 공식 홈페이지로 바로 이동하세요.',
       list: '전체 일렉기타'
     },
     acoustic: {
-      title: '내 취향에 딱 맞는 어쿠스틱 기타, 바디 크기부터 픽업까지 한눈에',
+      title: '어쿠스틱 기타 바디 크기와 픽업을 비교하세요',
       lead: '바디 크기·줄 종류·목재·스케일·픽업까지 원하는 조건을 고르고, 평점·리뷰 요약과 공식 홈페이지로 바로 이동하세요.',
       list: '전체 어쿠스틱 기타'
     }
@@ -1986,7 +1986,7 @@
         </div>
       </div>
       <div class="tp-well">
-        <div style="font-size:13px;font-weight:600;color:var(--color-on-surface);margin-block-end:6px;">핵심 기능 유무 한눈에 보기</div>
+        <div style="font-size:13px;font-weight:600;color:var(--color-on-surface);margin-block-end:6px;">핵심 기능 비교</div>
         <div class="flex flex-wrap gap-1.5">
           <span class="tp-pill tp-pill-blue">A: ${escapeHtml(gA.frets)} · ${escapeHtml(gA.pickupConfig)} · 푸쉬풀(${String(gA.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gA.killswitch === '있음' ? 'O' : 'X'})</span>
           <span class="tp-pill tp-pill-red">B: ${escapeHtml(gB.frets)} · ${escapeHtml(gB.pickupConfig)} · 푸쉬풀(${String(gB.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gB.killswitch === '있음' ? 'O' : 'X'})</span>
@@ -2617,7 +2617,7 @@
         saveState();
         syncHeaderAndAlgoUI();
         renderAdminView();
-        showToast(`"${req.brand} ${req.model}" 승인 완료! 카탈로그에 등록되었습니다.`);
+        showToast(`"${req.brand} ${req.model}" 승인 완료. 카탈로그에 등록되었습니다.`);
         return;
       }
       const rejBtn = e.target.closest('.admin-reject-btn');
@@ -2771,7 +2771,7 @@
       syncHeaderAndAlgoUI();
       if (state.view === 'mypage') renderMyPage();
       if (state.view === 'admin') renderAdminView();
-      showToast('기타 추가 요청이 접수되었습니다! 어드민 승인 후 등록됩니다.');
+      showToast('기타 추가 요청이 접수되었습니다. 어드민 승인 후 등록됩니다.');
     });
 
     // Close modals on backdrop click

@@ -1630,19 +1630,8 @@ a.tp-source-card:hover {
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
-  padding: 10px;
+  padding: 12px;
   display: block;
-  transition: transform var(--dur-enter) var(--ease-studio);
-}
-@media (hover: hover) {
-  .tp-card-hover:hover .tp-guitar-photo {
-    transform: scale(1.03);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tp-card-hover:hover .tp-guitar-photo {
-    transform: none;
-  }
 }
 
 .tp-photo-soldout {
@@ -2125,8 +2114,7 @@ html[data-guitar-type="acoustic"] {
    ===================================================================== */
 .tp-guitar-photo {
   opacity: 0;
-  transition: transform var(--dur-enter) var(--ease-studio),
-              opacity var(--dur-enter) var(--ease-studio);
+  transition: opacity var(--dur-enter) var(--ease-studio);
 }
 .tp-guitar-photo.is-loaded { opacity: 1; }
 .tp-photo-soldout.is-loaded { opacity: 1; }

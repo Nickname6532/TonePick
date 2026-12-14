@@ -54,7 +54,7 @@
         busy = false;
         return;
       }
-      app().toast('가입이 완료됐어요. 환영해요!');
+      app().toast('가입이 완료됐어요.');
       app().loginAs(email, 'user', users[email].name);
     }).catch(() => {
       formError = '가입 처리 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
