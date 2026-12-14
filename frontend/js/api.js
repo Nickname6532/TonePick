@@ -8,7 +8,6 @@
   var base = (cfg.apiBase || '').replace(/\/+$/, '');
   var staticBase = (cfg.staticDataBase || './data').replace(/\/+$/, '');
   var allowFallback = cfg.staticFallback !== false;
-  var adminToken = cfg.adminToken || '';
   var staticMode = false;
   var STATIC_READ_ONLY_MSG = '정적 테스트 배포 모드에서는 읽기 전용입니다';
 
@@ -48,7 +47,6 @@
   function callApi(method, path, body) {
     var headers = { Accept: 'application/json' };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    if (adminToken) headers['X-Admin-Token'] = adminToken;
     return fetch(base + path, {
       method: method,
       headers: headers,
@@ -113,6 +111,9 @@
       return callApi('GET', '/api/requests').then(function (list) {
         return Array.isArray(list) ? list : [];
       }).catch(function (err) {
+        if (err && (err.status === 401 || err.status === 403)) {
+          return [];
+        }
         if (!allowFallback) throw err;
         staticMode = true;
         return [];

@@ -244,32 +244,35 @@ TonePick/
 | `GET` | `/api/manufacturers` | 제조사 전체 목록 | 각 제조사에 `stats` (`modelCount`, `officialCount`, `pricedCount`, `reviewedCount`) 포함 |
 | `GET` | `/api/guitars[?brand=...]` | 기타 전체/브랜드별 목록 | `reviews.*.json` 자동 병합, `dedupe` 결과 반환 |
 | `GET` | `/api/used-market` | 중고 시세 집계 | 기존 유지 |
-| `POST` | `/api/guitars` | 기타 등록 (어드민) | 기존 유지 (`X-Admin-Token` 검사) |
-| `GET` | `/api/requests` | 요청 목록 | 기존 유지 |
-| `POST` | `/api/requests` | 요청 제출 | 기존 유지 (`status=pending` 강제) |
-| `PATCH` | `/api/requests/{id}` | 요청 상태 변경 (어드민) | 기존 유지 |
-| `POST` | `/api/auth/register` | 회원가입 (`{email, password, displayName}`) | 신규 — 입력 검증 400, 중복 이메일 409, 성공 201 `{id, email, displayName, createdAt}` (비밀번호 해시·키 미반환) |
-| `POST` | `/api/auth/login` | 로그인 (`{email, password}`) | 신규 — 미존재/오류 동일 401(더미 Argon2id 검증), 5회 실패 잠금 429, 성공 200 + `HttpOnly; SameSite=Lax; Path=/` 쿠키(HTTPS 시 `Secure`) |
+| `POST` | `/api/guitars` | 기타 등록 (어드민) | `X-Admin-Token` 필수 — `TONEPICK_ADMIN_TOKEN` 미설정·기본값 시 fail-closed(403), 상수 시간(`MessageDigest.isEqual`) 비교, 본문 256KB 초과 413 |
+| `GET` | `/api/requests` | 요청 목록 (어드민) | `X-Admin-Token` 필수(fail-closed 403) + `Cache-Control: no-store`. 비인증 조회 거부로 이메일 PII 미노출 |
+| `POST` | `/api/requests` | 요청 제출 | `status=pending` 강제, IP 슬라이딩 윈도우 속도 제한(기본 분당 5회, 초과 시 `429` + `Retry-After`), 본문 16KB 상한(초과 시 `413`), 화이트리스트 필드 검증 및 줄바꿈·제어문자 정리, 공개 응답(`{"ok":true,"id":...,"status":"pending"}`)에 이메일·연락처 PII 제외. `X-Forwarded-For`는 `TONEPICK_TRUST_PROXY=true`일 때만 신뢰 |
+| `PATCH` | `/api/requests/{id}` | 요청 상태 변경 (어드민) | `X-Admin-Token` 필수(fail-closed 403, 상수 시간 비교), 본문 16KB 초과 413 |
+| `POST` | `/api/auth/register` | 회원가입 (`{email, password, displayName}`) | 신규 — 입력 검증 400, 본문 16KB 초과 413, 중복 이메일 409, 성공 201 `{id, email, displayName, createdAt}` (비밀번호 해시·키 미반환) |
+| `POST` | `/api/auth/login` | 로그인 (`{email, password}`) | 신규 — 미존재/오류 동일 401(더미 Argon2id 검증), 5회 실패 잠금 429, 본문 16KB 초과 413, 성공 200 + `HttpOnly; SameSite=Lax; Path=/` 쿠키(`TONEPICK_COOKIE_SECURE=true` 또는 `TONEPICK_TRUST_PROXY=true`+HTTPS 시 `Secure`) |
 | `GET` | `/api/auth/me` | 현재 세션 사용자 조회 | 신규 — 세션 쿠키 검증 후 복호화된 `{id, email, displayName, createdAt}` 반환, 미인증 401 |
 | `POST` | `/api/auth/logout` | 로그아웃 | 신규 — DB 세션 무효화 및 세션 쿠키 만료(`Max-Age=0`), 200 `{"ok":true}` |
+
+- **CORS 및 기본 보안 헤더 정책 (`Main.java`)**:
+  - **CORS**: 기본값은 동일 출처 전용(와일드카드 `*` 금지, `Access-Control-Allow-Origin` 미송출). 필요 시 `TONEPICK_CORS_ORIGIN`에 쉼표로 구분된 명시적 출처 목록(`https://...` / `http://...`)을 지정하면 일치하는 `Origin`에 한해 `Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials: true`, `Vary: Origin`을 반환한다.
+  - **보안 응답 헤더**: 모든 API·정적 응답에 `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`를 적용한다.
 
 ### 정적 배포 폴백 계약 (Cloudflare Pages 대비)
 - `scripts/export_static_bundle.js`는 `Store.java`와 **완전히 동일한 중복 제거·리뷰 병합·제조사 통계 집계 로직**으로 아래 3개 파일을 생성한다:
   - `frontend/data/guitars.json`
   - `frontend/data/manufacturers.json`
   - `frontend/data/used-market.json`
-- `frontend/js/config.js`:
+- `frontend/js/config.js` (관리자 토큰은 프론트엔드에 절대 노출하지 않음):
   ```js
   window.TP_CONFIG = {
     apiBase: location.protocol === 'file:' ? 'http://localhost:8080' : '',
     staticDataBase: './data',
-    staticFallback: true,
-    adminToken: ''
+    staticFallback: true
   };
   ```
 - `frontend/js/api.js`:
   - `GET` 요청(`guitars`, `manufacturers`, `usedMarket`)은 먼저 `apiBase + /api/...` 호출 → 실패(404/네트워크 오류/비-JSON 응답) 시 `staticFallback === true`이면 `./data/*.json`으로 자동 폴백한다.
-  - 정적 모드에서는 `requests()`는 빈 배열 `[]`을 반환하고, 쓰기 API(`POST`/`PATCH`)는 명확한 안내 메시지(`정적 테스트 배포 모드에서는 읽기 전용입니다`)를 에러로 반환한다.
+  - `requests()`는 백엔드에서 `401`/`403` 응답을 받으면 정적 모드로 전환하지 않고 빈 배열 `[]`을 반환한다. 정적 모드에서는 `requests()`는 빈 배열 `[]`을 반환하고, 쓰기 API(`POST`/`PATCH`)는 명확한 안내 메시지(`정적 테스트 배포 모드에서는 읽기 전용입니다`)를 에러로 반환한다.
 
 ---
 
