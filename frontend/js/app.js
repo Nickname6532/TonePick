@@ -334,8 +334,8 @@
       : '실측 정보 없음';
     return `
       <div class="tp-no-photo-placeholder">
-        <div style="font-size:11.5px;font-weight:800;color:var(--color-primary);letter-spacing:0.04em;margin-block-end:4px;">${escapeHtml(g.brand)}</div>
-        <div style="font-size:13.5px;font-weight:800;color:var(--color-on-surface);margin-block-end:4px;">${escapeHtml(g.model)}</div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--color-primary);letter-spacing:0.04em;margin-block-end:4px;">${escapeHtml(g.brand)}</div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--color-on-surface);margin-block-end:4px;">${escapeHtml(g.model)}</div>
         <div class="tp-tabular" style="font-size:12px;color:var(--color-on-surface-muted);margin-block-end:6px;">${dimLine}</div>
         <span class="tp-pill" style="font-size:11px;">공식 이미지 미로드 (임시 그림 미사용)</span>
       </div>
@@ -936,7 +936,7 @@
           <!-- Top Brand Metadata & Accessible 48px Save Controls -->
           <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
             <div class="flex items-center gap-1.5 flex-wrap" style="min-inline-size:0;">
-              <span class="tp-pill" style="font-weight:800;color:var(--color-on-surface);">${escapeHtml(g.brand)}</span>
+              <span class="tp-pill" style="font-weight:600;color:var(--color-on-surface);">${escapeHtml(g.brand)}</span>
               <span class="tp-pill" style="font-size:12px;${tierStyle}">${escapeHtml(g.brandTier || '해외 대기업')}</span>
               ${g.toneFeel && g.toneFeel !== MISSING ? `<span class="tp-pill tp-pill-blue">${escapeHtml(g.toneFeel)}</span>` : ''}
               ${matchScore !== null ? `<span class="tp-pill tp-pill-green tp-tabular">${matchScore}% 일치</span>` : ''}
@@ -951,7 +951,7 @@
           <!-- Official Photo + Title & Price/Rating Trigger -->
           <button type="button" class="open-detail-trigger tp-card-trigger" data-id="${escapeHtml(g.id)}">
             ${renderGuitarPhotoBox(g, false, idx)}
-            <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;letter-spacing:-0.02em;line-height:1.3;color:var(--color-on-surface);">${escapeHtml(g.model)}</h3>
+            <h3 style="font-size:16px;font-weight:700;margin:0 0 6px 0;line-height:1.3;color:var(--color-on-surface);">${escapeHtml(g.model)}</h3>
             <div class="tp-card-price-row">
               <span class="tp-price-text">${escapeHtml(formatPrice(g))}</span>
               ${ratingBadge}
@@ -1502,7 +1502,7 @@
       <section class="tp-review-summary" aria-labelledby="reviewSummaryHeading">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
           <div>
-            <h3 id="reviewSummaryHeading" style="font-size:17px;font-weight:800;margin:0 0 4px 0;color:var(--color-on-surface);">종합 평점 · 리뷰 요약</h3>
+            <h3 id="reviewSummaryHeading" style="font-size:17px;font-weight:700;margin:0 0 4px 0;color:var(--color-on-surface);">종합 평점 · 리뷰 요약</h3>
             <div style="font-size:13px;color:var(--color-on-surface-muted);">
               ${count > 0 ? `총 ${count}건 리뷰 기반` : '공개 출처 기반 요약'}${rs.verifiedAt ? ` · 확인일 ${escapeHtml(rs.verifiedAt)}` : ''}
             </div>
@@ -1522,14 +1522,14 @@
           <div class="tp-grid-2 mb-3" style="gap:12px;">
             ${pros.length > 0 ? `
               <div style="background:var(--color-success-container);border-radius:14px;padding:12px 14px;">
-                <div style="font-size:13px;font-weight:800;color:var(--color-on-success-container);margin-block-end:6px;">주요 장점</div>
+                <div style="font-size:13px;font-weight:600;color:var(--color-on-success-container);margin-block-end:6px;">주요 장점</div>
                 <ul style="margin:0;padding-inline-start:18px;font-size:13.5px;color:var(--color-on-surface);">
                   ${pros.map((p) => `<li style="margin-block-end:4px;">${escapeHtml(p)}</li>`).join('')}
                 </ul>
               </div>` : ''}
             ${cons.length > 0 ? `
               <div style="background:var(--color-error-container);border-radius:14px;padding:12px 14px;">
-                <div style="font-size:13px;font-weight:800;color:var(--color-on-error-container);margin-block-end:6px;">체크할 단점</div>
+                <div style="font-size:13px;font-weight:600;color:var(--color-on-error-container);margin-block-end:6px;">체크할 단점</div>
                 <ul style="margin:0;padding-inline-start:18px;font-size:13.5px;color:var(--color-on-surface);">
                   ${cons.map((c) => `<li style="margin-block-end:4px;">${escapeHtml(c)}</li>`).join('')}
                 </ul>
@@ -1543,7 +1543,7 @@
 
         ${sources.length > 0 ? `
           <div style="margin-block-start:14px;">
-            <div style="font-size:13px;font-weight:800;color:var(--color-on-surface-variant);margin-block-end:6px;">검증된 리뷰 출처</div>
+            <div style="font-size:13px;font-weight:600;color:var(--color-on-surface-variant);margin-block-end:6px;">검증된 리뷰 출처</div>
             <div class="tp-review-sources">
               ${sources.map((s) => {
                 const href = safeUrl(s && s.url);
@@ -1552,7 +1552,7 @@
                 const meta = [sRating, sCount].filter(Boolean).join(' · ');
                 const inner = `
                   <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span style="font-size:13.5px;font-weight:800;color:${href ? 'var(--color-primary)' : 'var(--color-on-surface)'};">${escapeHtml((s && s.name) || '출처')}</span>
+                    <span style="font-size:13.5px;font-weight:600;color:${href ? 'var(--color-primary)' : 'var(--color-on-surface)'};">${escapeHtml((s && s.name) || '출처')}</span>
                     ${meta ? `<span class="tp-tabular" style="font-size:12.5px;font-weight:700;color:var(--color-on-warning-container);">${escapeHtml(meta)}</span>` : ''}
                   </div>
                   ${s && s.excerpt ? `<div style="font-size:13px;color:var(--color-on-surface-variant);line-height:1.45;">“${escapeHtml(s.excerpt)}”</div>` : ''}
@@ -1627,7 +1627,7 @@
               ${g.dataStatus === 'official' ? '공식 사이트에서 확인된 정보만 표시합니다. 톤 프로파일 점수는 아직 집계되지 않았습니다.' : '검증 전 목록 — 가격·치수·이미지·리뷰는 아직 확인되지 않았습니다. 공식 링크에서 확인해 주세요.'}
             </div>` : `
             <div class="tp-well">
-              <div style="font-size:14px;font-weight:800;margin-block-end:10px;">톤 & 연주감 프로파일</div>
+              <div style="font-size:14px;font-weight:600;margin-block-end:10px;">톤 & 연주감 프로파일</div>
               ${[
                 ['클린 톤', g.toneScores.clean, '#3F6B2B'],
                 ['크런치 / 드라이브', g.toneScores.crunch, '#047857'],
@@ -1670,7 +1670,7 @@
         <!-- Community & Global Reviews (Mule / DC Inside / Global) + AI Summary -->
         <section class="tp-well mb-5" style="padding:18px;" aria-labelledby="communityReviewsHeading">
           <div class="mb-3">
-            <h3 id="communityReviewsHeading" style="font-size:16px;font-weight:800;margin:0 0 4px 0;">커뮤니티 · 해외 공식 리뷰 & AI 핵심 요약</h3>
+            <h3 id="communityReviewsHeading" style="font-size:16px;font-weight:700;margin:0 0 4px 0;">커뮤니티 · 해외 공식 리뷰 & AI 핵심 요약</h3>
             <div style="font-size:13px;color:var(--color-on-surface-muted);">뮬(Mule) · 디시 일렉갤 · 해외·공식 출처별 리뷰와 핵심 요약을 함께 확인하세요.</div>
           </div>
 
@@ -1707,19 +1707,19 @@
               <div id="aiSummaryDrawer" style="margin-block-start:12px;background:var(--color-surface);border:1.5px solid rgba(37,99,235,0.28);border-radius:16px;padding:16px;">
                 <div class="flex items-center gap-2 flex-wrap mb-2">
                   <span class="tp-pill tp-pill-blue">AI 요약 완료</span>
-                  <span style="font-size:14.5px;font-weight:800;color:var(--color-on-surface);">${escapeHtml(g.aiSummary.oneLiner)}</span>
+                  <span style="font-size:14.5px;font-weight:700;color:var(--color-on-surface);">${escapeHtml(g.aiSummary.oneLiner)}</span>
                 </div>
                 <div class="tp-grid-2 mt-3" style="gap:12px;">
                   ${(g.aiSummary.pros && g.aiSummary.pros.length) ? `
                     <div style="background:var(--color-success-container);border-radius:12px;padding:12px 14px;">
-                      <div style="font-size:13px;font-weight:800;color:var(--color-on-success-container);margin-block-end:6px;">주요 장점</div>
+                      <div style="font-size:13px;font-weight:600;color:var(--color-on-success-container);margin-block-end:6px;">주요 장점</div>
                       <ul style="margin:0;padding-inline-start:18px;font-size:13.5px;color:var(--color-on-surface);">
                         ${g.aiSummary.pros.map((p) => `<li style="margin-block-end:4px;">${escapeHtml(p)}</li>`).join('')}
                       </ul>
                     </div>` : ''}
                   ${(g.aiSummary.cons && g.aiSummary.cons.length) ? `
                     <div style="background:var(--color-error-container);border-radius:12px;padding:12px 14px;">
-                      <div style="font-size:13px;font-weight:800;color:var(--color-on-error-container);margin-block-end:6px;">체크할 단점</div>
+                      <div style="font-size:13px;font-weight:600;color:var(--color-on-error-container);margin-block-end:6px;">체크할 단점</div>
                       <ul style="margin:0;padding-inline-start:18px;font-size:13.5px;color:var(--color-on-surface);">
                         ${g.aiSummary.cons.map((c) => `<li style="margin-block-end:4px;">${escapeHtml(c)}</li>`).join('')}
                       </ul>
@@ -1737,7 +1737,7 @@
 
       <!-- Source & Verification -->
       <div class="tp-well mb-5">
-        <h3 style="font-size:16px;font-weight:800;margin:0 0 10px 0;">출처 · 검수</h3>
+        <h3 style="font-size:16px;font-weight:700;margin:0 0 10px 0;">출처 · 검수</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 210px),1fr));gap:10px;font-size:13px;">
           <div><div style="color:var(--color-on-surface-muted);font-weight:600;">데이터 상태</div><div style="font-weight:700;">${g.dataStatus === 'official' ? '공식 사이트 확인' : (g.dataStatus === 'catalog' ? '검증 전 목록' : '공식 출처 검증 등록')}</div></div>
           <div><div style="color:var(--color-on-surface-muted);font-weight:600;">확인일</div><div class="tp-tabular" style="font-weight:700;">${escapeHtml(g.verifiedAt || MISSING)}</div></div>
@@ -1750,7 +1750,7 @@
 
       <!-- Official Blueprint -->
       <div class="mb-5">
-        <h3 style="font-size:16px;font-weight:800;margin:0 0 10px 0;">도면 (공식 제공)</h3>
+        <h3 style="font-size:16px;font-weight:700;margin:0 0 10px 0;">도면 (공식 제공)</h3>
         ${blueprintHref ? `
           <div style="background:var(--color-surface);border:1px solid var(--color-outline-variant);border-radius:16px;padding:12px;text-align:center;">
             <img src="${escapeHtml(blueprintHref)}" alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)} 도면" loading="lazy" referrerpolicy="no-referrer" style="max-inline-size:100%;block-size:auto;max-block-size:420px;object-fit:contain;" onerror="this.parentNode.innerHTML='<div class=&quot;tp-no-blueprint&quot;>도면 없음</div>'" />
@@ -1761,7 +1761,7 @@
 
       <!-- Complete Spec Grid -->
       <div>
-        <h3 style="font-size:16px;font-weight:800;margin:0 0 10px 0;">전체 ${specRows.length}개 상세 스펙</h3>
+        <h3 style="font-size:16px;font-weight:700;margin:0 0 10px 0;">전체 ${specRows.length}개 상세 스펙</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 180px),1fr));gap:10px;">
           ${specRows.map(([k, v]) => `
             <div style="background:var(--color-surface-container-low);border:1px solid var(--color-outline-variant);border-radius:12px;padding:10px 12px;">
@@ -1978,7 +1978,7 @@
     const scaleDiff = gA.scaleMm - gB.scaleMm;
     document.getElementById('compareQuickDelta').innerHTML = `
       <div class="tp-well">
-        <div style="font-size:13px;font-weight:800;color:var(--color-on-surface);margin-block-end:6px;">실측 크기 차이 (A vs B)</div>
+        <div style="font-size:13px;font-weight:600;color:var(--color-on-surface);margin-block-end:6px;">실측 크기 차이 (A vs B)</div>
         <div class="tp-tabular" style="font-size:13.5px;color:var(--color-on-surface-variant);">
           전장: <b>${lenDiff === 0 ? '동일' : (lenDiff > 0 ? `A가 ${lenDiff}mm 김` : `B가 ${Math.abs(lenDiff)}mm 김`)}</b> ·
           바디폭: <b>${widDiff === 0 ? '동일' : (widDiff > 0 ? `A가 ${widDiff}mm 넓음` : `B가 ${Math.abs(widDiff)}mm 넓음`)}</b> ·
@@ -1986,7 +1986,7 @@
         </div>
       </div>
       <div class="tp-well">
-        <div style="font-size:13px;font-weight:800;color:var(--color-on-surface);margin-block-end:6px;">핵심 기능 유무 한눈에 보기</div>
+        <div style="font-size:13px;font-weight:600;color:var(--color-on-surface);margin-block-end:6px;">핵심 기능 유무 한눈에 보기</div>
         <div class="flex flex-wrap gap-1.5">
           <span class="tp-pill tp-pill-blue">A: ${escapeHtml(gA.frets)} · ${escapeHtml(gA.pickupConfig)} · 푸쉬풀(${String(gA.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gA.killswitch === '있음' ? 'O' : 'X'})</span>
           <span class="tp-pill tp-pill-red">B: ${escapeHtml(gB.frets)} · ${escapeHtml(gB.pickupConfig)} · 푸쉬풀(${String(gB.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gB.killswitch === '있음' ? 'O' : 'X'})</span>
@@ -2078,7 +2078,7 @@
       if (items.length === 0) {
         container.innerHTML = `
           <div class="tp-card" style="padding:40px 20px;text-align:center;">
-            <div style="font-size:16px;font-weight:800;margin-block-end:6px;">아직 저장한 기타가 없어요</div>
+            <div style="font-size:16px;font-weight:700;margin-block-end:6px;">아직 저장한 기타가 없어요</div>
             <p style="font-size:13.5px;color:var(--color-on-surface-muted);margin:0;">기타 탐색 화면에서 저장 버튼을 눌러 담아보세요.</p>
           </div>`;
       } else {
@@ -2088,14 +2088,14 @@
       if (myReqs.length === 0) {
         container.innerHTML = `
           <div class="tp-card" style="padding:40px 20px;text-align:center;">
-            <div style="font-size:16px;font-weight:800;margin-block-end:10px;">제출한 기타 추가 요청이 없어요</div>
+            <div style="font-size:16px;font-weight:700;margin-block-end:10px;">제출한 기타 추가 요청이 없어요</div>
             <button type="button" class="tp-btn tp-btn-primary open-request-inline">원하는 기타 추가 요청하기</button>
           </div>`;
       } else {
         container.innerHTML = '<div class="flex flex-col gap-3">' + myReqs.map((r) => `
           <div class="tp-card" style="padding:16px 18px;">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <div style="font-size:15.5px;font-weight:800;">[${escapeHtml(r.brand)}] ${escapeHtml(r.model)}</div>
+              <div style="font-size:15.5px;font-weight:700;">[${escapeHtml(r.brand)}] ${escapeHtml(r.model)}</div>
               <span class="tp-pill ${r.status === 'approved' ? 'tp-pill-green' : (r.status === 'rejected' ? 'tp-pill-red' : 'tp-pill-amber')}">
                 ${r.status === 'approved' ? '승인 완료 (카탈로그 등록됨)' : (r.status === 'rejected' ? '반려됨' : '어드민 검토 대기')}
               </span>
@@ -2137,7 +2137,7 @@
                 </span>
                 <span class="tp-tabular" style="font-size:12.5px;color:var(--color-on-surface-muted);">요청자: ${escapeHtml(r.requesterEmail)} · ${escapeHtml(r.createdAt)}</span>
               </div>
-              <div style="font-size:16.5px;font-weight:800;">[${escapeHtml(r.brand)}] ${escapeHtml(r.model)}</div>
+              <div style="font-size:16.5px;font-weight:700;">[${escapeHtml(r.brand)}] ${escapeHtml(r.model)}</div>
               <div style="font-size:13.5px;color:var(--color-on-surface-variant);margin-block-start:3px;">
                 ${escapeHtml(r.bodyShape)} · ${escapeHtml(r.pickupConfig)} · ${escapeHtml(r.frets)} · ${escapeHtml(r.scaleLength)} · ${escapeHtml(r.toneFeel)}
               </div>

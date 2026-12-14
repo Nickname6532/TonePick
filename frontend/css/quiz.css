@@ -30,16 +30,16 @@
 .tq-kicker {
   margin: 0 0 10px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .tq-title {
   margin: 0 0 10px;
   font-size: clamp(26px, 5.6vw, 34px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.28;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   color: var(--color-on-surface);
 }
 .tq-title-xl { font-size: clamp(30px, 7vw, 44px); line-height: 1.22; }
@@ -90,8 +90,8 @@
   border-radius: 16px;
   font: inherit;
   font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: 0;
   text-decoration: none;
   cursor: pointer;
   border: 0;
@@ -184,7 +184,7 @@
   cursor: pointer;
 }
 .tq-opt-body { flex: 1; display: grid; gap: 2px; min-inline-size: 0; }
-.tq-opt-label { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-on-surface); }
+.tq-opt-label { font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--color-on-surface); }
 .tq-opt-desc { font-size: 14px; color: var(--color-on-surface-muted); }
 .tq-check {
   flex: none;
@@ -261,11 +261,11 @@
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: 800;
+  font-weight: 700;
 }
 .tq-result-main { min-inline-size: 0; }
-.tq-result-brand { font-size: 13px; font-weight: 700; color: var(--color-on-surface-muted); }
-.tq-result-name { margin: 0 0 2px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; overflow-wrap: anywhere; }
+.tq-result-brand { font-size: 13px; font-weight: 600; color: var(--color-on-surface-muted); }
+.tq-result-name { margin: 0 0 2px; font-size: 18px; font-weight: 700; letter-spacing: 0; line-height: 1.3; overflow-wrap: anywhere; }
 .tq-result-link { display: inline-flex; align-items: center; min-block-size: 48px; color: var(--color-on-surface); text-decoration: none; }
 .tq-result-link:hover { text-decoration: underline; text-decoration-color: var(--color-primary); }
 /* 링크는 하나만 두고, 포커스 링은 카드 전체에 표시 */
@@ -273,7 +273,7 @@
 .tq-result-card:has(.tq-result-link:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 /* 카드 전체를 링크 영역으로(48px 이상 터치 영역) */
 .tq-result-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--tq-radius); }
-.tq-result-price { font-size: 15px; font-weight: 800; color: var(--color-on-primary-container); }
+.tq-result-price { font-size: 15px; font-weight: 700; color: var(--color-on-primary-container); }
 .tq-result-specs { margin-block-start: 2px; font-size: 13px; color: var(--color-on-surface-muted); }
 .tq-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; padding: 0; }
 .tq-tag { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
@@ -291,7 +291,7 @@
     radial-gradient(closest-side, var(--color-surface) 78%, transparent 80%),
     conic-gradient(var(--color-primary) calc(var(--pct) * 1%), var(--color-surface-container-high) 0);
 }
-.tq-match-num { font-size: 16px; font-weight: 800; line-height: 1.1; color: var(--color-on-surface); }
+.tq-match-num { font-size: 16px; font-weight: 700; line-height: 1.1; color: var(--color-on-surface); }
 .tq-match-cap { font-size: 11px; font-weight: 700; color: var(--color-on-surface-muted); }
 .tq-empty { padding: 18px; border-radius: var(--tq-radius); background: var(--color-surface-container-low); color: var(--color-on-surface-variant); }
 .tq-result .tq-actions { margin-block-start: 22px; }
@@ -312,7 +312,7 @@
 /* ---------- Auth ---------- */
 .ta-form { display: grid; gap: 16px; margin-block-start: 6px; }
 .ta-field { display: grid; gap: 6px; }
-.ta-label { font-size: 14px; font-weight: 800; color: var(--color-on-surface); }
+.ta-label { font-size: 14px; font-weight: 600; color: var(--color-on-surface); }
 .ta-input { min-block-size: 54px; font-size: 16px; border-radius: 14px; }
 .ta-input[aria-invalid="true"] { border-color: var(--color-error); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14); }
 .ta-hint { margin: 0; font-size: 13px; color: var(--color-on-surface-muted); }
@@ -330,7 +330,7 @@
   color: var(--color-on-primary-container);
   font: inherit;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
   border-radius: 12px;
 }
@@ -345,7 +345,7 @@
   min-block-size: 48px;
   padding-inline: 8px;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-on-primary-container);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -433,7 +433,7 @@
   border-block-end: 4px solid var(--type-acoustic-glow);
 }
 .tq-type-body { display: grid; gap: 2px; padding: 12px 52px 14px 16px; }
-.tq-type-label { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-on-surface); }
+.tq-type-label { font-size: 18px; font-weight: 700; letter-spacing: 0; color: var(--color-on-surface); }
 .tq-type-desc { font-size: 14px; color: var(--color-on-surface-muted); }
 .tq-type .tq-check { position: absolute; inset-inline-end: 14px; inset-block-end: 16px; }
 .tq-type-electric:has(.tq-radio:checked) { border-color: var(--type-electric); }

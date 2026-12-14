@@ -432,17 +432,17 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   align-items: center;
   justify-content: center;
   color: var(--color-on-primary);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   flex-shrink: 0;
 }
 
 .tp-brand-title {
   display: block;
   font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: 0;
   color: var(--color-on-surface);
   line-height: 1.15;
 }
@@ -961,7 +961,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 .tp-mfr-metric strong {
   color: var(--color-on-surface);
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1115,7 +1115,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 .tp-mfr-card-name {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-on-surface);
   line-height: 1.25;
 }
@@ -1148,7 +1148,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 
 .tp-price-text {
   font-size: 14.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -1163,7 +1163,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   color: var(--color-on-warning-container);
   border: 1px solid rgba(180, 83, 9, 0.22);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
@@ -1213,7 +1213,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 
 .tp-review-score-num {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -1670,7 +1670,7 @@ a.tp-source-card:hover {
   background: var(--color-error);
   color: var(--color-on-error);
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 4px 10px;
   border-radius: var(--radius-full);
 }
@@ -1684,7 +1684,7 @@ a.tp-source-card:hover {
   border-radius: var(--radius-lg);
   background: var(--color-surface-container-low);
   color: var(--color-on-surface-muted);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15px;
 }
 
@@ -1750,7 +1750,7 @@ a.tp-source-card:hover {
     background-position: right 7px center;
     background-size: 14px 14px;
     font-size: 11.5px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 }
 @media (forced-colors: active) {
@@ -1836,7 +1836,7 @@ img, svg, canvas {
   .tp-header-inner .tp-btn {
     padding-inline: 7px;
     font-size: 11.5px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     white-space: nowrap;
   }
   .tp-header-actions {
@@ -1924,7 +1924,7 @@ img, svg, canvas {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: 800;
+  font-weight: 700;
   cursor: default;
 }
 
@@ -2095,7 +2095,7 @@ html[data-guitar-type="acoustic"] {
   color: var(--color-on-surface);
   font: inherit;
   font-size: 14.5px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color var(--dur-state) var(--ease-studio),
               color var(--dur-state) var(--ease-studio),
