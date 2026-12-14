@@ -857,6 +857,18 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   cursor: pointer;
   flex-shrink: 0;
 }
+.tp-range {
+  inline-size: 96px;
+  min-inline-size: var(--tap-target-min);
+  block-size: var(--tap-target-min);
+  min-block-size: var(--tap-target-min);
+  margin: 0;
+  padding-block: 16px;
+  background: transparent;
+  accent-color: #DC2626;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
 
 /* =====================================================================
    Toggle Switch (48x48px Hit Area Wrapper + Tactile Track)
@@ -1606,6 +1618,28 @@ a.tp-source-card:hover {
 }
 .tp-diff-row {
   background: rgba(63, 107, 43, 0.055);
+}
+.tp-table td.tp-table-link-cell {
+  padding-block: 0;
+  padding-inline: 6px;
+}
+.tp-table-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--tap-target-min);
+  min-block-size: var(--tap-target-min);
+  padding: 6px 8px;
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: background-color var(--dur-state) var(--ease-studio);
+}
+.tp-table-link:hover {
+  background-color: rgba(63, 107, 43, 0.08);
 }
 
 /* =====================================================================

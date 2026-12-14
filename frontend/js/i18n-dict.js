@@ -191,6 +191,7 @@ window.TP_I18N_DICT = [
   '체크할 단점 || Points to check || 注意点 || 需注意的缺点',
   '추천 대상: || Best for: || おすすめ対象: || 推荐对象:',
   '전체 20개 상세 스펙 || All 20 detailed specs || 全20項目の詳細仕様 || 全部20项详细规格',
+  '전체 14개 상세 스펙 || All 14 detailed specs || 全14項目の詳細仕様 || 全部14项详细规格',
   '20개 전체 스펙 상세 비교 || Full comparison of 20 specs || 20項目すべての仕様比較 || 20项规格完整对比',
   '커뮤니티 리뷰 데이터 추가 수집 중 || Collecting more community reviews || コミュニティレビューを追加収集中 || 正在收集更多社区评论',
   '커뮤니티 실사용 리뷰 추가 누적 예정 || More community reviews will be added || コミュニティレビューを今後追加予定 || 将继续累积社区真实评论',

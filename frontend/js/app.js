@@ -1012,9 +1012,9 @@
         const u = m.usedPrice || {};
         const srcUrl = safeUrl(u.sourceUrl);
         const srcCell = srcUrl
-          ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);font-weight:700;">${escapeHtml(u.sourceName || '출처')}</a>`
+          ? `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer" class="tp-table-link">${escapeHtml(u.sourceName || '출처')}</a>`
           : escapeHtml(u.sourceName || MISSING);
-        return `<tr>${td(escapeHtml(m.brand))}${td(escapeHtml(m.model))}${td(escapeHtml(won(u.min)), 'tp-tabular')}${td(escapeHtml(won(u.median)), 'tp-tabular')}${td(escapeHtml(won(u.max)), 'tp-tabular')}${td(escapeHtml(u.sampleSize), 'tp-tabular')}${td(escapeHtml(u.asOf), 'tp-tabular')}${td(srcCell)}</tr>`;
+        return `<tr>${td(escapeHtml(m.brand))}${td(escapeHtml(m.model))}${td(escapeHtml(won(u.min)), 'tp-tabular')}${td(escapeHtml(won(u.median)), 'tp-tabular')}${td(escapeHtml(won(u.max)), 'tp-tabular')}${td(escapeHtml(u.sampleSize), 'tp-tabular')}${td(escapeHtml(u.asOf), 'tp-tabular')}${td(srcCell, srcUrl ? 'tp-table-link-cell' : '')}</tr>`;
       }).join('') + '</tbody>';
   }
 
@@ -1759,9 +1759,9 @@
           <div style="font-size:13px;color:var(--color-on-surface-muted);margin-block-start:6px;">공식 사이트에서 제공하는 도면이 확인되지 않았습니다. 임의로 그린 도면은 표시하지 않습니다.</div>`}
       </div>
 
-      <!-- Complete 20-Spec Grid -->
+      <!-- Complete Spec Grid -->
       <div>
-        <h3 style="font-size:16px;font-weight:800;margin:0 0 10px 0;">전체 20개 상세 스펙</h3>
+        <h3 style="font-size:16px;font-weight:800;margin:0 0 10px 0;">전체 ${specRows.length}개 상세 스펙</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 180px),1fr));gap:10px;">
           ${specRows.map(([k, v]) => `
             <div style="background:var(--color-surface-container-low);border:1px solid var(--color-outline-variant);border-radius:12px;padding:10px 12px;">
