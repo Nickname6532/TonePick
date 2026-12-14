@@ -70,6 +70,20 @@ for (const r of records) {
   ]) {
     if (r[k] && (r[k] < lo || r[k] > hi)) add(r, "error", `${k}=${r[k]} 물리 범위(${lo}~${hi}) 밖`);
   }
+  if (r.guitarType !== undefined) {
+    if (r.guitarType !== "electric" && r.guitarType !== "acoustic") {
+      add(r, "error", `guitarType 허용값('electric'|'acoustic') 위반: ${r.guitarType}`);
+    }
+  } else {
+    add(r, "info", "guitarType 미기재 (확정 불가)");
+  }
+  if (r.acousticSubtype !== undefined) {
+    if (r.guitarType !== "acoustic") {
+      add(r, "error", `acousticSubtype 은 guitarType='acoustic' 항목에만 허용됨 (현재: ${r.guitarType || "없음"})`);
+    } else if (!["steel", "classical", "electro"].includes(r.acousticSubtype)) {
+      add(r, "error", `acousticSubtype 허용값('steel'|'classical'|'electro') 위반: ${r.acousticSubtype}`);
+    }
+  }
   if (r.priceKrw && (r.priceKrw < 10000 || r.priceKrw > 100000000)) add(r, "error", "priceKrw 범위 이상: " + r.priceKrw);
   if (r.priceUsd && (r.priceUsd < 20 || r.priceUsd > 500000)) add(r, "error", "priceUsd 범위 이상: " + r.priceUsd);
   for (const k of ["imageUrl", "officialUrl", "blueprintUrl", "priceSourceUrl"]) {
@@ -367,6 +381,12 @@ async function probe(url, wantImage) {
     duplicateBrandModel: duplicateBrandModelCount,
     onSaleWithoutPrice: sale.filter((r) => !hasPrice(r)).length,
     onSaleWithoutImage: sale.filter((r) => !r.imageUrl).length,
+    guitarTypeElectric: records.filter((r) => r.guitarType === "electric").length,
+    guitarTypeAcoustic: records.filter((r) => r.guitarType === "acoustic").length,
+    guitarTypeUnset: records.filter((r) => r.guitarType === undefined).length,
+    acousticSteel: records.filter((r) => r.acousticSubtype === "steel").length,
+    acousticClassical: records.filter((r) => r.acousticSubtype === "classical").length,
+    acousticElectro: records.filter((r) => r.acousticSubtype === "electro").length,
   };
   const reviewAudit = {
     reviewFiles,
