@@ -246,13 +246,28 @@ TonePick/
 | `GET` | `/api/used-market` | 중고 시세 집계 | 기존 유지 |
 | `POST` | `/api/guitars` | 기타 등록 (어드민) | `X-Admin-Token` 필수 — `TONEPICK_ADMIN_TOKEN` 미설정·기본값 시 fail-closed(403), 상수 시간(`MessageDigest.isEqual`) 비교, 본문 256KB 초과 413 |
 | `GET` | `/api/requests` | 요청 목록 (어드민) | `X-Admin-Token` 필수(fail-closed 403) + `Cache-Control: no-store`. 비인증 조회 거부로 이메일 PII 미노출 |
-| `POST` | `/api/requests` | 요청 제출 | `status=pending` 강제, IP 슬라이딩 윈도우 속도 제한(기본 분당 5회, 초과 시 `429` + `Retry-After`), 본문 16KB 상한(초과 시 `413`), 화이트리스트 필드 검증 및 줄바꿈·제어문자 정리, 공개 응답(`{"ok":true,"id":...,"status":"pending"}`)에 이메일·연락처 PII 제외. `X-Forwarded-For`는 `TONEPICK_TRUST_PROXY=true`일 때만 신뢰 |
-| `PATCH` | `/api/requests/{id}` | 요청 상태 변경 (어드민) | `X-Admin-Token` 필수(fail-closed 403, 상수 시간 비교), 본문 16KB 초과 413 |
+| `POST` | `/api/requests` | 요청 제출 | `status=pending` 강제, IP 슬라이딩 윈도우 속도 제한(기본 분당 5회, 초과 시 `429` + `Retry-After`), 본문 16KB 상한(초과 시 `413`), 화이트리스트 필드 검증 및 줄바꿈·제어문자 정리, 공개 응답(`{"ok":true,"id":...,"status":"pending"}`)에 이메일·연락처 PII 제외. **`Content-Type: application/json` 만 허용(그 외 `415`)**, **요청 `id` 는 서버가 생성**(`req-<UUID32>`)하며 클라이언트가 보낸 `id` 는 무시한다(응답 `id` 사용). 클라이언트 IP 는 소켓 주소가 기본이며 `TONEPICK_TRUSTED_PROXY_HOPS`/`TONEPICK_TRUST_CF_CONNECTING_IP` 설정 시에만 프록시 헤더를 사용(아래 "네트워크 보호 정책") |
+| `PATCH` | `/api/requests/{id}` | 요청 상태 변경 (어드민) | `X-Admin-Token` 필수(fail-closed 403, 상수 시간 비교), `Content-Type: application/json` 필수(415), 본문 16KB 초과 413 |
 | `POST` | `/api/auth/register` | 회원가입 (`{email, password, displayName}`) | 신규 — 입력 검증 400, 본문 16KB 초과 413, 중복 이메일 409, 성공 201 `{id, email, displayName, createdAt}` (비밀번호 해시·키 미반환) |
 | `POST` | `/api/auth/login` | 로그인 (`{email, password}`) | 신규 — 미존재/오류 동일 401(더미 Argon2id 검증), 5회 실패 잠금 429, 본문 16KB 초과 413, 성공 200 + `HttpOnly; SameSite=Lax; Path=/` 쿠키(`TONEPICK_COOKIE_SECURE=true` 또는 `TONEPICK_TRUST_PROXY=true`+HTTPS 시 `Secure`) |
 | `GET` | `/api/auth/me` | 현재 세션 사용자 조회 | 신규 — 세션 쿠키 검증 후 복호화된 `{id, email, displayName, createdAt}` 반환, 미인증 401 |
 | `POST` | `/api/auth/logout` | 로그아웃 | 신규 — DB 세션 무효화 및 세션 쿠키 만료(`Max-Age=0`), 200 `{"ok":true}` |
 
+- **JSON 요청 Content-Type 강제**: 본문을 받는 모든 JSON 엔드포인트(`POST /api/guitars`, `POST /api/requests`, `PATCH /api/requests/{id}`, `POST /api/auth/register`, `POST /api/auth/login`)는 `Content-Type: application/json`(대소문자 무시, `; charset=utf-8` 허용)만 받으며, 그 외(`text/plain`, `application/x-www-form-urlencoded`, 누락)는 `415 {"error":"content-type must be application/json"}`. 교차 출처 "단순 요청"(text/plain POST) 우회를 차단한다.
+- **네트워크 보호 정책 (`Main.java`, 환경변수)**:
+
+  | 환경변수 | 기본값 | 설명 |
+  | :--- | :--- | :--- |
+  | `TONEPICK_TRUSTED_PROXY_HOPS` | `0` | 앞단 신뢰 프록시 수 N. `0` 이면 `X-Forwarded-For` 를 무시하고 소켓 주소를 사용. `N>0` 이면 `X-Forwarded-For` 의 **오른쪽에서 N번째** 값을 클라이언트 IP 로 사용(왼쪽 값은 클라이언트가 위조 가능하므로 사용하지 않음). 항목이 N 개보다 적거나 IP 형식이 아니면 소켓 주소로 폴백 |
+  | `TONEPICK_TRUST_CF_CONNECTING_IP` | `false` | `true` 이면 `CF-Connecting-IP`(Cloudflare)를 최우선 클라이언트 IP 로 사용. **Cloudflare 터널/프록시 뒤에서 원본 서버가 Cloudflare 경유 트래픽만 받을 때만** 켠다 |
+  | `TONEPICK_TRUST_PROXY` | `false` | 클라이언트 IP 에는 영향 없음. `X-Forwarded-Proto: https` 신뢰(세션 쿠키 `Secure` 판단)만 제어 |
+  | `TONEPICK_READ_TIMEOUT_SECONDS` | `10` | 요청 라인·헤더·본문 수신과 유휴 연결 제한 시간(초). 본문을 보내지 않거나 헤더를 천천히 보내는 연결(slowloris)을 끊는다 |
+  | `TONEPICK_MAX_CONNECTION_SECONDS` | `30` | 요청 처리·응답 전송 최대 시간(초) |
+  | `TONEPICK_MAX_INFLIGHT` | `48` | 동시 처리 요청 상한(`/api/health` 제외). 초과 시 `503 {"error":"server busy"}` + `Retry-After: 5` |
+  | `TONEPICK_MAX_THREADS` | `64` | 연결 처리 스레드 상한(대기열 없음). 상한 초과 연결은 폐기되고 JDK 타임아웃이 정리 |
+
+  - 알려진 한계: JDK 내장 서버는 요청 URI 파싱 단계(`%ZZ`, `|` 등 문법 오류)에서 핸들러 이전에 `400 text/html` 본문(`URISyntaxException thrown`)을 직접 반환하며 앱 코드에서 가로챌 수 없다. 스택트레이스·경로·버전은 노출되지 않으나, 완전한 JSON 통일이 필요하면 엣지(Cloudflare 등)에서 비정상 URI 를 차단하거나 서버 교체가 필요하다.
+  - 계약 변경 제안(미구현): 일반 사용자의 "내 요청" 조회는 현재 `GET /api/requests` 가 관리자 전용이라 불가능하다. 세션 기반 `GET /api/requests/mine`(소유자 이메일 해시 매칭)과 관리자 UI 인증 방식은 별도 계약 합의 후 구현한다. 현재 프론트는 403 시 안내만 표시한다(관리자 토큰은 프론트에 입력·저장하지 않음).
 - **CORS 및 기본 보안 헤더 정책 (`Main.java`)**:
   - **CORS**: 기본값은 동일 출처 전용(와일드카드 `*` 금지, `Access-Control-Allow-Origin` 미송출). 필요 시 `TONEPICK_CORS_ORIGIN`에 쉼표로 구분된 명시적 출처 목록(`https://...` / `http://...`)을 지정하면 일치하는 `Origin`에 한해 `Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials: true`, `Vary: Origin`을 반환한다.
   - **보안 응답 헤더**: 모든 API·정적 응답에 `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`를 적용한다.
