@@ -705,4 +705,10 @@ window.TP_I18N_DICT = [
   '클래식 바디 || Classical body || クラシックボディ || 古典琴体',
   '기타 바디 || Other body || その他のボディ || 其他琴体',
   '픽업 내장 (일렉-어쿠스틱) || Built-in pickup (electro-acoustic) || ピックアップ内蔵(エレアコ) || 内置拾音器(电箱琴)',
+  // ---- 요청 목록 접근 제한(403) 안내
+  '내 요청 내역은 이 화면에서 조회할 수 없습니다 || My requests cannot be shown on this screen || 申請履歴はこの画面では表示できません || 此页面无法显示我的申请记录',
+  '요청 목록 조회는 서버에서 관리자 인증이 필요한 기능이라 일반 계정으로는 불러올 수 없습니다. 이번 접속에서 제출한 요청만 표시됩니다. || Listing requests requires admin authentication on the server, so a regular account cannot load them. Only requests submitted in this visit are shown. || 申請一覧の取得はサーバー側で管理者認証が必要なため、一般アカウントでは読み込めません。今回のアクセスで送信した申請のみ表示されます。 || 申请列表需要服务器端管理员认证,普通账号无法加载。仅显示本次访问中提交的申请。',
+  '관리자 인증이 필요합니다 || Admin authentication required || 管理者認証が必要です || 需要管理员认证',
+  '요청 목록과 승인·반려는 서버에서 관리자 전용 인증이 필요하며, 이 화면은 관리자 토큰을 입력받거나 저장하지 않습니다. 서버 관리자 채널에서 요청을 처리해 주세요. || Listing, approving and rejecting requests require admin-only authentication on the server. This screen never asks for or stores an admin token. Please handle requests through the server-side admin channel. || 申請の一覧・承認・却下にはサーバー側の管理者専用認証が必要です。この画面では管理者トークンの入力も保存も行いません。サーバーの管理者チャネルで処理してください。 || 申请列表及批准、驳回需要服务器端管理员专用认证。此页面不会要求输入或保存管理员令牌。请通过服务器端管理员渠道处理申请。',
+  '관리자 인증이 필요한 작업이라 서버에 저장하지 못했습니다 || This action needs admin authentication, so it was not saved to the server || 管理者認証が必要な操作のため、サーバーに保存できませんでした || 此操作需要管理员认证,未能保存到服务器',
 ];

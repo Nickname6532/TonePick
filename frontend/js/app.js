@@ -99,6 +99,7 @@
     showCallouts: true,
     onlyDiff: false,
     currentUser: null, // { email, name, role: 'user'|'admin' }
+    requestsAccess: 'unknown', // GET /api/requests 접근 결과: ok | forbidden | static | unknown
     userFavorites: {},
     userPrefs: {},
     algoEnabled: false,
@@ -2050,6 +2051,16 @@
   /* =====================================================================
      10. MYPAGE & ADMIN VIEWS
      ===================================================================== */
+  /* 서버가 GET /api/requests 를 관리자 전용(403)으로 막은 경우 빈 화면 대신 이유를 안내한다.
+     관리자 토큰은 이 화면에서 입력받거나 저장하지 않는다(프론트에 토큰 보관 금지). */
+  function renderRequestsAccessNotice(kind) {
+    const title = kind === 'admin' ? '관리자 인증이 필요합니다' : '내 요청 내역은 이 화면에서 조회할 수 없습니다';
+    const body = kind === 'admin'
+      ? '요청 목록과 승인·반려는 서버에서 관리자 전용 인증이 필요하며, 이 화면은 관리자 토큰을 입력받거나 저장하지 않습니다. 서버 관리자 채널에서 요청을 처리해 주세요.'
+      : '요청 목록 조회는 서버에서 관리자 인증이 필요한 기능이라 일반 계정으로는 불러올 수 없습니다. 이번 접속에서 제출한 요청만 표시됩니다.';
+    return `<div class="tp-static-notice" role="status"><div>${escapeHtml(title)}</div><div style="font-weight:500;margin-block-start:4px;">${escapeHtml(body)}</div></div>`;
+  }
+
   function renderMyPage() {
     const user = state.currentUser;
     document.getElementById('myAvatar').textContent = user ? user.name.charAt(0).toUpperCase() : 'G';
@@ -2088,14 +2099,15 @@
         container.innerHTML = `<div class="tp-grid-guitars">${items.map(renderGuitarCard).join('')}</div>`;
       }
     } else {
+      const accessNotice = state.requestsAccess === 'forbidden' ? renderRequestsAccessNotice('mypage') : '';
       if (myReqs.length === 0) {
-        container.innerHTML = `
+        container.innerHTML = accessNotice + `
           <div class="tp-card" style="padding:40px 20px;text-align:center;">
             <div style="font-size:16px;font-weight:700;margin-block-end:10px;">제출한 기타 추가 요청이 없어요</div>
             <button type="button" class="tp-btn tp-btn-primary open-request-inline">원하는 기타 추가 요청하기</button>
           </div>`;
       } else {
-        container.innerHTML = '<div class="flex flex-col gap-3">' + myReqs.map((r) => `
+        container.innerHTML = accessNotice + '<div class="flex flex-col gap-3">' + myReqs.map((r) => `
           <div class="tp-card" style="padding:16px 18px;">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <div style="font-size:15.5px;font-weight:700;">[${escapeHtml(r.brand)}] ${escapeHtml(r.model)}</div>
@@ -2114,6 +2126,13 @@
   }
 
   function renderAdminView() {
+    if (state.requestsAccess === 'forbidden') {
+      document.getElementById('adminStatsBadges').innerHTML = `
+        <span class="tp-pill tp-tabular">전체 기타 ${state.guitars.length}대</span>
+      `;
+      document.getElementById('adminRequestList').innerHTML = renderRequestsAccessNotice('admin');
+      return;
+    }
     const pending = state.requests.filter((r) => r.status === 'pending').length;
     const approved = state.requests.filter((r) => r.status === 'approved').length;
     document.getElementById('adminStatsBadges').innerHTML = `
@@ -2767,7 +2786,10 @@
         createdAt: new Date().toISOString().slice(0, 10)
       };
       state.requests.unshift(req);
-      persist(API.addRequest(req));
+      persist(API.addRequest(req).then((res) => {
+        if (res && typeof res.id === 'string') req.id = res.id; // 서버가 생성한 id 로 교체
+        return res;
+      }));
       saveState();
       e.target.reset();
       closeModal('requestModal');
@@ -3195,6 +3217,10 @@
         showToast('정적 테스트 배포 모드에서는 읽기 전용입니다');
         return;
       }
+      if (err && (err.status === 401 || err.status === 403)) {
+        showToast('관리자 인증이 필요한 작업이라 서버에 저장하지 못했습니다');
+        return;
+      }
       showToast('서버에 저장하지 못했습니다. 변경 내용은 이 브라우저에만 남아 있습니다.');
     });
   }
@@ -3205,6 +3231,7 @@
     indexManufacturers(manufacturers);
     state.guitars = guitars.map(normalizeGuitar);
     state.requests = requests;
+    state.requestsAccess = typeof API.requestsAccess === 'function' ? API.requestsAccess() : 'unknown';
     const cmp = state.guitars.filter(isComparable);
     if (cmp.length > 0) {
       if (!cmp.some((g) => g.id === state.compareIds[0])) state.compareIds[0] = cmp[0].id;

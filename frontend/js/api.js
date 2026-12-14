@@ -9,6 +9,7 @@
   var staticBase = (cfg.staticDataBase || './data').replace(/\/+$/, '');
   var allowFallback = cfg.staticFallback !== false;
   var staticMode = false;
+  var requestsAccess = 'unknown'; // 'ok' | 'forbidden' | 'static' | 'unknown' — GET /api/requests 결과(관리자 전용)
   var STATIC_READ_ONLY_MSG = '정적 테스트 배포 모드에서는 읽기 전용입니다';
 
   function createReadOnlyError() {
@@ -107,18 +108,22 @@
       return getWithFallback('/api/used-market', 'used-market.json');
     },
     requests: function () {
-      if (staticMode && allowFallback) return Promise.resolve([]);
+      if (staticMode && allowFallback) { requestsAccess = 'static'; return Promise.resolve([]); }
       return callApi('GET', '/api/requests').then(function (list) {
+        requestsAccess = 'ok';
         return Array.isArray(list) ? list : [];
       }).catch(function (err) {
         if (err && (err.status === 401 || err.status === 403)) {
+          requestsAccess = 'forbidden';
           return [];
         }
         if (!allowFallback) throw err;
         staticMode = true;
+        requestsAccess = 'static';
         return [];
       });
     },
+    requestsAccess: function () { return requestsAccess; },
     addGuitar: function (g) { return writeCall('POST', '/api/guitars', g); },
     addRequest: function (r) { return writeCall('POST', '/api/requests', r); },
     setRequestStatus: function (id, status) {
