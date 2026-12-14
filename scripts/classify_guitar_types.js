@@ -375,8 +375,25 @@ function inferAcousticSubtype(g) {
     return "steel";
   }
   if (brand === "Gibson" || brand === "Epiphone") {
-    if (/hifi|\bec\b|j-?160e|fishman|baggs|lr baggs/i.test(`${model} ${shape} ${url}`)) return "electro";
-    return "steel";
+    const text = `${model} ${shape} ${url}`;
+    // 명시적 픽업/프리앰프 표기 모델은 항상 electro (예: 1942 Banner / 1957 SJ-200 Reissue with HiFi)
+    if (/hifi|\bec\b|j-?160e|fishman|baggs|lr baggs/i.test(text)) return "electro";
+    // 공장 출고 무픽업 순수 어쿠스틱 라인업:
+    // - Certified Vintage (1949~1968 원년 빈티지, J-160E 제외)
+    // - Dobro 레조네이터, Epiphone Tribute (무픽업 입문 라인)
+    // - Gibson Century 12-Fret 시리즈 (12프렛 순수 어쿠스틱)
+    // - Gibson Custom Shop Historic/Banner/Pre-War 리이슈, L-1 Anniversary, Doves In Flight
+    if (
+      /certified vintage|dobro|\btribute\b|century 12-fret|doves in flight|\bl-1 anniversary\b/i.test(model) ||
+      (brand === "Gibson" &&
+        /custom shop/i.test(model) &&
+        /\b(?:192\d|193\d|194\d|195\d|196\d|pre-war)\b|\bbanner\b/i.test(model))
+    ) {
+      return "steel";
+    }
+    // 그 외 현대 Gibson USA / Custom Select / Epiphone Standard·Studio·IGC 어쿠스틱은
+    // 공장 출고 L.R. Baggs(VTC·Element Bronze·Anthem·HiFi) 또는 Fishman(Presys VT·Sonitone) 탑재
+    return "electro";
   }
   if (brand === "Fender") {
     if (/(?:ce|ae)\b/i.test(model)) return "electro";
