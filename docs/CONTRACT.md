@@ -84,6 +84,8 @@ TonePick/
   "id": "string (필수, 고유 slug)",
   "brand": "string (필수, 제조사 정규명)",
   "model": "string (필수, 모델명)",
+  "guitarType": "electric | acoustic (원칙적으로 필수, 공식 정보로 확정 불가한 항목은 생략 가능)",
+  "acousticSubtype": "steel | classical | electro (선택, guitarType이 'acoustic'인 항목에만 기재)",
   "brandTier": "해외 대기업 | 해외 하이엔드 | 해외 중견/부티크 | 국내 브랜드 | 기타",
   "dataStatus": "'' (검증등록) | 'official' | 'catalog'",
   "saleStatus": "판매중 | 품절 | 단종 | 중고존재 | 확인전",
@@ -136,6 +138,17 @@ TonePick/
   }
 }
 ```
+
+- **`guitarType` / `acousticSubtype` 기본 규칙**:
+  1. **허용값**: `guitarType`은 `'electric' | 'acoustic'`만 허용하며, `acousticSubtype`은 `'steel' | 'classical' | 'electro'`만 허용한다(새 enum 값 추가 금지).
+  2. **필수·생략 규칙**: `guitarType`은 원칙적으로 필수이나, 단일 모델명이 없는 혼합 브랜드 일반 색인 등 공식 정보로 확정 불가한 항목은 임의 추정하지 않고 키를 생략할 수 있다(프론트엔드는 필드가 없을 때 미확인 처리로 일렉/어쿠스틱 양쪽 탭에 안전 노출).
+  3. **서브타입 제약**: `acousticSubtype`은 `guitarType === 'acoustic'`인 항목에만 선택적으로 기재하며, `guitarType === 'electric'`이거나 `guitarType`이 생략된 항목에는 기재하지 않는다.
+  4. **분류 기준**:
+     - 나일론 현 기반 클래식·크로스오버·사일런트 어쿠스틱(Cordoba, Yamaha SLG200N, Lowden Jazz, Godin Multiac/Arena 등) → `guitarType: "acoustic"`, `acousticSubtype: "classical"`
+     - 온보드 픽업/프리앰프 내장 일렉트로-어쿠스틱 및 어쿠스틱 바디 하이브리드(Cole Clark True Hybrid, Kiesel Zeus Acoustic, Orangewood Live 등) → `guitarType: "acoustic"`, `acousticSubtype: "electro"`
+     - 순수 스틸 현 어쿠스틱 → `guitarType: "acoustic"`, `acousticSubtype: "steel"`
+     - 솔리드/세미할로우/풀할로우 일렉트릭 및 일렉 중심 하이브리드(Taylor T5z, Godin Radium-X, Ovation Viper IV, Lowden GL 시리즈, Sigma HBA/ATA/SATA-E 등) → `guitarType: "electric"`
+  5. **프론트엔드 우선순위**: 프론트엔드(`frontend/js/guitar-type.js`)는 데이터의 `guitarType`/`acousticSubtype` 필드를 최우선으로 사용하고, 필드가 없는 항목에만 폴백 추정/미확인 처리를 적용한다.
 
 ### 3.2 분리된 리뷰 파일 계약 (`backend/data/reviews.official.json` 및 `reviews.*.json`)
 `Store.java`와 `scripts/export_static_bundle.js`가 공통으로 읽는 모델별 리뷰 매핑 파일입니다.
