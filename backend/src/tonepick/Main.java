@@ -25,7 +25,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 import java.util.zip.GZIPOutputStream;
 
@@ -40,7 +45,14 @@ import java.util.zip.GZIPOutputStream;
  *                                         필요 시 쉼표 구분 명시적 출처 목록 지정 (예: https://tonepick.kr,http://localhost:5173)
  *   TONEPICK_ADMIN_TOKEN                  관리자 API(POST /api/guitars, GET /api/requests, PATCH /api/requests/{id}) 인증 토큰.
  *                                         미설정 또는 기본 플레이스홀더인 경우 fail-closed(403)로 관리자 엔드포인트 전면 차단
- *   TONEPICK_TRUST_PROXY                  기본 false. true 지정 시에만 X-Forwarded-For / X-Forwarded-Proto 신뢰
+ *   TONEPICK_TRUST_PROXY                  기본 false. true 지정 시에만 X-Forwarded-Proto 신뢰(Secure 쿠키 판단)
+ *   TONEPICK_TRUSTED_PROXY_HOPS           기본 0. 앞단 신뢰 프록시 수 N. N>0 이면 X-Forwarded-For 의 오른쪽에서 N번째 값을 클라이언트 IP 로 사용
+ *                                         (0 이면 X-Forwarded-For 무시, 소켓 주소 사용. 항목 수가 N 보다 적거나 형식이 이상하면 소켓 주소)
+ *   TONEPICK_TRUST_CF_CONNECTING_IP       기본 false. true 이면 CF-Connecting-IP(Cloudflare)를 클라이언트 IP 로 우선 사용 (Cloudflare 뒤에서만 켤 것)
+ *   TONEPICK_READ_TIMEOUT_SECONDS         기본 10. 요청 라인·헤더·본문 수신 및 유휴 연결 제한 시간(초) — 느린 연결(slowloris) 방어
+ *   TONEPICK_MAX_CONNECTION_SECONDS       기본 30. 요청 처리·응답 전송 최대 시간(초)
+ *   TONEPICK_MAX_INFLIGHT                 기본 48. 동시 처리 요청 상한(/api/health 제외). 초과 시 503 + Retry-After
+ *   TONEPICK_MAX_THREADS                  기본 64. 연결 처리 스레드 상한
  *   TONEPICK_REQUEST_RATE_LIMIT_MAX       POST /api/requests IP당 윈도우 최대 허용 횟수 (기본 5)
  *   TONEPICK_REQUEST_RATE_LIMIT_WINDOW_SECONDS POST /api/requests 슬라이딩 윈도우 초 (기본 60)
  *   TONEPICK_DB_URL                       기본 jdbc:postgresql://localhost:5432/tonepick
@@ -81,6 +93,22 @@ public final class Main {
     private final boolean forceSecureCookie;
     private final boolean trustProxy;
     private final RateLimiter requestRateLimiter;
+    private final NetConfig net;
+    private final Semaphore inflight;
+
+    /** 네트워크 계층 보호 설정 (프록시 신뢰, 타임아웃, 동시성 상한). */
+    record NetConfig(
+            int trustedProxyHops,
+            boolean trustCfConnectingIp,
+            int readTimeoutSeconds,
+            int connectionMaxSeconds,
+            int maxInflight,
+            int maxThreads
+    ) {
+        static NetConfig defaults() {
+            return new NetConfig(0, false, 10, 30, 48, 64);
+        }
+    }
 
     record ServerConfig(
             int port,
@@ -92,8 +120,16 @@ public final class Main {
             String adminToken,
             boolean forceSecureCookie,
             boolean trustProxy,
-            RateLimiter requestRateLimiter
-    ) {}
+            RateLimiter requestRateLimiter,
+            NetConfig net
+    ) {
+        ServerConfig(int port, Store store, Database database, AuthService authService, Path frontendDir,
+                     String corsOriginEnv, String adminToken, boolean forceSecureCookie, boolean trustProxy,
+                     RateLimiter requestRateLimiter) {
+            this(port, store, database, authService, frontendDir, corsOriginEnv, adminToken,
+                    forceSecureCookie, trustProxy, requestRateLimiter, NetConfig.defaults());
+        }
+    }
 
     Main(ServerConfig cfg) {
         this.store = cfg.store();
@@ -110,6 +146,8 @@ public final class Main {
                 ? cfg.requestRateLimiter()
                 : new RateLimiter(DEFAULT_REQUEST_RATE_LIMIT_MAX,
                         Duration.ofSeconds(DEFAULT_REQUEST_RATE_LIMIT_WINDOW_SECONDS));
+        this.net = cfg.net() != null ? cfg.net() : NetConfig.defaults();
+        this.inflight = new Semaphore(Math.max(1, this.net.maxInflight()));
     }
 
     static HttpServer startServer(ServerConfig cfg) throws IOException {
@@ -118,12 +156,48 @@ public final class Main {
             System.err.println("[TonePick Security] WARNING: TONEPICK_ADMIN_TOKEN is empty or uses a default placeholder; "
                     + "admin endpoints (POST /api/guitars, GET /api/requests, PATCH /api/requests/{id}) are disabled (fail-closed 403).");
         }
+        applyJdkServerTimeouts(app.net);
         HttpServer server = HttpServer.create(new InetSocketAddress(cfg.port()), 0);
         server.createContext("/api/", app::api);
         server.createContext("/", app::staticFile);
-        server.setExecutor(Executors.newFixedThreadPool(8));
+        server.setExecutor(newBoundedExecutor(app.net));
         server.start();
         return server;
+    }
+
+    /**
+     * JDK 내장 서버의 요청/응답 타임아웃은 서버 생성 전에 시스템 프로퍼티로만 지정할 수 있다.
+     * (미지정 시 무제한이라 본문을 보내지 않는 연결이 스레드 풀을 고갈시킨다.)
+     */
+    private static void applyJdkServerTimeouts(NetConfig net) {
+        int read = Math.max(1, net.readTimeoutSeconds());
+        int conn = Math.max(read, net.connectionMaxSeconds());
+        System.setProperty("sun.net.httpserver.maxReqTime", Integer.toString(read));
+        System.setProperty("sun.net.httpserver.maxRspTime", Integer.toString(conn));
+        System.setProperty("sun.net.httpserver.idleInterval", Integer.toString(read));
+    }
+
+    private static ExecutorService newBoundedExecutor(NetConfig net) {
+        AtomicInteger seq = new AtomicInteger();
+        int max = Math.max(8, net.maxThreads());
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(8, max, 30, TimeUnit.SECONDS,
+                new SynchronousQueue<>(), r -> {
+                    Thread t = new Thread(r, "tonepick-http-" + seq.incrementAndGet());
+                    t.setDaemon(true);
+                    return t;
+                }, (r, executor) -> {
+                    // 스레드 상한 초과: 대기열을 쌓지 않고 폐기(연결은 JDK 타임아웃이 정리). 정상 경로의 503 은 api()/staticFile() 에서 처리.
+                    System.err.println("[TonePick] connection dropped: thread pool saturated");
+                });
+        return pool;
+    }
+
+    /** 서버 중지 + 스레드 풀 정리 (테스트/종료 훅용). */
+    static void stopServer(HttpServer server) {
+        server.stop(0);
+        if (server.getExecutor() instanceof ExecutorService es) {
+            es.shutdownNow();
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -135,6 +209,13 @@ public final class Main {
         String adminToken = env("TONEPICK_ADMIN_TOKEN", "");
         boolean forceSecureCookie = env("TONEPICK_COOKIE_SECURE", "false").equalsIgnoreCase("true");
         boolean trustProxy = env("TONEPICK_TRUST_PROXY", "false").equalsIgnoreCase("true");
+        NetConfig net = new NetConfig(
+                parseNonNegativeIntEnv("TONEPICK_TRUSTED_PROXY_HOPS", 0),
+                env("TONEPICK_TRUST_CF_CONNECTING_IP", "false").equalsIgnoreCase("true"),
+                parsePositiveIntEnv("TONEPICK_READ_TIMEOUT_SECONDS", 10),
+                parsePositiveIntEnv("TONEPICK_MAX_CONNECTION_SECONDS", 30),
+                parsePositiveIntEnv("TONEPICK_MAX_INFLIGHT", 48),
+                parsePositiveIntEnv("TONEPICK_MAX_THREADS", 64));
         int rateMax = parsePositiveIntEnv("TONEPICK_REQUEST_RATE_LIMIT_MAX", DEFAULT_REQUEST_RATE_LIMIT_MAX);
         int rateWindowSec = parsePositiveIntEnv("TONEPICK_REQUEST_RATE_LIMIT_WINDOW_SECONDS",
                 DEFAULT_REQUEST_RATE_LIMIT_WINDOW_SECONDS);
@@ -150,7 +231,7 @@ public final class Main {
 
         ServerConfig cfg = new ServerConfig(
                 port, store, database, authService, frontendDir,
-                corsOriginEnv, adminToken, forceSecureCookie, trustProxy, rateLimiter
+                corsOriginEnv, adminToken, forceSecureCookie, trustProxy, rateLimiter, net
         );
         startServer(cfg);
 
@@ -165,6 +246,31 @@ public final class Main {
     // ------------------------------------------------------------------ API
 
     private void api(HttpExchange ex) throws IOException {
+        String reqPath = ex.getRequestURI().getRawPath();
+        boolean gated = reqPath == null || !reqPath.equals("/api/health");
+        if (gated && !inflight.tryAcquire()) {
+            overloaded(ex);
+            return;
+        }
+        try {
+            apiInner(ex);
+        } finally {
+            if (gated) inflight.release();
+        }
+    }
+
+    private static void overloaded(HttpExchange ex) throws IOException {
+        try {
+            addSecurityHeaders(ex);
+            ex.getResponseHeaders().set("Retry-After", "5");
+            ex.getResponseHeaders().set("Connection", "close");
+            error(ex, 503, "server busy");
+        } finally {
+            ex.close();
+        }
+    }
+
+    private void apiInner(HttpExchange ex) throws IOException {
         try {
             boolean corsAllowed = addCors(ex);
             addSecurityHeaders(ex);
@@ -187,6 +293,7 @@ public final class Main {
                 json(ex, 200, healthJson());
             } else if (path.equals("/api/auth/register") && method.equals("POST")) {
                 noStore(ex);
+                requireJsonContentType(ex);
                 Map<String, Object> req = Json.parseObject(body(ex, MAX_REQUEST_BODY));
                 String email = requireStringField(req, "email");
                 String password = requireStringField(req, "password");
@@ -195,6 +302,7 @@ public final class Main {
                 json(ex, 201, Json.write(created.toJsonMap()));
             } else if (path.equals("/api/auth/login") && method.equals("POST")) {
                 noStore(ex);
+                requireJsonContentType(ex);
                 Map<String, Object> req = Json.parseObject(body(ex, MAX_REQUEST_BODY));
                 String email = requireStringField(req, "email");
                 String password = requireStringField(req, "password");
@@ -221,6 +329,7 @@ public final class Main {
             } else if (path.equals("/api/guitars") && method.equals("POST")) {
                 noStore(ex);
                 requireAdmin(ex);
+                requireJsonContentType(ex);
                 Map<String, Object> g = Json.parseObject(body(ex, MAX_BODY));
                 requireText(g, "id", 80);
                 requireText(g, "brand", 80);
@@ -233,6 +342,7 @@ public final class Main {
                 json(ex, 200, Json.write(store.requests()));
             } else if (path.equals("/api/requests") && method.equals("POST")) {
                 noStore(ex);
+                requireJsonContentType(ex);
                 checkContentLength(ex, MAX_REQUEST_BODY);
                 RateLimiter.Decision decision = requestRateLimiter.checkAndRecord(clientIp(ex));
                 if (!decision.allowed()) {
@@ -251,6 +361,7 @@ public final class Main {
             } else if (path.startsWith("/api/requests/") && method.equals("PATCH")) {
                 noStore(ex);
                 requireAdmin(ex);
+                requireJsonContentType(ex);
                 String id = java.net.URLDecoder.decode(path.substring("/api/requests/".length()), StandardCharsets.UTF_8);
                 String status = Store.str(Json.parseObject(body(ex, MAX_REQUEST_BODY)).get("status"));
                 if (!status.equals("pending") && !status.equals("approved") && !status.equals("rejected")) {
@@ -263,6 +374,8 @@ public final class Main {
             }
         } catch (PayloadTooLargeException e) {
             error(ex, 413, e.getMessage());
+        } catch (UnsupportedMediaTypeException e) {
+            error(ex, 415, e.getMessage());
         } catch (AuthService.AuthException e) {
             if (e.retryAfterSeconds() > 0) {
                 ex.getResponseHeaders().set("Retry-After", Long.toString(e.retryAfterSeconds()));
@@ -275,6 +388,14 @@ public final class Main {
             error(ex, 403, e.getMessage());
         } catch (IllegalArgumentException e) {
             error(ex, 400, e.getMessage());
+        } catch (IOException e) {
+            // 느린/끊어진 연결(읽기 타임아웃으로 서버가 닫은 경우 포함): 스택트레이스 없이 조용히 정리한다.
+            System.err.println("[TonePick] connection closed while handling request: " + e.getClass().getSimpleName());
+            try {
+                ex.close();
+            } catch (RuntimeException ignored) {
+                // already closed
+            }
         } catch (Exception e) {
             e.printStackTrace();
             error(ex, 500, "internal error");
@@ -337,20 +458,46 @@ public final class Main {
     }
 
     String clientIp(HttpExchange ex) {
-        if (trustProxy) {
-            String xff = ex.getRequestHeaders().getFirst("X-Forwarded-For");
-            if (xff != null && !xff.isBlank()) {
-                int comma = xff.indexOf(',');
-                String first = (comma >= 0 ? xff.substring(0, comma) : xff).trim();
-                if (SAFE_IP_PATTERN.matcher(first).matches()) {
-                    return first;
-                }
+        InetSocketAddress remote = ex.getRemoteAddress();
+        String socketIp;
+        if (remote == null) {
+            socketIp = "unknown";
+        } else {
+            InetAddress addr = remote.getAddress();
+            socketIp = addr != null ? addr.getHostAddress() : remote.getHostString();
+        }
+        Headers h = ex.getRequestHeaders();
+        return resolveClientIp(socketIp,
+                joinHeader(h.get("X-Forwarded-For")),
+                h.getFirst("CF-Connecting-IP"),
+                net.trustedProxyHops(),
+                net.trustCfConnectingIp());
+    }
+
+    private static String joinHeader(List<String> values) {
+        return values == null || values.isEmpty() ? null : String.join(",", values);
+    }
+
+    /**
+     * 클라이언트 IP 결정. 기본(hops=0)은 소켓 주소만 사용한다.
+     * hops=N(>0) 이면 X-Forwarded-For 의 오른쪽에서 N번째 값(신뢰 프록시가 덧붙인 값)을 사용하고,
+     * 왼쪽 값(클라이언트가 위조 가능)은 사용하지 않는다. 항목이 모자라거나 형식이 올바르지 않으면 소켓 주소로 폴백한다.
+     */
+    static String resolveClientIp(String socketIp, String xForwardedFor, String cfConnectingIp,
+                                  int trustedProxyHops, boolean trustCfConnectingIp) {
+        if (trustCfConnectingIp && cfConnectingIp != null) {
+            String cf = cfConnectingIp.trim();
+            if (SAFE_IP_PATTERN.matcher(cf).matches()) return cf;
+        }
+        if (trustedProxyHops > 0 && xForwardedFor != null && !xForwardedFor.isBlank()) {
+            String[] parts = xForwardedFor.split(",");
+            int idx = parts.length - trustedProxyHops;
+            if (idx >= 0) {
+                String candidate = parts[idx].trim();
+                if (SAFE_IP_PATTERN.matcher(candidate).matches()) return candidate;
             }
         }
-        InetSocketAddress remote = ex.getRemoteAddress();
-        if (remote == null) return "unknown";
-        InetAddress addr = remote.getAddress();
-        return addr != null ? addr.getHostAddress() : remote.getHostString();
+        return socketIp;
     }
 
     static Set<String> parseAllowedCorsOrigins(String raw) {
@@ -491,6 +638,21 @@ public final class Main {
     private static void noStore(HttpExchange ex) {
         ex.getResponseHeaders().set("Cache-Control", "no-store");
         ex.getResponseHeaders().set("Pragma", "no-cache");
+    }
+
+    /** JSON 본문 엔드포인트는 Content-Type: application/json 만 허용한다 (교차 출처 text/plain "단순 요청" 차단). */
+    static void requireJsonContentType(HttpExchange ex) {
+        String ct = ex.getRequestHeaders().getFirst("Content-Type");
+        if (!isJsonMediaType(ct)) {
+            throw new UnsupportedMediaTypeException("content-type must be application/json");
+        }
+    }
+
+    static boolean isJsonMediaType(String contentType) {
+        if (contentType == null) return false;
+        int semi = contentType.indexOf(';');
+        String media = (semi >= 0 ? contentType.substring(0, semi) : contentType).trim().toLowerCase(Locale.ROOT);
+        return media.equals("application/json");
     }
 
     private static void checkContentLength(HttpExchange ex, int maxBytes) {
@@ -711,6 +873,18 @@ public final class Main {
     // --------------------------------------------------------------- static
 
     private void staticFile(HttpExchange ex) throws IOException {
+        if (!inflight.tryAcquire()) {
+            overloaded(ex);
+            return;
+        }
+        try {
+            staticFileInner(ex);
+        } finally {
+            inflight.release();
+        }
+    }
+
+    private void staticFileInner(HttpExchange ex) throws IOException {
         try {
             addSecurityHeaders(ex);
             String method = ex.getRequestMethod();
@@ -772,9 +946,26 @@ public final class Main {
         }
     }
 
+    private static int parseNonNegativeIntEnv(String key, int fallback) {
+        String raw = System.getenv(key);
+        if (raw == null || raw.isBlank()) return fallback;
+        try {
+            int parsed = Integer.parseInt(raw.trim());
+            return parsed >= 0 ? parsed : fallback;
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
+    }
+
     private static String env(String k, String d) {
         String v = System.getenv(k);
         return v == null || v.isBlank() ? d : v;
+    }
+
+    static final class UnsupportedMediaTypeException extends RuntimeException {
+        UnsupportedMediaTypeException(String message) {
+            super(message);
+        }
     }
 
     static final class PayloadTooLargeException extends RuntimeException {

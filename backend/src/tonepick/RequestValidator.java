@@ -14,7 +14,6 @@ import java.util.regex.Pattern;
  * POST /api/requests 입력 화이트리스트 검증·제어문자 정리 및 공개 응답 PII 제거 유틸리티.
  */
 final class RequestValidator {
-    static final int MAX_ID_LEN = 80;
     static final int MAX_BRAND_LEN = 80;
     static final int MAX_MODEL_LEN = 160;
     static final int MAX_SHORT_FIELD_LEN = 80;
@@ -23,7 +22,6 @@ final class RequestValidator {
     static final int MAX_NOTES_LEN = 1000;
     static final int MAX_EMAIL_LEN = 254;
 
-    private static final Pattern SAFE_ID_PATTERN = Pattern.compile("^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$");
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
             "^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$");
 
@@ -43,7 +41,8 @@ final class RequestValidator {
             throw new IllegalArgumentException("request body must be a JSON object");
         }
 
-        String id = validateId(raw.get("id"));
+        // 클라이언트가 보낸 id 는 무시한다 (충돌·PATCH 모호성 방지). 서버가 고유 id 를 생성한다.
+        String id = generateId();
         String brand = requireCleanText(raw, "brand", MAX_BRAND_LEN);
         String model = requireCleanText(raw, "model", MAX_MODEL_LEN);
 
@@ -144,15 +143,9 @@ final class RequestValidator {
         return sb.substring(0, end);
     }
 
-    private static String validateId(Object value) {
-        if (!(value instanceof String s)) {
-            throw new IllegalArgumentException("invalid field: id");
-        }
-        String trimmed = s.trim();
-        if (trimmed.isEmpty() || trimmed.length() > MAX_ID_LEN || !SAFE_ID_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException("invalid field: id");
-        }
-        return trimmed;
+    /** 서버 생성 요청 id: "req-" + 무작위 UUID(하이픈 제거 32자) — 충돌 확률 무시 가능, 시드 id(req-demo-1)와 겹치지 않는다. */
+    static String generateId() {
+        return "req-" + java.util.UUID.randomUUID().toString().replace("-", "");
     }
 
     private static String requireCleanText(Map<String, Object> m, String key, int maxLen) {

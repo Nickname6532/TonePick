@@ -62,7 +62,7 @@ public final class ApiSecurityTest {
         try (TestServer srv = TestServer.start("", "", false, null)) {
             HttpResponse<String> getReqs = srv.get("/api/requests", null);
             assertEquals(403, getReqs.statusCode(), "empty TONEPICK_ADMIN_TOKEN -> GET /api/requests 403");
-            assertTrue(!getReqs.body().contains("user@tonepick.kr"), "403 body must not leak email PII");
+            assertTrue(!getReqs.body().contains("demo@example.com"), "403 body must not leak email PII");
 
             HttpResponse<String> getReqsEmptyHdr = srv.get("/api/requests", Map.of("X-Admin-Token", ""));
             assertEquals(403, getReqsEmptyHdr.statusCode(), "empty header cannot bypass empty token");
@@ -119,7 +119,7 @@ public final class ApiSecurityTest {
             // Unauthenticated GET /api/requests -> 403 and no email leak
             HttpResponse<String> unauth = srv.get("/api/requests", null);
             assertEquals(403, unauth.statusCode(), "unauth GET /api/requests denied (403)");
-            assertTrue(!unauth.body().contains("user@tonepick.kr"), "unauth GET /api/requests contains no email");
+            assertTrue(!unauth.body().contains("demo@example.com"), "unauth GET /api/requests contains no email");
             assertTrue(!unauth.body().contains("requesterEmail"), "unauth GET /api/requests contains no requesterEmail key");
 
             // Public POST /api/requests response contains no email/contact PII
@@ -161,10 +161,12 @@ public final class ApiSecurityTest {
     private static void testPostRequestsValidationAndControlCharSanitization() throws Exception {
         String secret = "tp-admin-validate-token-9911";
         try (TestServer srv = TestServer.start(secret, "", false, new RateLimiter(50, Duration.ofMinutes(1)))) {
-            // Invalid ID (path traversal / newline / space) -> 400
-            assertEquals(400, srv.post("/api/requests",
-                    "{\"id\":\"../evil\",\"brand\":\"Fender\",\"model\":\"Strat\"}", null).statusCode(),
-                    "path traversal id rejected 400");
+            // 클라이언트 제공 id(경로 순회 등)는 무시되고 서버가 id 를 생성한다
+            HttpResponse<String> evilId = srv.post("/api/requests",
+                    "{\"id\":\"../evil\",\"brand\":\"Fender\",\"model\":\"Strat\"}", null);
+            assertEquals(201, evilId.statusCode(), "client-supplied id ignored (201)");
+            assertTrue(!evilId.body().contains("evil") && evilId.body().contains("\"id\":\"req-"),
+                    "server-generated id replaces client id");
             // Invalid officialUrl scheme -> 400
             assertEquals(400, srv.post("/api/requests",
                     "{\"id\":\"req-bad-url\",\"brand\":\"Fender\",\"model\":\"Strat\",\"officialUrl\":\"javascript:alert(1)\"}",
@@ -231,21 +233,21 @@ public final class ApiSecurityTest {
                     "429 includes positive numeric Retry-After header");
         }
 
-        // 2. trustProxy=true: distinct X-Forwarded-For client IPs get independent quotas
+        // 2. TRUSTED_PROXY_HOPS=1 (trustProxy=true): XFF 오른쪽 1번째 값으로 클라이언트 구분, 왼쪽 위조 값은 무시
         try (TestServer srv = TestServer.start("tp-admin-rl-proxy-1234", "", true,
                 new RateLimiter(2, Duration.ofMinutes(1)))) {
             assertEquals(201, srv.post("/api/requests",
                     "{\"id\":\"req-p-1\",\"brand\":\"PRS\",\"model\":\"Custom 24\"}",
-                    Map.of("X-Forwarded-For", "203.0.113.10, 10.0.0.1")).statusCode(), "client A #1");
+                    Map.of("X-Forwarded-For", "6.6.6.1, 203.0.113.10")).statusCode(), "client A #1");
             assertEquals(201, srv.post("/api/requests",
                     "{\"id\":\"req-p-2\",\"brand\":\"PRS\",\"model\":\"Silver Sky\"}",
-                    Map.of("X-Forwarded-For", "203.0.113.10, 10.0.0.1")).statusCode(), "client A #2");
+                    Map.of("X-Forwarded-For", "6.6.6.2, 203.0.113.10")).statusCode(), "client A #2 (spoofed leftmost value ignored)");
             assertEquals(429, srv.post("/api/requests",
                     "{\"id\":\"req-p-3\",\"brand\":\"PRS\",\"model\":\"McCarty\"}",
-                    Map.of("X-Forwarded-For", "203.0.113.10, 10.0.0.1")).statusCode(), "client A #3 -> 429");
+                    Map.of("X-Forwarded-For", "6.6.6.3, 203.0.113.10")).statusCode(), "client A #3 -> 429");
             assertEquals(201, srv.post("/api/requests",
                     "{\"id\":\"req-p-4\",\"brand\":\"PRS\",\"model\":\"SE CE 24\"}",
-                    Map.of("X-Forwarded-For", "198.51.100.20")).statusCode(), "client B #1 still allowed (201)");
+                    Map.of("X-Forwarded-For", "6.6.6.4, 198.51.100.20")).statusCode(), "client B #1 still allowed (201)");
         }
         System.out.println("[PASS] POST /api/requests sliding-window rate limit (429 + Retry-After) & X-Forwarded-For trust gate");
     }
@@ -351,7 +353,7 @@ public final class ApiSecurityTest {
             Files.writeString(dataDir.resolve("manufacturers.json"),
                     "[{\"id\":\"Fender\",\"nameEn\":\"Fender\",\"nameKo\":\"펜더\"}]", StandardCharsets.UTF_8);
             Files.writeString(dataDir.resolve("requests.jsonl"),
-                    "{\"id\":\"req-demo-1\",\"requesterEmail\":\"user@tonepick.kr\",\"brand\":\"Suhr\",\"model\":\"Classic S\",\"status\":\"pending\",\"createdAt\":\"2026-11-27\"}\n",
+                    "{\"id\":\"req-demo-1\",\"requesterEmail\":\"demo@example.com\",\"brand\":\"Suhr\",\"model\":\"Classic S\",\"status\":\"pending\",\"createdAt\":\"2026-11-27\"}\n",
                     StandardCharsets.UTF_8);
 
             Store store = new Store(dataDir);
@@ -362,7 +364,8 @@ public final class ApiSecurityTest {
                     new PasswordHasher(19456, 2, 1, null), new PiiCipher(cryptoConfig));
 
             Main.ServerConfig cfg = new Main.ServerConfig(
-                    0, store, db, auth, feDir, corsOrigin, adminToken, false, trustProxy, rateLimiter
+                    0, store, db, auth, feDir, corsOrigin, adminToken, false, trustProxy, rateLimiter,
+                    new Main.NetConfig(trustProxy ? 1 : 0, false, 10, 30, 48, 64)
             );
             HttpServer server = Main.startServer(cfg);
             return new TestServer(tempDir, store, server);
@@ -399,7 +402,7 @@ public final class ApiSecurityTest {
 
         @Override
         public void close() throws IOException {
-            server.stop(0);
+            Main.stopServer(server);
             try (var walk = Files.walk(tempDir)) {
                 walk.sorted(Comparator.reverseOrder()).forEach(p -> {
                     try {
