@@ -58,7 +58,7 @@
   <div class="tp-scroll-progress" aria-hidden="true"></div>
 
   <!-- Hidden SVG Color-Matrix Filters for Real Official Image Blueprint Tinting (CORS-Safe) -->
-  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
+  <svg width="0" height="0" class="tp-svg-defs" aria-hidden="true" focusable="false">
     <defs>
       <filter id="tpTintBlue" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="
@@ -98,20 +98,20 @@
         <button type="button" class="tp-nav-btn" data-view="explore">기타 탐색</button>
         <button type="button" class="tp-nav-btn" data-view="compare">
           <span>도면 비교</span>
-          <span id="navCompareBadge" class="tp-pill tp-pill-blue tp-tabular" style="padding:2px 8px;font-size:12px;">2</span>
+          <span id="navCompareBadge" class="tp-pill tp-pill-blue tp-tabular tp-pill-compact">2</span>
         </button>
         <button type="button" class="tp-nav-btn" data-view="used">중고매물</button>
         <button type="button" class="tp-nav-btn" data-view="mypage">마이페이지</button>
         <button type="button" class="tp-nav-btn tp-hidden" id="navAdminBtn" data-view="admin">
           <span>어드민</span>
-          <span id="navAdminBadge" class="tp-pill tp-pill-red tp-tabular" style="padding:2px 8px;font-size:12px;">0</span>
+          <span id="navAdminBadge" class="tp-pill tp-pill-red tp-tabular tp-pill-compact">0</span>
         </button>
       </nav>
 
       <!-- Auth & Quick Actions -->
       <div class="tp-header-actions">
         <div class="tp-lang">
-          <button id="langToggleBtn" type="button" class="tp-btn tp-btn-gray" data-no-i18n style="padding:10px 12px;font-size:13px;" aria-label="EN — 영어로 빠르게 전환">EN</button>
+          <button id="langToggleBtn" type="button" class="tp-btn tp-btn-gray tp-btn-lang-toggle" data-no-i18n aria-label="EN — 영어로 빠르게 전환">EN</button>
           <label for="langSelect" class="tp-sr-only">언어 선택</label>
           <select id="langSelect" class="tp-select" data-no-i18n></select>
         </div>
@@ -132,7 +132,7 @@
   </header>
 
   <!-- Main Content -->
-  <main id="mainContent" class="tp-container" tabindex="-1" style="padding-block-start:22px;padding-block-end:64px;">
+  <main id="mainContent" class="tp-container tp-main" tabindex="-1">
 
     <!-- ======================== VIEW 0: TASTE QUIZ (첫 페이지) ======================== -->
     <section id="view-quiz" aria-labelledby="quizHeading">
@@ -152,11 +152,11 @@
       <!-- Workspace Header + Personalized Recommendation Control -->
       <div class="tp-card tp-hero-card">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div style="max-inline-size:660px;">
-            <h1 id="exploreHeading" tabindex="-1" style="font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-0.02em;margin:0 0 8px 0;line-height:1.25;">
+          <div class="tp-hero-copy">
+            <h1 id="exploreHeading" tabindex="-1" class="tp-page-title">
               내 취향에 딱 맞는 일렉기타, 스펙부터 도면까지 한눈에
             </h1>
-            <p id="exploreLead" style="font-size:14.5px;color:var(--color-on-surface-variant);margin:0 0 10px 0;">
+            <p id="exploreLead" class="tp-lead tp-lead-gap">
               바디쉐입·목재·픽업·스케일·킬스위치까지 원하는 조건을 고르고, 평점·리뷰 요약과 공식 홈페이지로 바로 이동하세요.
             </p>
             <div class="tp-type-switch" role="group" aria-label="기타 종류 선택"></div>
@@ -167,11 +167,11 @@
           </div>
 
           <!-- Personalized Algorithm Toggle Box -->
-          <div class="tp-well" style="min-inline-size:min(100%, 272px);">
+          <div class="tp-well tp-algo-box">
             <div class="flex items-center justify-between gap-3">
               <div>
-                <div style="font-size:14px;font-weight:600;color:var(--color-on-surface);">맞춤 추천 알고리즘</div>
-                <div id="algoStatusText" style="font-size:13px;color:var(--color-on-surface-muted);margin-block-start:2px;">
+                <div class="tp-sub-title">맞춤 추천 알고리즘</div>
+                <div id="algoStatusText" class="tp-meta-text tp-mt-xs">
                   취향 설정 후 상위 노출
                 </div>
               </div>
@@ -182,7 +182,7 @@
               </button>
             </div>
             <div class="mt-3">
-              <button id="openOnboardingBtn" type="button" class="tp-btn tp-btn-soft" style="inline-size:100%;">
+              <button id="openOnboardingBtn" type="button" class="tp-btn tp-btn-soft tp-w-full">
                 내 취향 추천 설정하기
               </button>
             </div>
@@ -194,7 +194,7 @@
       <section id="mfrCoveragePanel" class="tp-card tp-mfr-coverage" aria-labelledby="mfrCoverageHeading">
         <div class="tp-mfr-header">
           <div>
-            <h2 id="mfrCoverageHeading" style="font-size:17px;font-weight:700;margin:0 0 6px 0;">
+            <h2 id="mfrCoverageHeading" class="tp-card-title">
               제조사별 카탈로그 현황
             </h2>
             <div class="tp-mfr-metrics" aria-live="polite">
@@ -222,7 +222,7 @@
         <!-- Expandable Full Manufacturer Directory Drawer -->
         <div id="mfrDirectoryDrawer" class="tp-mfr-directory tp-hidden">
           <div class="tp-mfr-dir-controls">
-            <div style="flex:1;min-inline-size:min(100%, 240px);">
+            <div class="tp-mfr-search-wrap">
               <label for="mfrDirSearch" class="tp-sr-only">제조사 이름으로 검색</label>
               <input id="mfrDirSearch" type="search" class="tp-input" placeholder="제조사 이름 검색 (예: Fender, 펜더, Cort, 콜트)" />
             </div>
@@ -236,16 +236,16 @@
       </section>
 
       <!-- Search & Filter Panel -->
-      <div class="tp-card" style="padding:clamp(16px,2.5vw,22px);margin-block-end:18px;">
+      <div class="tp-card tp-panel tp-panel-gap">
         <!-- Top Search & Sort Row -->
         <div class="flex flex-col sm:flex-row gap-3 mb-4">
-          <div style="flex:1;position:relative;">
+          <div class="tp-flex-1">
             <label for="searchInput" class="tp-sr-only">기타 검색</label>
             <input id="searchInput" type="search" class="tp-input" placeholder="브랜드, 모델명, 톤 느낌, 픽업으로 검색 (예: Fender, 24프렛, 킬스위치, 메탈)" title="한영 자판 변환 검색 지원 (예: rkxk = 기타)" />
           </div>
           <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             <label for="sortSelect" class="tp-sr-only">정렬 기준</label>
-            <select id="sortSelect" class="tp-select" style="inline-size:auto;min-inline-size:164px;" aria-label="정렬 기준">
+            <select id="sortSelect" class="tp-select tp-sort-select" aria-label="정렬 기준">
               <option value="recommend">정렬: 추천/인기순</option>
               <option value="ratingDesc">평점 높은순</option>
               <option value="priceAsc">가격 낮은순</option>
@@ -298,8 +298,8 @@
         </div>
 
         <!-- Advanced 15+ Spec Filters Drawer -->
-        <div id="advancedFiltersBox" class="tp-hidden" style="margin-block-start:16px;padding-block-start:16px;border-block-start:1px solid var(--color-outline-variant);">
-          <div style="font-size:13.5px;font-weight:600;color:var(--color-on-primary-container);margin-block-end:12px;">
+        <div id="advancedFiltersBox" class="tp-hidden tp-adv-filters">
+          <div class="tp-sub-title tp-text-primary-ink tp-mb-md">
             세부 스펙 필터 — 목재 · 스케일 · 헤드 · 노브 · 특수 기능
           </div>
           <div class="tp-grid-filters">
@@ -381,12 +381,12 @@
       <!-- Result Header & Quick Compare Bar -->
       <div id="exploreResultsHeader" class="tp-results-header flex flex-wrap items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 id="exploreResultsHeading" tabindex="-1" style="font-size:17px;font-weight:700;margin:0;">전체 기타</h2>
+          <h2 id="exploreResultsHeading" tabindex="-1" class="tp-card-title tp-m-0">전체 기타</h2>
           <span id="resultCountBadge" class="tp-pill tp-pill-blue tp-tabular">0대</span>
-          <span id="catalogStats" class="tp-tabular" style="font-size:13px;color:var(--color-on-surface-muted);font-weight:600;"></span>
+          <span id="catalogStats" class="tp-tabular tp-meta-text tp-fw-600"></span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="compareBarLabel" style="font-size:13.5px;color:var(--color-on-surface-variant);font-weight:600;"></span>
+          <span id="compareBarLabel" class="tp-meta-text-body tp-fw-600"></span>
           <button id="goCompareBtn" type="button" class="tp-btn tp-btn-primary">
             도면 캔버스 비교하기
           </button>
@@ -404,9 +404,9 @@
       </nav>
 
       <!-- Empty State -->
-      <div id="emptyStateBox" class="tp-card tp-hidden" style="padding:48px 20px;text-align:center;">
-        <div style="font-size:17px;font-weight:700;margin-block-end:6px;">조건에 딱 맞는 기타가 아직 없어요</div>
-        <p style="font-size:14px;color:var(--color-on-surface-variant);margin:0 0 18px 0;">
+      <div id="emptyStateBox" class="tp-card tp-hidden tp-empty-card">
+        <div class="tp-card-title">조건에 딱 맞는 기타가 아직 없어요</div>
+        <p class="tp-lead tp-lead-gap-lg">
           필터를 조금 완화하거나, 찾으시는 모델을 직접 추가 요청해 주세요.
         </p>
         <div class="flex justify-center gap-2 flex-wrap">
@@ -418,13 +418,13 @@
 
     <!-- ======================== VIEW 2: BLUEPRINT COMPARE ======================== -->
     <section id="view-compare" class="tp-hidden" aria-labelledby="compareHeading">
-      <div class="tp-card" style="padding:clamp(18px,3vw,26px);margin-block-end:18px;">
+      <div class="tp-card tp-panel tp-panel-gap">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
-            <h2 id="compareHeading" tabindex="-1" style="font-size:clamp(20px,2.8vw,24px);font-weight:700;margin:0 0 6px 0;letter-spacing:-0.015em;">
+            <h2 id="compareHeading" tabindex="-1" class="tp-section-title">
               한 캔버스에서 두 기타의 사이즈·기능 한눈에 비교
             </h2>
-            <p style="font-size:14px;color:var(--color-on-surface-variant);margin:0;">
+            <p class="tp-lead">
               기타 A(블루)와 기타 B(코랄)의 전장·바디폭·스케일·프렛·픽업·특수 기능을 실측 비율로 겹쳐서 확인하세요.
             </p>
           </div>
@@ -435,19 +435,19 @@
 
         <!-- Selectors for Guitar A & Guitar B -->
         <div class="tp-grid-2 mb-4">
-          <div style="background:var(--color-primary-container);border:1.5px solid rgba(37,99,235,0.28);border-radius:16px;padding:12px 14px;">
-            <label for="compareSelectA" class="flex items-center gap-2 mb-1.5" style="font-size:13px;font-weight:600;color:var(--color-on-primary-container);">
-              <span style="inline-size:12px;block-size:12px;border-radius:50%;background:#2563EB;display:inline-block;" aria-hidden="true"></span>
+          <div class="tp-compare-slot-a">
+            <label for="compareSelectA" class="flex items-center gap-2 mb-1.5 tp-compare-label tp-text-primary-ink">
+              <span class="tp-compare-dot tp-compare-dot-a" aria-hidden="true"></span>
               <span>기타 A (Blue Blueprint)</span>
             </label>
-            <select id="compareSelectA" class="tp-select" style="background-color:#fff;"></select>
+            <select id="compareSelectA" class="tp-select tp-select-surface"></select>
           </div>
-          <div style="background:var(--color-error-container);border:1.5px solid rgba(220,38,38,0.28);border-radius:16px;padding:12px 14px;">
-            <label for="compareSelectB" class="flex items-center gap-2 mb-1.5" style="font-size:13px;font-weight:600;color:var(--color-on-error-container);">
-              <span style="inline-size:12px;block-size:12px;border-radius:50%;background:#DC2626;display:inline-block;" aria-hidden="true"></span>
+          <div class="tp-compare-slot-b">
+            <label for="compareSelectB" class="flex items-center gap-2 mb-1.5 tp-compare-label tp-text-danger-ink">
+              <span class="tp-compare-dot tp-compare-dot-b" aria-hidden="true"></span>
               <span>기타 B (Coral Blueprint)</span>
             </label>
-            <select id="compareSelectB" class="tp-select" style="background-color:#fff;"></select>
+            <select id="compareSelectB" class="tp-select tp-select-surface"></select>
           </div>
         </div>
 
@@ -457,14 +457,14 @@
             <button id="modeOverlayBtn" type="button" class="tp-btn tp-btn-primary">겹쳐서 비교 (오버레이)</button>
             <button id="modeSideBtn" type="button" class="tp-btn tp-btn-gray">나란히 비교</button>
             <label for="alignModeSelect" class="tp-sr-only">정렬 기준선</label>
-            <select id="alignModeSelect" class="tp-select" style="inline-size:auto;" aria-label="정렬 기준선">
+            <select id="alignModeSelect" class="tp-select tp-w-auto" aria-label="정렬 기준선">
               <option value="bridge">정렬: 브릿지 기준선</option>
               <option value="nut">정렬: 너트(헤드) 기준선</option>
               <option value="center">정렬: 바디 중심</option>
             </select>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <label for="opacitySlider" class="flex items-center gap-2" style="font-size:13px;font-weight:700;color:var(--color-on-surface-variant);min-block-size:48px;">
+            <label for="opacitySlider" class="flex items-center gap-2 tp-opacity-label">
               <span>B 투명도</span>
               <input id="opacitySlider" type="range" min="25" max="100" value="88" class="tp-range" />
             </label>
@@ -476,7 +476,7 @@
         </div>
 
         <!-- Optional Real CAD/Blueprint Upload Row -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3" style="font-size:13px;color:var(--color-on-surface-variant);">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 tp-meta-text-body">
           <span>실제 공식 제품 사진(또는 직접 업로드한 실측 도면)을 전장(mm)·바디폭(mm) 비율로 비교합니다. 임의 생성 그림은 사용하지 않습니다.</span>
           <div class="flex items-center gap-2 flex-wrap">
             <label for="uploadBlueprintA" class="tp-btn tp-btn-soft cursor-pointer">
@@ -502,9 +502,9 @@
       </div>
 
       <!-- Full 20-Spec Comparison Matrix -->
-      <div class="tp-card" style="padding:clamp(16px,2.5vw,24px);">
+      <div class="tp-card tp-panel">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 style="font-size:17px;font-weight:700;margin:0;">20개 전체 스펙 상세 비교</h3>
+          <h3 class="tp-card-title tp-m-0">20개 전체 스펙 상세 비교</h3>
           <label for="onlyDiffCheck" class="tp-check-label">
             <input id="onlyDiffCheck" type="checkbox" />
             <span>차이점만 보기</span>
@@ -516,8 +516,8 @@
             <thead>
               <tr>
                 <th scope="col">스펙 항목</th>
-                <th scope="col" id="thGuitarA" style="color:var(--color-on-primary-container);">기타 A</th>
-                <th scope="col" id="thGuitarB" style="color:var(--color-on-error-container);">기타 B</th>
+                <th scope="col" id="thGuitarA" class="tp-text-primary-ink">기타 A</th>
+                <th scope="col" id="thGuitarB" class="tp-text-danger-ink">기타 B</th>
               </tr>
             </thead>
             <tbody id="compareTableBody"></tbody>
@@ -528,16 +528,16 @@
 
     <!-- ======================== VIEW 3: MYPAGE ======================== -->
     <section id="view-mypage" class="tp-hidden" aria-labelledby="myUserName">
-      <div class="tp-card" style="padding:clamp(18px,3vw,26px);margin-block-end:18px;">
+      <div class="tp-card tp-panel tp-panel-gap">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <div id="myAvatar" aria-hidden="true" style="inline-size:52px;block-size:52px;border-radius:18px;background:var(--color-primary-container);color:var(--color-on-primary-container);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex-shrink:0;">G</div>
+            <div id="myAvatar" aria-hidden="true" class="tp-avatar">G</div>
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h2 id="myUserName" tabindex="-1" style="font-size:20px;font-weight:700;margin:0;">로그인이 필요합니다</h2>
+                <h2 id="myUserName" tabindex="-1" class="tp-modal-title tp-m-0">로그인이 필요합니다</h2>
                 <span id="myRoleBadge" class="tp-pill">게스트</span>
               </div>
-              <div id="myUserEmail" style="font-size:13.5px;color:var(--color-on-surface-muted);margin-block-start:2px;">
+              <div id="myUserEmail" class="tp-meta-text tp-mt-xs">
                 로그인하면 즐겨찾기·취향 추천·기타 요청 내역이 저장됩니다.
               </div>
             </div>
@@ -549,7 +549,7 @@
         </div>
 
         <!-- Saved Taste Summary -->
-        <div id="myPrefSummary" class="tp-well mt-4" style="font-size:13.5px;color:var(--color-on-surface-variant);"></div>
+        <div id="myPrefSummary" class="tp-well mt-4 tp-meta-text-body"></div>
       </div>
 
       <!-- MyPage Accessible Sub-tabs -->
@@ -567,28 +567,28 @@
 
     <!-- ======================== VIEW 4: USED LISTINGS ONLY ======================== -->
     <section id="view-used" class="tp-hidden" aria-labelledby="usedHeading">
-      <div class="tp-card" style="padding:clamp(18px,3vw,26px);margin-block-end:18px;">
+      <div class="tp-card tp-panel tp-panel-gap">
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="tp-pill tp-badge-status-used">중고매물 전용</span>
           <span id="usedCountBadge" class="tp-pill tp-pill-blue tp-tabular">0대</span>
         </div>
-        <h2 id="usedHeading" tabindex="-1" style="font-size:clamp(20px,3vw,26px);font-weight:700;margin:0 0 6px 0;letter-spacing:-0.015em;">중고매물만 모아보기</h2>
-        <div class="tp-type-switch" role="group" aria-label="기타 종류 선택" style="margin-block-end:12px;"></div>
-        <p style="font-size:14px;color:var(--color-on-surface-variant);margin:0 0 14px 0;">
+        <h2 id="usedHeading" tabindex="-1" class="tp-section-title">중고매물만 모아보기</h2>
+        <div class="tp-type-switch" role="group" aria-label="기타 종류 선택"></div>
+        <p class="tp-lead tp-lead-gap-lg">
           이 화면에는 중고매물로 확인된 기타만 표시되며 신품 판매 모델은 나오지 않습니다. 실시간 매물과 시세는 카드의 뮬 링크에서 확인하세요.
         </p>
         <label for="usedSearchInput" class="tp-sr-only">중고매물 안에서 브랜드·모델명 검색</label>
         <input id="usedSearchInput" type="search" class="tp-input" placeholder="중고매물 안에서 브랜드·모델명 검색" title="한영 자판 변환 검색 지원 (예: rkxk = 기타)" />
       </div>
       <div id="usedGrid" class="tp-grid-guitars"></div>
-      <div id="usedEmptyBox" class="tp-card tp-hidden" style="padding:44px 20px;text-align:center;">
-        <div style="font-size:17px;font-weight:700;margin-block-end:6px;">등록된 중고매물이 없어요</div>
-        <p style="font-size:14px;color:var(--color-on-surface-variant);margin:0;">중고매물로 확인된 기타가 추가되면 이곳에 표시됩니다. 신품 모델은 표시하지 않습니다.</p>
+      <div id="usedEmptyBox" class="tp-card tp-hidden tp-empty-card">
+        <div class="tp-card-title">등록된 중고매물이 없어요</div>
+        <p class="tp-lead">중고매물로 확인된 기타가 추가되면 이곳에 표시됩니다. 신품 모델은 표시하지 않습니다.</p>
       </div>
 
-      <div id="usedMarketBox" class="tp-card tp-hidden" style="padding:clamp(16px,3vw,24px);margin-block-start:18px;">
-        <h3 style="font-size:17px;font-weight:700;margin:0 0 6px 0;">중고 시세 참고 (공개 검색 집계)</h3>
-        <p id="usedMarketNote" style="font-size:13px;color:var(--color-on-surface-muted);margin:0 0 12px 0;"></p>
+      <div id="usedMarketBox" class="tp-card tp-hidden tp-panel tp-panel-gap-top">
+        <h3 class="tp-card-title">중고 시세 참고 (공개 검색 집계)</h3>
+        <p id="usedMarketNote" class="tp-meta-note"></p>
         <div class="tp-table-wrap">
           <table id="usedMarketTable" class="tp-table"></table>
         </div>
@@ -600,10 +600,10 @@
       <div class="mb-3">
         <button id="detailBackBtn" type="button" class="tp-btn tp-btn-gray">목록으로 돌아가기</button>
       </div>
-      <div class="tp-card" style="padding:clamp(18px,3vw,28px);">
-        <div class="mb-4" style="min-inline-size:0;">
+      <div class="tp-card tp-panel-detail">
+        <div class="mb-4 tp-min-w-0">
           <div id="detailBrandRow" class="flex items-center gap-2 flex-wrap mb-2"></div>
-          <h2 id="detailTitle" tabindex="-1" style="font-size:clamp(21px,3vw,28px);font-weight:700;margin:0;letter-spacing:-0.02em;line-height:1.25;"></h2>
+          <h2 id="detailTitle" tabindex="-1" class="tp-page-title tp-m-0"></h2>
         </div>
         <div id="detailBody"></div>
       </div>
@@ -611,14 +611,14 @@
 
     <!-- ======================== VIEW 6: ADMIN ======================== -->
     <section id="view-admin" class="tp-hidden" aria-labelledby="adminHeading">
-      <div class="tp-card" style="padding:clamp(18px,3vw,26px);margin-block-end:18px;">
+      <div class="tp-card tp-panel tp-panel-gap">
         <div id="adminStaticNotice" class="tp-static-notice tp-hidden" role="status">
           정적 테스트 배포 모드에서는 읽기 전용입니다. 요청 승인 및 등록 기능은 백엔드 서버 실행 시 이용할 수 있습니다.
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 id="adminHeading" tabindex="-1" style="font-size:22px;font-weight:700;margin:0 0 6px 0;">사용자 기타 추가 요청 관리</h2>
-            <p style="font-size:14px;color:var(--color-on-surface-variant);margin:0;">
+            <h2 id="adminHeading" tabindex="-1" class="tp-section-title">사용자 기타 추가 요청 관리</h2>
+            <p class="tp-lead">
               승인 버튼을 누르면 해당 기타가 전체 카탈로그와 도면 비교 캔버스에 즉시 등록됩니다.
             </p>
           </div>
@@ -654,11 +654,11 @@
 
   <!-- ======================== MODAL: REQUEST NEW GUITAR ======================== -->
   <div id="requestModal" class="tp-modal-backdrop tp-hidden" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
-    <div class="tp-modal-panel" style="max-inline-size:560px;padding:24px;">
+    <div class="tp-modal-panel tp-modal-panel-sm">
       <div class="flex items-start justify-between gap-2 mb-3">
         <div>
-          <h3 id="requestModalTitle" style="font-size:20px;font-weight:700;margin:0 0 6px 0;">원하는 기타 추가 요청하기</h3>
-          <p style="font-size:13.5px;color:var(--color-on-surface-variant);margin:0;">
+          <h3 id="requestModalTitle" class="tp-modal-title">원하는 기타 추가 요청하기</h3>
+          <p class="tp-meta-text-body">
             찾으시는 기타가 없다면 정보를 남겨주세요. 어드민 승인 즉시 카탈로그와 도면 비교에 추가됩니다.
           </p>
         </div>
@@ -743,11 +743,11 @@
 
   <!-- ======================== MODAL: VERIFIED DATA INGESTION ======================== -->
   <div id="ingestModal" class="tp-modal-backdrop tp-hidden" role="dialog" aria-modal="true" aria-labelledby="ingestModalTitle">
-    <div class="tp-modal-panel" style="max-inline-size:740px;padding:clamp(18px,3vw,26px);">
+    <div class="tp-modal-panel tp-modal-panel-md">
       <div class="flex items-start justify-between gap-2 mb-3">
         <div>
-          <h3 id="ingestModalTitle" style="font-size:20px;font-weight:700;margin:0 0 6px 0;">공식 스펙 · 이미지 · 도면 검증 데이터 가져오기</h3>
-          <p style="font-size:13.5px;color:var(--color-on-surface-variant);margin:0;">
+          <h3 id="ingestModalTitle" class="tp-modal-title">공식 스펙 · 이미지 · 도면 검증 데이터 가져오기</h3>
+          <p class="tp-meta-text-body">
             추측이나 임의 생성 없이 공식 홈페이지 URL, 실제 이미지, 물리 실측(mm), 판매 상태가 검증된 데이터만 카탈로그에 등록합니다.
           </p>
         </div>
@@ -760,7 +760,7 @@
 
       <!-- Accessible Tabs inside Ingest Modal -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="tp-tablist" role="tablist" aria-label="검증 데이터 도구" style="margin-block-end:0;border-block-end:none;">
+        <div class="tp-tablist tp-tablist-inline" role="tablist" aria-label="검증 데이터 도구">
           <button id="ingestTabBatch" type="button" role="tab" aria-selected="true" class="tp-tab-btn">JSON / CSV 일괄 검증 등록</button>
           <button id="ingestTabLookup" type="button" role="tab" aria-selected="false" class="tp-tab-btn">공식 출처 원클릭 조회</button>
         </div>
@@ -779,10 +779,10 @@
         </div>
 
         <label for="ingestTextarea" class="tp-sr-only">검증할 JSON 또는 CSV 데이터 입력</label>
-        <textarea id="ingestTextarea" rows="7" class="tp-textarea" style="font-family:var(--font-mono);font-size:12.5px;" placeholder='공식 검증 JSON 배열 또는 CSV를 붙여넣으세요. 필수 검증 항목: brand, model, brandTier, bodyShape, pickupConfig, frets, scaleLength, lengthMm(750~1200), widthMm(250~440), scaleMm(550~762), officialUrl(https://), priceMinKrw, priceMaxKrw, saleStatus(판매중/품절/중고존재)'></textarea>
+        <textarea id="ingestTextarea" rows="7" class="tp-textarea tp-textarea-mono" placeholder='공식 검증 JSON 배열 또는 CSV를 붙여넣으세요. 필수 검증 항목: brand, model, brandTier, bodyShape, pickupConfig, frets, scaleLength, lengthMm(750~1200), widthMm(250~440), scaleMm(550~762), officialUrl(https://), priceMinKrw, priceMaxKrw, saleStatus(판매중/품절/중고존재)'></textarea>
 
         <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-          <div style="font-size:13px;color:var(--color-on-surface-muted);">
+          <div class="tp-meta-text">
             HTTPS 공식 출처 필수 · 도면 실측(mm) 물리 범위 검사 · 중복 ID 자동 방지
           </div>
           <div class="flex gap-2 flex-wrap">
@@ -797,19 +797,19 @@
       <!-- Panel B: Official Source Lookup Connector -->
       <div id="ingestPanelLookup" class="tp-hidden" role="tabpanel" aria-labelledby="ingestTabLookup">
         <div class="tp-well">
-          <div style="font-size:14px;font-weight:600;margin-block-end:10px;">찾고 싶은 기타의 공식 스펙·도면·중고 매물 출처 바로 열기</div>
+          <div class="tp-sub-title tp-mb-md">찾고 싶은 기타의 공식 스펙·도면·중고 매물 출처 바로 열기</div>
           <div class="flex flex-col sm:flex-row gap-2 mb-3">
-            <div style="flex:1;">
+            <div class="tp-flex-1">
               <label for="lookupBrandInput" class="tp-sr-only">브랜드</label>
               <input id="lookupBrandInput" type="text" class="tp-input" placeholder="브랜드 (예: Fender, Dame, Moollon, Kiesel)" />
             </div>
-            <div style="flex:1;">
+            <div class="tp-flex-1">
               <label for="lookupModelInput" class="tp-sr-only">모델명</label>
               <input id="lookupModelInput" type="text" class="tp-input" placeholder="모델명 (예: Jazz Bass, S-Classic, Aries)" />
             </div>
             <button id="generateSourceLinksBtn" type="button" class="tp-btn tp-btn-primary">출처 링크 생성</button>
           </div>
-          <div id="lookupLinksResult" style="font-size:13.5px;color:var(--color-on-surface-variant);">
+          <div id="lookupLinksResult" class="tp-meta-text-body">
             브랜드와 모델명을 입력하면 공식 홈페이지 스펙, 공식 제품 이미지, 실측 도면(Scale/Body mm), 뮬 중고 매물 확인 링크를 생성해 드립니다.
           </div>
         </div>
