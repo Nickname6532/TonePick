@@ -20,10 +20,10 @@
 .tq-stage,
 .ta-card {
   background: var(--color-surface);
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--color-hairline);
   border-radius: 28px;
   padding: var(--tq-pad);
-  box-shadow: 0 12px 40px rgba(47, 79, 28, 0.08);
+  box-shadow: 0 1px 2px rgba(28, 36, 23, 0.04);
 }
 
 /* ---------- Typography ---------- */
@@ -100,7 +100,6 @@
 .tq-cta {
   background: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: 0 6px 16px rgba(63, 107, 43, 0.28);
 }
 .tq-cta:hover { background: var(--color-primary-hover); }
 .tq-cta:active { transform: scale(0.98); }
@@ -151,7 +150,7 @@
   display: block;
   block-size: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-primary), #8A8A3B);
+  background: var(--color-primary);
   inline-size: 100%;
   transform-origin: left center;
   transition: transform 220ms var(--tq-ease);
@@ -378,7 +377,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
-  .tq-stage, .ta-card { border-radius: 24px; box-shadow: 0 8px 24px rgba(47, 79, 28, 0.07); }
+  .tq-stage, .ta-card { border-radius: 24px; box-shadow: 0 1px 2px rgba(28, 36, 23, 0.04); }
   /* 모바일 하단 내비 위에 CTA 고정(엄지 영역) */
   .tq-footer {
     position: sticky;
@@ -422,20 +421,16 @@
   cursor: pointer;
   transition: border-color 160ms var(--tq-ease), transform 160ms var(--tq-ease), box-shadow 160ms var(--tq-ease);
 }
-.tq-type:hover { box-shadow: 0 8px 24px rgba(28, 36, 23, 0.1); }
+.tq-type:hover { border-color: var(--color-hairline-strong); box-shadow: 0 4px 12px rgba(28, 36, 23, 0.06); }
 .tq-type:active { transform: scale(0.985); }
 .tq-type-art { display: block; position: relative; }
 .tq-type-electric .tq-type-art {
-  background:
-    linear-gradient(180deg, transparent 55%, rgba(214, 154, 30, 0.38)),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 14px),
-    linear-gradient(135deg, #1B1F2A, #3A4152);
+  background: var(--type-electric);
+  border-block-end: 4px solid var(--type-electric-glow);
 }
 .tq-type-acoustic .tq-type-art {
-  background:
-    radial-gradient(ellipse at 30% 120%, rgba(255, 236, 205, 0.55), transparent 60%),
-    repeating-linear-gradient(100deg, rgba(90, 52, 18, 0.12) 0 3px, transparent 3px 11px),
-    linear-gradient(135deg, #B27B45, #8A5428);
+  background: var(--type-acoustic);
+  border-block-end: 4px solid var(--type-acoustic-glow);
 }
 .tq-type-body { display: grid; gap: 2px; padding: 12px 52px 14px 16px; }
 .tq-type-label { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-on-surface); }

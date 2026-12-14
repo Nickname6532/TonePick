@@ -1,7 +1,8 @@
 /* =====================================================================
-   TonePick Studio Glass Design System
+   TonePick Studio Workbench Design System
    - 1:1 Synchronized with root DESIGN.md (:root tokens)
-   - Atmospheric Glass depth + Google AI-Era Visual Identity
+   - Solid Surface + Hairline (polished with unslop by Damir Sokolovsky,
+     @heydamir, CC BY 4.0)
    - Complete Offline-Safe Layout Fallback (.tp-* & utility fallbacks)
    - Progressive Enhancement: View Transitions, Scroll-Driven Animations
    - Accessibility: WCAG AA contrast, 48x48px touch targets, :focus-visible
@@ -43,9 +44,9 @@
   --color-background: #F5F5EC;
   --color-on-background: #1C2417;
   --color-surface: #FFFFFF;
-  --color-surface-glass: rgba(255, 255, 255, 0.84);
-  --color-surface-glass-strong: rgba(255, 255, 255, 0.94);
-  --color-surface-header: rgba(255, 255, 255, 0.80);
+  --color-surface-glass: #FFFFFF;
+  --color-surface-glass-strong: #FFFFFF;
+  --color-surface-header: #FFFFFF;
   --color-surface-container-low: #FAFAF4;
   --color-surface-container: #F0EFE4;
   --color-surface-container-high: #E4E2D2;
@@ -56,7 +57,9 @@
 
   --color-outline: #CFCDB9;
   --color-outline-variant: #E4E2D2;
-  --color-glass-border: rgba(255, 255, 255, 0.72);
+  --color-hairline: rgba(28, 36, 23, 0.08);
+  --color-hairline-strong: rgba(28, 36, 23, 0.14);
+  --color-glass-border: rgba(28, 36, 23, 0.08);
 
   --color-blueprint-canvas: #0B1326;
   --color-blueprint-grid: rgba(148, 163, 184, 0.14);
@@ -88,11 +91,11 @@
   --container-max: 1240px;
   --tap-target-min: 48px;
 
-  /* ---- Elevation & Glass Shadow Tokens ---- */
-  --shadow-glass-sm: inset 0 1px 0 var(--color-glass-border), 0 4px 18px rgba(15, 23, 42, 0.04);
-  --shadow-glass: inset 0 1px 0 var(--color-glass-border), 0 4px 20px rgba(15, 23, 42, 0.05);
-  --shadow-glass-hover: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 30px rgba(15, 23, 42, 0.09);
-  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 24px 64px rgba(15, 23, 42, 0.18);
+  /* ---- Elevation & Neutral Shadow Tokens ---- */
+  --shadow-glass-sm: none;
+  --shadow-glass: 0 1px 2px rgba(28, 36, 23, 0.04);
+  --shadow-glass-hover: 0 4px 12px rgba(28, 36, 23, 0.06);
+  --shadow-modal: 0 20px 48px rgba(28, 36, 23, 0.16);
 
   /* ---- Motion Tokens ---- */
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
@@ -155,10 +158,6 @@ body {
   min-block-size: 100dvh;
   overflow-x: clip;
   background-color: var(--color-background);
-  background-image:
-    radial-gradient(ellipse 80% 420px at 12% -60px, rgba(63, 107, 43, 0.085), transparent 68%),
-    radial-gradient(ellipse 70% 380px at 88% -40px, rgba(138, 138, 59, 0.09), transparent 65%);
-  background-repeat: no-repeat;
   color: var(--color-on-surface);
   font-size: 15px;
   line-height: 1.55;
@@ -275,10 +274,10 @@ body {
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: 3px;
+  block-size: 2px;
   z-index: 60;
   pointer-events: none;
-  background: linear-gradient(90deg, #3F6B2B 0%, #8A8A3B 100%);
+  background: var(--color-primary);
   transform-origin: left center;
   transform: scaleX(0);
   opacity: 0;
@@ -385,17 +384,14 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 
 /* =====================================================================
-   Header & Navigation (Atmospheric Glass Sticky Bar)
+   Header & Navigation (Solid Surface + Hairline Sticky Bar)
    ===================================================================== */
 .tp-header {
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: var(--color-surface-header);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border-block-end: 1px solid rgba(203, 213, 225, 0.7);
-  box-shadow: var(--shadow-glass-sm);
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-hairline);
 }
 
 .tp-header-inner {
@@ -431,7 +427,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   inline-size: 38px;
   block-size: 38px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #3F6B2B 0%, #345A23 100%);
+  background: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -440,7 +436,6 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   font-size: 18px;
   letter-spacing: -0.04em;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(63, 107, 43, 0.28);
 }
 
 .tp-brand-title {
@@ -554,53 +549,21 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 
 /* =====================================================================
-   Atmospheric Glass Cards & Surfaces
+   Solid Surface Cards & Hairline Borders
    ===================================================================== */
 .tp-card {
-  background: var(--color-surface-glass);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  background: var(--color-surface);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(203, 213, 225, 0.68);
-  box-shadow: var(--shadow-glass);
-  transition: transform var(--dur-enter) var(--ease-studio),
-              box-shadow var(--dur-enter) var(--ease-studio),
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-enter) var(--ease-studio),
               border-color var(--dur-state) var(--ease-studio);
 }
 
 @media (hover: hover) {
   .tp-card-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-glass-hover);
-    border-color: rgba(63, 107, 43, 0.30);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tp-card-hover:hover {
-    transform: none;
-  }
-}
-
-/* Opaque fallbacks when backdrop-filter is unavailable or reduced transparency is requested */
-@supports not (backdrop-filter: blur(1px)) {
-  .tp-header,
-  .tp-card,
-  .tp-modal-panel,
-  .tp-mobile-nav {
-    background: var(--color-surface);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .tp-header,
-  .tp-card,
-  .tp-modal-panel,
-  .tp-mobile-nav {
-    background: var(--color-surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-color: var(--color-outline);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-hairline-strong);
   }
 }
 
@@ -609,8 +572,8 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   overflow: hidden;
   padding: clamp(18px, 3vw, 28px);
   margin-block-end: 18px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(234, 241, 220, 0.62) 100%);
-  border-color: rgba(63, 107, 43, 0.16);
+  background: var(--color-surface);
+  border-color: var(--color-hairline);
 }
 
 .tp-well {
@@ -660,7 +623,6 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 .tp-btn-primary {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: 0 2px 8px rgba(63, 107, 43, 0.22);
 }
 .tp-btn-primary:hover {
   background-color: var(--color-primary-hover);
@@ -770,7 +732,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
               border-color var(--dur-state) var(--ease-studio);
 }
 .tp-chip-btn:hover {
-  background: #DCE8FF;
+  background: #DCE8C8;
   border-color: var(--color-primary);
 }
 
@@ -1141,7 +1103,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 .tp-mfr-card:hover {
   border-color: var(--color-primary);
-  box-shadow: 0 4px 12px rgba(63, 107, 43, 0.08);
+  box-shadow: 0 2px 6px rgba(28, 36, 23, 0.06);
 }
 .tp-mfr-card[aria-pressed="true"] {
   background: var(--color-primary-container);
@@ -1228,12 +1190,12 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
    Detail Page: Review Summary Card & Accessible Tablist
    ===================================================================== */
 .tp-review-summary {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(234, 241, 220, 0.52) 100%);
-  border: 1.5px solid rgba(63, 107, 43, 0.26);
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline-strong);
   border-radius: var(--radius-xl);
   padding: clamp(16px, 2.5vw, 22px);
   margin-block-end: 18px;
-  box-shadow: var(--shadow-glass);
+  box-shadow: var(--shadow-card);
   container-type: inline-size;
 }
 
@@ -1279,7 +1241,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 a.tp-source-card:hover {
   border-color: var(--color-primary);
-  box-shadow: 0 4px 12px rgba(63, 107, 43, 0.10);
+  box-shadow: 0 2px 6px rgba(28, 36, 23, 0.06);
 }
 
 /* Accessible Tablist (non-color indicator via border-block-end) */
@@ -1348,15 +1310,13 @@ a.tp-source-card:hover {
 }
 
 /* =====================================================================
-   Modal Backdrop & Panel (Level 2 Elevated Glass)
+   Modal Backdrop & Panel (Level 2 Elevated Solid Surface)
    ===================================================================== */
 .tp-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(28, 36, 23, 0.48);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1366,10 +1326,8 @@ a.tp-source-card:hover {
 }
 
 .tp-modal-panel {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(63, 107, 43, 0.18);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
   border-radius: var(--radius-2xl);
   inline-size: 100%;
   max-inline-size: 780px;
@@ -1558,10 +1516,8 @@ a.tp-source-card:hover {
   inset-block-end: 0;
   inset-inline: 0;
   z-index: 45;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-block-start: 1px solid var(--color-outline-variant);
+  background: var(--color-surface);
+  border-block-start: 1px solid var(--color-hairline);
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   gap: 4px;
 }
@@ -1717,7 +1673,6 @@ a.tp-source-card:hover {
   font-weight: 800;
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
 }
 
 .tp-no-blueprint {
@@ -1962,7 +1917,7 @@ img, svg, canvas {
   background-color: var(--color-primary-container);
   border-color: var(--color-primary);
   color: var(--color-on-primary-container);
-  box-shadow: 0 2px 8px rgba(63, 107, 43, 0.12);
+  box-shadow: 0 1px 4px rgba(28, 36, 23, 0.06);
 }
 
 .tp-page-btn[aria-current="page"] {
@@ -1970,7 +1925,6 @@ img, svg, canvas {
   border-color: var(--color-primary);
   color: var(--color-on-primary);
   font-weight: 800;
-  box-shadow: 0 3px 10px rgba(63, 107, 43, 0.28);
   cursor: default;
 }
 
@@ -2099,13 +2053,22 @@ html[data-guitar-type="acoustic"] {
   position: absolute;
   inset-inline: 0;
   inset-block-end: -1px;
-  block-size: 3px;
-  background: linear-gradient(90deg, var(--type-accent) 0%, var(--type-accent-glow) 55%, transparent 100%);
+  block-size: 2px;
+  background: var(--type-accent);
   pointer-events: none;
 }
 .tp-hero-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, var(--type-accent-soft) 100%);
-  border-color: color-mix(in srgb, var(--type-accent) 24%, transparent);
+  background: var(--color-surface);
+  border-color: var(--color-hairline);
+}
+.tp-hero-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 2px;
+  background: var(--type-accent);
+  pointer-events: none;
 }
 .tp-photo-box,
 .tp-photo-box-detail {
@@ -2146,11 +2109,13 @@ html[data-guitar-type="acoustic"] {
   border-radius: 50%;
   flex: none;
 }
-.tp-type-btn-electric .tp-type-dot { background: linear-gradient(135deg, #8A93A6, var(--type-electric) 70%); box-shadow: 0 0 0 2px var(--type-electric-glow); }
-.tp-type-btn-acoustic .tp-type-dot { background: radial-gradient(circle at 50% 50%, #3B2412 0 30%, var(--type-acoustic-glow) 32% 100%); }
+.tp-type-btn-electric .tp-type-dot { background: var(--type-electric); }
+.tp-type-btn-acoustic .tp-type-dot { background: var(--type-acoustic); }
 .tp-type-btn[aria-pressed="true"] { color: #fff; }
 .tp-type-btn-electric[aria-pressed="true"] { background: var(--type-electric); border-color: var(--type-electric); }
+.tp-type-btn-electric[aria-pressed="true"] .tp-type-dot { background: var(--type-electric-glow); }
 .tp-type-btn-acoustic[aria-pressed="true"] { background: var(--type-acoustic); border-color: var(--type-acoustic); }
+.tp-type-btn-acoustic[aria-pressed="true"] .tp-type-dot { background: var(--type-acoustic-soft); }
 .tp-type-btn[aria-pressed="true"]:hover { filter: brightness(1.08); }
 
 /* =====================================================================
