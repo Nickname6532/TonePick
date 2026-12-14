@@ -944,20 +944,20 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 8px 16px;
 }
 
 .tp-mfr-metric {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-container-low);
-  border: 1px solid var(--color-outline-variant);
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--color-on-surface-variant);
+  font-weight: 500;
+  color: var(--color-on-surface-muted);
+  font-variant-numeric: tabular-nums;
 }
 .tp-mfr-metric strong {
   color: var(--color-on-surface);
@@ -1135,14 +1135,163 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 
 /* =====================================================================
-   Guitar Card Rating & Meta Row
+   Guitar Card Quiet Metadata, Rating & Spec Rows
    ===================================================================== */
-.tp-card-price-row {
+.tp-guitar-card {
+  padding: 20px;
+  position: relative;
+}
+
+.tp-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.tp-card-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.tp-card-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.tp-card-brand {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  line-height: 1.35;
+}
+
+.tp-card-match {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-success-container);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.tp-card-meta-sub {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 2px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-on-surface-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.tp-meta-sep {
+  color: var(--color-outline);
+  user-select: none;
+}
+
+.tp-card-model-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+  color: var(--color-on-surface);
+}
+
+.tp-card-meta-line {
+  font-size: 13px;
+  color: var(--color-on-surface-muted);
+  font-variant-numeric: tabular-nums;
+  margin-block-end: 8px;
+}
+
+.tp-card-specs-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin-block-end: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-on-surface-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.tp-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block-start: 12px;
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--color-hairline);
+}
+
+.tp-card-action-main {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.tp-card-action-sec {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.tp-photo-status-overlay {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tp-photo-spec-bar {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-start: 8px;
+  z-index: 4;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-inline-size: calc(100% - 16px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-hairline);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.tp-status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tp-card-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 6px 10px;
+  gap: 4px 12px;
   margin-block-end: 4px;
 }
 
@@ -1157,11 +1306,10 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
-  border-radius: var(--radius-full);
-  background: var(--color-warning-container);
-  color: var(--color-on-warning-container);
-  border: 1px solid rgba(180, 83, 9, 0.22);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-surface-muted);
   font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1169,7 +1317,7 @@ html[data-boot-view="mypage"] #view-mypage { display: block !important; }
 }
 
 .tp-rating-star {
-  color: #D97706;
+  color: #B45309;
   font-style: normal;
 }
 

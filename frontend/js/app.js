@@ -303,29 +303,29 @@
     const cnt = (rs && rs.reviewCount > 0) ? rs.reviewCount : totalCommunityReviewCount(g);
     if (avg !== null) {
       const ratingText = avg.toFixed(1);
-      const countPart = cnt > 0 ? ` · 리뷰 ${cnt}건` : '';
-      return `<span class="tp-rating-badge"><span class="tp-sr-only">평점 </span><span class="tp-rating-star" aria-hidden="true">★</span><span>${ratingText}</span>${countPart ? `<span style="font-weight:700;">${escapeHtml(countPart)}</span>` : ''}</span>`;
+      const countPart = cnt > 0 ? `리뷰 ${cnt}건` : '';
+      return `<span class="tp-rating-badge tp-tabular"><span class="tp-sr-only">평점 </span><span class="tp-rating-star" aria-hidden="true">★</span><span>${ratingText}</span>${countPart ? `<span class="tp-meta-sep" aria-hidden="true">·</span><span>${escapeHtml(countPart)}</span>` : ''}</span>`;
     }
     if (cnt > 0) {
-      return `<span class="tp-pill tp-pill-amber tp-tabular" style="font-size:12px;">리뷰 ${cnt}건</span>`;
+      return `<span class="tp-rating-badge tp-tabular">리뷰 ${cnt}건</span>`;
     }
     return '';
   }
 
   function renderSaleStatusBadge(g) {
     if (g.saleStatus === '품절') {
-      return '<span class="tp-pill tp-badge-status-soldout" style="font-size:11.5px;">품절</span>';
+      return '<span class="tp-status-tag tp-badge-status-soldout">품절</span>';
     }
     if (g.saleStatus === '중고존재') {
-      return '<span class="tp-pill tp-badge-status-used" style="font-size:11.5px;">중고존재</span>';
+      return '<span class="tp-status-tag tp-badge-status-used">중고존재</span>';
     }
     if (g.saleStatus === '단종') {
-      return '<span class="tp-pill tp-badge-status-soldout" style="font-size:11.5px;">단종</span>';
+      return '<span class="tp-status-tag tp-badge-status-soldout">단종</span>';
     }
     if (g.dataStatus === 'catalog' || g.saleStatus === MISSING || g.saleStatus === '확인전') {
-      return '<span class="tp-pill" style="font-size:11.5px;">검증 전</span>';
+      return '<span class="tp-status-tag" style="background:var(--color-surface-container);color:var(--color-on-surface-variant);">검증 전</span>';
     }
-    return '<span class="tp-pill tp-badge-status-new" style="font-size:11.5px;">판매중</span>';
+    return '<span class="tp-status-tag tp-badge-status-new">판매중</span>';
   }
 
   function buildHonestNoPhotoBox(g) {
@@ -372,13 +372,12 @@
     const partsBadge = g.partsReplaced
       ? `<span class="tp-badge-parts-replaced" title="${escapeHtml(g.partsReplacedNote || '중고 부품 교체 매물')}">부품교체</span>`
       : '';
-    const topLeftStatus = `<div style="position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:5;display:flex;gap:4px;flex-wrap:wrap;">${renderSaleStatusBadge(g)}${g.killswitch === '있음' ? '<span class="tp-pill tp-pill-red" style="font-size:11px;">킬스위치</span>' : ''}</div>`;
-    const bottomLeftSpecs = isDetail ? '' : `
-      <div style="position:absolute;inset-block-end:8px;inset-inline-start:8px;z-index:4;display:flex;gap:4px;flex-wrap:wrap;max-inline-size:74%;">
-        ${(GT && GT.typeOf(g) === 'acoustic' ? [g.bodyShape, SUBTYPE_LABELS[GT.subtypeOf(g)], g.scaleLength] : [g.bodyShape, g.pickupConfig, g.frets])
-          .filter((v) => v && v !== MISSING)
-          .map((v) => `<span class="tp-pill" style="background:rgba(255,255,255,0.94);font-size:11px;border:1px solid var(--color-outline-variant);">${escapeHtml(v)}</span>`)
-          .join('')}
+    const topLeftStatus = `<div class="tp-photo-status-overlay">${renderSaleStatusBadge(g)}${g.killswitch === '있음' ? '<span class="tp-status-tag tp-pill-red">킬스위치</span>' : ''}</div>`;
+    const photoSpecs = (GT && GT.typeOf(g) === 'acoustic' ? [g.bodyShape, SUBTYPE_LABELS[GT.subtypeOf(g)], g.scaleLength] : [g.bodyShape, g.pickupConfig, g.frets])
+      .filter((v) => v && v !== MISSING);
+    const bottomLeftSpecs = (isDetail || !photoSpecs.length) ? '' : `
+      <div class="tp-photo-spec-bar tp-tabular">
+        ${photoSpecs.map((v) => `<span>${escapeHtml(v)}</span>`).join('<span class="tp-meta-sep" aria-hidden="true">·</span>')}
       </div>`;
 
     const imgUrl = safeUrl(g.imageUrl);
@@ -913,13 +912,6 @@
     const inCompare = state.compareIds.includes(g.id);
     const compareSlot = state.compareIds[0] === g.id ? 'A' : (state.compareIds[1] === g.id ? 'B' : null);
     const matchScore = (state.algoEnabled && getUserPref()) ? computeMatchScore(g) : null;
-    const tierStyle = g.brandTier === '국내 대기업'
-      ? 'background:#EEF2FF;color:#3730A3;'
-      : (g.brandTier === '국내 중소·부티크' || g.brandTier === '국내 브랜드'
-        ? 'background:#E6F7EF;color:#046C4E;'
-        : (g.brandTier === '해외 중소·부티크' || g.brandTier === '해외 중견/부티크'
-          ? 'background:#F5F3FF;color:#6D28D9;'
-          : 'background:var(--color-surface-container);color:var(--color-on-surface-variant);'));
 
     const actionLinkLabel = g.saleStatus === '중고존재'
       ? '중고매물'
@@ -930,56 +922,67 @@
     const metaLine = [g.scaleLength && g.scaleLength !== MISSING ? g.scaleLength : '', woods].filter(Boolean).join(' · ');
     const ratingBadge = renderCardRatingBadge(g);
 
+    const topSubParts = [
+      g.brandTier || '해외 대기업',
+      g.toneFeel && g.toneFeel !== MISSING ? g.toneFeel : null
+    ].filter(Boolean);
+
+    const compactSpecs = [
+      g.bridgeType && g.bridgeType !== MISSING ? g.bridgeType : null,
+      g.nutType && g.nutType !== MISSING ? g.nutType : null,
+      String(g.pushPull).includes('있음') ? '푸쉬풀' : null,
+      g.activePassive !== 'Passive' && g.activePassive !== MISSING ? g.activePassive : null,
+      g.headstockMatching === '있음' ? '매칭헤드' : null
+    ].filter(Boolean);
+
     return `
-      <article class="tp-card tp-card-hover flex flex-col justify-between" style="padding:18px;position:relative;">
+      <article class="tp-card tp-card-hover tp-guitar-card flex flex-col justify-between">
         <div>
-          <!-- Top Brand Metadata & Accessible 48px Save Controls -->
-          <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-            <div class="flex items-center gap-1.5 flex-wrap" style="min-inline-size:0;">
-              <span class="tp-pill" style="font-weight:600;color:var(--color-on-surface);">${escapeHtml(g.brand)}</span>
-              <span class="tp-pill" style="font-size:12px;${tierStyle}">${escapeHtml(g.brandTier || '해외 대기업')}</span>
-              ${g.toneFeel && g.toneFeel !== MISSING ? `<span class="tp-pill tp-pill-blue">${escapeHtml(g.toneFeel)}</span>` : ''}
-              ${matchScore !== null ? `<span class="tp-pill tp-pill-green tp-tabular">${matchScore}% 일치</span>` : ''}
+          <!-- Top Quiet Brand Metadata & Accessible 48px Save Controls -->
+          <div class="tp-card-header">
+            <div class="tp-card-meta-stack">
+              <div class="tp-card-brand-row">
+                <span class="tp-card-brand">${escapeHtml(g.brand)}</span>
+                ${matchScore !== null ? `<span class="tp-card-match tp-tabular">${matchScore}% 일치</span>` : ''}
+              </div>
+              <div class="tp-card-meta-sub tp-tabular">
+                ${topSubParts.map((v) => `<span>${escapeHtml(v)}</span>`).join('<span class="tp-meta-sep" aria-hidden="true">·</span>')}
+              </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" class="icon-fav-btn tp-btn ${faved ? 'tp-btn-amber' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${faved ? 'true' : 'false'}">
-                <span>${faved ? '저장됨' : '저장'}</span><span class="tp-sr-only"> (${escapeHtml(g.model)})</span>
-              </button>
-            </div>
+            <button type="button" class="icon-fav-btn tp-btn ${faved ? 'tp-btn-amber' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${faved ? 'true' : 'false'}">
+              <span>${faved ? '저장됨' : '저장'}</span><span class="tp-sr-only"> (${escapeHtml(g.model)})</span>
+            </button>
           </div>
 
           <!-- Official Photo + Title & Price/Rating Trigger -->
           <button type="button" class="open-detail-trigger tp-card-trigger" data-id="${escapeHtml(g.id)}">
             ${renderGuitarPhotoBox(g, false, idx)}
-            <h3 style="font-size:16px;font-weight:700;margin:0 0 6px 0;line-height:1.3;color:var(--color-on-surface);">${escapeHtml(g.model)}</h3>
+            <h3 class="tp-card-model-title">${escapeHtml(g.model)}</h3>
             <div class="tp-card-price-row">
               <span class="tp-price-text">${escapeHtml(formatPrice(g))}</span>
               ${ratingBadge}
             </div>
-            ${metaLine ? `<div style="font-size:13px;color:var(--color-on-surface-muted);margin-block-end:10px;">${escapeHtml(metaLine)}</div>` : ''}
+            ${metaLine ? `<div class="tp-card-meta-line">${escapeHtml(metaLine)}</div>` : ''}
             <span class="tp-sr-only"> 상세 보기</span>
           </button>
 
-          <!-- Compact Spec Metadata -->
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            ${g.bridgeType && g.bridgeType !== MISSING ? `<span class="tp-pill" style="font-size:12px;">${escapeHtml(g.bridgeType)}</span>` : ''}
-            ${g.nutType && g.nutType !== MISSING ? `<span class="tp-pill" style="font-size:12px;">${escapeHtml(g.nutType)}</span>` : ''}
-            ${String(g.pushPull).includes('있음') ? '<span class="tp-pill tp-pill-blue" style="font-size:12px;">푸쉬풀</span>' : ''}
-            ${g.activePassive !== 'Passive' && g.activePassive !== MISSING ? `<span class="tp-pill tp-pill-amber" style="font-size:12px;">${escapeHtml(g.activePassive)}</span>` : ''}
-            ${g.headstockMatching === '있음' ? '<span class="tp-pill" style="font-size:12px;">매칭헤드</span>' : ''}
-          </div>
+          <!-- Compact Quiet Spec Metadata -->
+          ${compactSpecs.length ? `
+          <div class="tp-card-specs-line tp-tabular">
+            ${compactSpecs.map((v) => `<span>${escapeHtml(v)}</span>`).join('<span class="tp-meta-sep" aria-hidden="true">·</span>')}
+          </div>` : ''}
         </div>
 
         <!-- Action Row (All 48px Accessible Controls) -->
-        <div class="flex items-center gap-2 pt-2.5 flex-wrap" style="border-block-start:1px solid var(--color-outline-variant);">
-          <button type="button" class="open-detail-trigger tp-btn tp-btn-soft" data-id="${escapeHtml(g.id)}" style="flex:1;padding:10px 12px;font-size:13px;">
+        <div class="tp-card-actions">
+          <button type="button" class="open-detail-trigger tp-btn tp-btn-soft tp-card-action-main" data-id="${escapeHtml(g.id)}">
             리뷰 AI요약 · 스펙
           </button>
-          <button type="button" class="toggle-compare-btn tp-btn ${inCompare ? 'tp-btn-primary' : 'tp-btn-gray'}" data-id="${escapeHtml(g.id)}" aria-pressed="${inCompare ? 'true' : 'false'}" style="padding:10px 12px;font-size:13px;">
+          <button type="button" class="toggle-compare-btn tp-btn ${inCompare ? 'tp-btn-primary' : 'tp-btn-gray'} tp-card-action-sec" data-id="${escapeHtml(g.id)}" aria-pressed="${inCompare ? 'true' : 'false'}">
             ${inCompare ? `도면 ${compareSlot}` : '+ 도면비교'}
           </button>
           ${actionLinkUrl ? `
-            <a href="${escapeHtml(actionLinkUrl)}" target="_blank" rel="noopener noreferrer" class="tp-btn tp-btn-gray" title="공식/판매처 이동" style="padding:10px 12px;font-size:13px;">
+            <a href="${escapeHtml(actionLinkUrl)}" target="_blank" rel="noopener noreferrer" class="tp-btn tp-btn-gray tp-card-action-sec" title="공식/판매처 이동">
               ${escapeHtml(actionLinkLabel)}
             </a>` : ''}
         </div>
