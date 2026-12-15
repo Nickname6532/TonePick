@@ -963,12 +963,14 @@ public final class Main {
     }
 
     static final class UnsupportedMediaTypeException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
         UnsupportedMediaTypeException(String message) {
             super(message);
         }
     }
 
     static final class PayloadTooLargeException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
         PayloadTooLargeException(String message) {
             super(message);
         }
