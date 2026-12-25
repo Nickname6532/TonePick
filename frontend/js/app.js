@@ -6,7 +6,13 @@
      ===================================================================== */
   const API = window.TPApi;
   const I18N = window.TPI18n;
+  const BP2D = window.TPBlueprint2D;
+  const BP3D = window.TPBlueprint3D;
   const MISSING = '정보 없음';
+
+  function hasBlueprintSpec(g) {
+    return Boolean(BP2D && typeof BP2D.hasValidSpec === 'function' && BP2D.hasValidSpec(g));
+  }
   let MANUFACTURERS = [];
   const mfrByKey = new Map();
 
@@ -107,6 +113,8 @@
     requests: [],
     activeDetailId: null,
     detailReviewSource: 'mule',
+    detailBlueprintTab: '2d', // 2d | 3d
+    compareBlueprintTab: '2d', // 2d | 3d
     aiRevealedIds: {}
   };
 
@@ -1419,6 +1427,8 @@
         if (state.activeDetailId !== id) {
           state.activeDetailId = id;
           state.detailReviewSource = pickDefaultReviewTab(g);
+          state.detailBlueprintTab = '2d';
+          if (BP3D) BP3D.disposeAll();
         }
         renderDetailModalContent();
         showView('detail', Object.assign({ scrollTop: true }, opts));
@@ -1571,9 +1581,43 @@
     `;
   }
 
+  function setDetailBlueprintTab(tab) {
+    const next = tab === '3d' ? '3d' : '2d';
+    state.detailBlueprintTab = next;
+    const g = state.guitars.find((x) => x.id === state.activeDetailId);
+    const tab2d = document.getElementById('detailBpTab2d');
+    const tab3d = document.getElementById('detailBpTab3d');
+    const panel2d = document.getElementById('detailBpPanel2d');
+    const panel3d = document.getElementById('detailBpPanel3d');
+    const mount3d = document.getElementById('detailBp3dMount');
+    if (tab2d) {
+      tab2d.setAttribute('aria-selected', next === '2d' ? 'true' : 'false');
+      tab2d.tabIndex = next === '2d' ? 0 : -1;
+    }
+    if (tab3d) {
+      tab3d.setAttribute('aria-selected', next === '3d' ? 'true' : 'false');
+      tab3d.tabIndex = next === '3d' ? 0 : -1;
+    }
+    if (panel2d) {
+      panel2d.classList.toggle('tp-hidden', next !== '2d');
+      panel2d.hidden = next !== '2d';
+    }
+    if (panel3d) {
+      panel3d.classList.toggle('tp-hidden', next !== '3d');
+      panel3d.hidden = next !== '3d';
+    }
+    if (next === '3d' && mount3d && BP3D && g && hasBlueprintSpec(g)) {
+      BP3D.mount(mount3d, { guitars: [g], mode: 'single' });
+    } else if (mount3d && BP3D) {
+      BP3D.disposeContainer(mount3d);
+    }
+  }
+
   function renderDetailModalContent() {
     const g = state.guitars.find((x) => x.id === state.activeDetailId);
     if (!g) return;
+    const existingDetail3d = document.getElementById('detailBp3dMount');
+    if (existingDetail3d && BP3D) BP3D.disposeContainer(existingDetail3d);
     const faved = getFavList().includes(g.id);
     const aiOpen = !!state.aiRevealedIds[g.id];
 
@@ -1752,16 +1796,30 @@
         ${g.sourceNote ? `<div style="font-size:13px;color:var(--color-on-surface-muted);margin-block-start:10px;">${escapeHtml(g.sourceNote)}</div>` : ''}
       </div>
 
-      <!-- Official Blueprint -->
-      <div class="mb-5">
-        <h3 style="font-size:16px;font-weight:700;margin:0 0 10px 0;">도면 (공식 제공)</h3>
-        ${blueprintHref ? `
-          <div style="background:var(--color-surface);border:1px solid var(--color-outline-variant);border-radius:16px;padding:12px;text-align:center;">
-            <img src="${escapeHtml(blueprintHref)}" alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)} 도면" loading="lazy" referrerpolicy="no-referrer" style="max-inline-size:100%;block-size:auto;max-block-size:420px;object-fit:contain;" onerror="this.parentNode.innerHTML='<div class=&quot;tp-no-blueprint&quot;>도면 없음</div>'" />
+      <!-- Official / Parametric Blueprint & 3D Viewer -->
+      <section class="mb-5" aria-labelledby="detailBlueprintHeading">
+        ${hasBlueprintSpec(g) ? `
+          <div class="tp-bp-section-head">
+            <h3 id="detailBlueprintHeading" class="tp-card-title tp-m-0">정밀 도면 · 3D 모델</h3>
+            <div class="tp-tablist tp-tablist-inline" role="tablist" aria-label="도면 보기 방식">
+              <button id="detailBpTab2d" type="button" role="tab" aria-selected="${state.detailBlueprintTab === '2d' ? 'true' : 'false'}" tabindex="${state.detailBlueprintTab === '2d' ? '0' : '-1'}" class="tp-tab-btn detail-bp-tab-btn" data-bptab="2d">2D 도면</button>
+              <button id="detailBpTab3d" type="button" role="tab" aria-selected="${state.detailBlueprintTab === '3d' ? 'true' : 'false'}" tabindex="${state.detailBlueprintTab === '3d' ? '0' : '-1'}" class="tp-tab-btn detail-bp-tab-btn" data-bptab="3d">3D 모델</button>
+            </div>
+          </div>
+          <div id="detailBpPanel2d" role="tabpanel" aria-labelledby="detailBpTab2d" class="${state.detailBlueprintTab === '2d' ? '' : 'tp-hidden'}"${state.detailBlueprintTab === '2d' ? '' : ' hidden'}>
+            ${BP2D.renderDetailBlueprintHtml(g)}
+          </div>
+          <div id="detailBpPanel3d" role="tabpanel" aria-labelledby="detailBpTab3d" class="${state.detailBlueprintTab === '3d' ? '' : 'tp-hidden'}"${state.detailBlueprintTab === '3d' ? '' : ' hidden'}>
+            <div id="detailBp3dMount"></div>
           </div>` : `
-          <div class="tp-no-blueprint">도면 없음</div>
-          <div style="font-size:13px;color:var(--color-on-surface-muted);margin-block-start:6px;">공식 사이트에서 제공하는 도면이 확인되지 않았습니다. 임의로 그린 도면은 표시하지 않습니다.</div>`}
-      </div>
+          <h3 id="detailBlueprintHeading" style="font-size:16px;font-weight:700;margin:0 0 10px 0;">도면 (공식 제공)</h3>
+          ${blueprintHref ? `
+            <div style="background:var(--color-surface);border:1px solid var(--color-outline-variant);border-radius:16px;padding:12px;text-align:center;">
+              <img src="${escapeHtml(blueprintHref)}" alt="${escapeHtml(g.brand)} ${escapeHtml(g.model)} 도면" loading="lazy" referrerpolicy="no-referrer" style="max-inline-size:100%;block-size:auto;max-block-size:420px;object-fit:contain;" onerror="this.parentNode.innerHTML='<div class=&quot;tp-no-blueprint&quot;>도면 없음</div>'" />
+            </div>` : `
+            <div class="tp-no-blueprint">도면 없음</div>
+            <div style="font-size:13px;color:var(--color-on-surface-muted);margin-block-start:6px;">공식 사이트에서 제공하는 도면이 확인되지 않았습니다. 임의로 그린 도면은 표시하지 않습니다.</div>`}`}
+      </section>
 
       <!-- Complete Spec Grid -->
       <div>
@@ -1776,6 +1834,11 @@
         </div>
       </div>
     `;
+
+    if (hasBlueprintSpec(g) && state.detailBlueprintTab === '3d') {
+      const mountEl = document.getElementById('detailBp3dMount');
+      if (mountEl && BP3D) BP3D.mount(mountEl, { guitars: [g], mode: 'single' });
+    }
   }
 
   /* =====================================================================
@@ -1829,20 +1892,31 @@
 
     const w = wrap.clientWidth || 720;
     const h = wrap.clientHeight || 440;
-    const maxLen = Math.max(gA.lengthMm, gB.lengthMm, 1060);
-    const maxWid = Math.max(gA.widthMm, gB.widthMm, 410);
+    const dimA = BP2D ? BP2D.getCanvasDimsMm(gA) : { lengthMm: gA.lengthMm, widthMm: gA.widthMm, scaleMm: gA.scaleMm, nutXMm: 175, bridgeXMm: gA.lengthMm - 145 };
+    const dimB = BP2D ? BP2D.getCanvasDimsMm(gB) : { lengthMm: gB.lengthMm, widthMm: gB.widthMm, scaleMm: gB.scaleMm, nutXMm: 175, bridgeXMm: gB.lengthMm - 145 };
 
     const customA = state.customBlueprints && state.customBlueprints[gA.id];
     const customB = state.customBlueprints && state.customBlueprints[gB.id];
-    const srcA = (customA && customA.startsWith('data:image/')) ? customA : safeUrl(gA.imageUrl);
-    const srcB = (customB && customB.startsWith('data:image/')) ? customB : safeUrl(gB.imageUrl);
+    const useParamA = !customA && hasBlueprintSpec(gA);
+    const useParamB = !customB && hasBlueprintSpec(gB);
+    const srcA = (customA && customA.startsWith('data:image/')) ? customA : (safeUrl(gA.blueprintUrl) || safeUrl(gA.imageUrl));
+    const srcB = (customB && customB.startsWith('data:image/')) ? customB : (safeUrl(gB.blueprintUrl) || safeUrl(gB.imageUrl));
     const useTint = state.tintBlueprint !== false;
 
-    function buildRealLayer(g, src, isA, leftPx, topPx, widthPx, heightPx, opacity) {
+    function buildLayer(g, dim, useParam, src, isA, leftPx, topPx, widthPx, heightPx, opacity, pxPerMm, anchorMm) {
       const borderCol = isA ? '#3B82F6' : '#F43F5E';
       const bgCol = isA ? 'rgba(59, 130, 246, 0.14)' : 'rgba(244, 63, 94, 0.14)';
       const imgClass = useTint ? (isA ? 'tp-bp-img-a' : 'tp-bp-img-b') : 'tp-bp-img-raw';
       const labelTag = isA ? 'A' : 'B';
+
+      if (useParam && BP2D) {
+        const svgMarkup = BP2D.renderCompareLayerSvg(g, labelTag, useTint);
+        return `
+          <div class="tp-bp-layer tp-bp-layer-svg" data-slot="${labelTag}" data-bp-renderer="parametric-svg" data-px-per-mm="${pxPerMm.toFixed(6)}" data-anchor-x-mm="${anchorMm.toFixed(2)}" data-nut-x-mm="${dim.nutXMm.toFixed(2)}" data-bridge-x-mm="${dim.bridgeXMm.toFixed(2)}" data-length-mm="${dim.lengthMm.toFixed(2)}" data-width-mm="${dim.widthMm.toFixed(2)}" style="left:${leftPx.toFixed(2)}px;top:${topPx.toFixed(2)}px;width:${widthPx.toFixed(2)}px;height:${heightPx.toFixed(2)}px;opacity:${opacity};">
+            ${svgMarkup}
+          </div>`;
+      }
+
       const boxW = Math.round(widthPx);
       const boxH = Math.round(heightPx);
       const innerW = Math.max(1, boxW - 2);
@@ -1851,7 +1925,7 @@
       const fallbackBox = `
         <div class="tp-bp-dim-fallback" style="border:1.5px dashed ${borderCol};background:${bgCol};color:#E2E8F0;display:${src ? 'none' : 'flex'};">
           <div style="color:${borderCol};font-size:12.5px;margin-block-end:2px;">[${labelTag}] ${escapeHtml(g.brand)} ${escapeHtml(g.model)}</div>
-          <div class="tp-tabular">실측 프레임: ${g.lengthMm}mm × ${g.widthMm}mm (스케일 ${g.scaleMm}mm)</div>
+          <div class="tp-tabular">실측 프레임: ${dim.lengthMm}mm × ${dim.widthMm}mm (스케일 ${dim.scaleMm}mm)</div>
           <div style="font-size:11px;color:#CBD5E1;margin-block-start:3px;">공식 이미지/도면 미로드 — 임의 그림을 생성하지 않습니다</div>
         </div>`;
 
@@ -1860,7 +1934,7 @@
         : '';
 
       return `
-        <div class="tp-bp-layer" data-slot="${labelTag}" data-inner-w="${innerW}" data-inner-h="${innerH}" data-orient="${src ? 'pending' : 'none'}" data-rotated="false" style="left:${Math.round(leftPx)}px;top:${Math.round(topPx)}px;width:${boxW}px;height:${boxH}px;--tp-bp-inner-w:${innerW}px;--tp-bp-inner-h:${innerH}px;opacity:${opacity};border:1px dashed ${borderCol}66;border-radius:10px;">
+        <div class="tp-bp-layer" data-slot="${labelTag}" data-bp-renderer="image-fallback" data-px-per-mm="${pxPerMm.toFixed(6)}" data-inner-w="${innerW}" data-inner-h="${innerH}" data-orient="${src ? 'pending' : 'none'}" data-rotated="false" style="left:${Math.round(leftPx)}px;top:${Math.round(topPx)}px;width:${boxW}px;height:${boxH}px;--tp-bp-inner-w:${innerW}px;--tp-bp-inner-h:${innerH}px;opacity:${opacity};border:1px dashed ${borderCol}66;border-radius:10px;">
           ${imgEl}
           ${fallbackBox}
         </div>`;
@@ -1868,51 +1942,56 @@
 
     let layersHtml = '';
     let refLineHtml = '';
+    let sharedPxPerMm = 0;
 
     if (state.compareMode === 'overlay') {
       const padX = 40;
       const padY = state.showCallouts ? 74 : 28;
       const availW = Math.max(200, w - padX * 2);
       const availH = Math.max(160, h - padY * 2);
-      const pxPerMm = Math.min(availW / maxLen, availH / maxWid);
 
-      const wA = gA.lengthMm * pxPerMm;
-      const hA = gA.widthMm * pxPerMm;
-      const wB = gB.lengthMm * pxPerMm;
-      const hB = gB.widthMm * pxPerMm;
+      const anchorA = BP2D ? BP2D.getAnchorXMm(gA, state.compareAlign) : (state.compareAlign === 'bridge' ? dimA.bridgeXMm : (state.compareAlign === 'nut' ? dimA.nutXMm : dimA.lengthMm / 2));
+      const anchorB = BP2D ? BP2D.getAnchorXMm(gB, state.compareAlign) : (state.compareAlign === 'bridge' ? dimB.bridgeXMm : (state.compareAlign === 'nut' ? dimB.nutXMm : dimB.lengthMm / 2));
 
-      let leftA, leftB, refX;
-      if (state.compareAlign === 'bridge') {
-        refX = w * 0.78;
-        leftA = refX - (gA.lengthMm - 145) * pxPerMm;
-        leftB = refX - (gB.lengthMm - 145) * pxPerMm;
-      } else if (state.compareAlign === 'nut') {
-        refX = w * 0.22;
-        leftA = refX - 175 * pxPerMm;
-        leftB = refX - 175 * pxPerMm;
-      } else {
-        refX = w * 0.5;
-        leftA = refX - wA / 2;
-        leftB = refX - wB / 2;
-      }
+      const maxLeftMm = Math.max(anchorA, anchorB);
+      const maxRightMm = Math.max(dimA.lengthMm - anchorA, dimB.lengthMm - anchorB);
+      const spanLenMm = Math.max(maxLeftMm + maxRightMm, 900);
+      const maxWidMm = Math.max(dimA.widthMm, dimB.widthMm, 360);
+      const pxPerMm = Math.min(availW / spanLenMm, availH / maxWidMm);
+      sharedPxPerMm = pxPerMm;
 
+      const unionW = (maxLeftMm + maxRightMm) * pxPerMm;
+      const unionLeft = (w - unionW) / 2;
+      const refX = unionLeft + maxLeftMm * pxPerMm;
+
+      const wA = dimA.lengthMm * pxPerMm;
+      const hA = dimA.widthMm * pxPerMm;
+      const wB = dimB.lengthMm * pxPerMm;
+      const hB = dimB.widthMm * pxPerMm;
+
+      const leftA = refX - anchorA * pxPerMm;
+      const leftB = refX - anchorB * pxPerMm;
       const topA = (h - hA) / 2;
       const topB = (h - hB) / 2;
-      refLineHtml = `<div style="position:absolute;top:14px;bottom:14px;left:${Math.round(refX)}px;border-left:1.5px dashed rgba(255,255,255,0.34);z-index:2;pointer-events:none;"></div>`;
+
+      refLineHtml = `<div class="tp-bp-ref-line" data-align="${escapeHtml(state.compareAlign)}" data-ref-x="${refX.toFixed(2)}" style="position:absolute;top:14px;bottom:14px;left:${refX.toFixed(2)}px;border-left:1.5px dashed rgba(255,255,255,0.40);z-index:2;pointer-events:none;"></div>`;
       layersHtml =
-        buildRealLayer(gA, srcA, true, leftA, topA, wA, hA, 0.96) +
-        buildRealLayer(gB, srcB, false, leftB, topB, wB, hB, state.compareOpacityB);
+        buildLayer(gA, dimA, useParamA, srcA, true, leftA, topA, wA, hA, 0.96, pxPerMm, anchorA) +
+        buildLayer(gB, dimB, useParamB, srcB, false, leftB, topB, wB, hB, state.compareOpacityB, pxPerMm, anchorB);
     } else {
       const padX = 24;
       const padY = state.showCallouts ? 68 : 24;
       const halfW = (w - padX * 3) / 2;
       const availH = Math.max(140, h - padY * 2);
+      const maxLen = Math.max(dimA.lengthMm, dimB.lengthMm, 950);
+      const maxWid = Math.max(dimA.widthMm, dimB.widthMm, 360);
       const pxPerMm = Math.min(halfW / maxLen, availH / maxWid);
+      sharedPxPerMm = pxPerMm;
 
-      const wA = gA.lengthMm * pxPerMm;
-      const hA = gA.widthMm * pxPerMm;
-      const wB = gB.lengthMm * pxPerMm;
-      const hB = gB.widthMm * pxPerMm;
+      const wA = dimA.lengthMm * pxPerMm;
+      const hA = dimA.widthMm * pxPerMm;
+      const wB = dimB.lengthMm * pxPerMm;
+      const hB = dimB.widthMm * pxPerMm;
 
       const leftA = padX + (halfW - wA) / 2;
       const leftB = padX * 2 + halfW + (halfW - wB) / 2;
@@ -1920,20 +1999,27 @@
       const topB = (h - hB) / 2;
       refLineHtml = '<div style="position:absolute;top:14px;bottom:14px;left:50%;border-left:1px solid rgba(148,163,184,0.28);z-index:2;pointer-events:none;"></div>';
       layersHtml =
-        buildRealLayer(gA, srcA, true, leftA, topA, wA, hA, 0.98) +
-        buildRealLayer(gB, srcB, false, leftB, topB, wB, hB, state.compareOpacityB);
+        buildLayer(gA, dimA, useParamA, srcA, true, leftA, topA, wA, hA, 0.98, pxPerMm, dimA.lengthMm / 2) +
+        buildLayer(gB, dimB, useParamB, srcB, false, leftB, topB, wB, hB, state.compareOpacityB, pxPerMm, dimB.lengthMm / 2);
     }
+
+    wrap.dataset.pxPerMm = sharedPxPerMm.toFixed(6);
+    wrap.dataset.compareMode = state.compareMode;
+    wrap.dataset.compareAlign = state.compareAlign;
+
+    const accA = useParamA && BP2D ? ` · ${BP2D.getAccuracyInfo(gA.blueprintSpec).label}` : '';
+    const accB = useParamB && BP2D ? ` · ${BP2D.getAccuracyInfo(gB.blueprintSpec).label}` : '';
 
     const calloutTop = state.showCallouts ? `
       <div class="tp-bp-callout-bar" style="inset-block-start:10px;color:#BFDBFE;">
-        <span>[A] ${escapeHtml(gA.brand)} ${escapeHtml(gA.model)}</span>
-        <span>전장 ${gA.lengthMm}mm · 폭 ${gA.widthMm}mm · 스케일 ${escapeHtml(gA.scaleLength)} · ${escapeHtml(gA.frets)} · ${escapeHtml(gA.pickupConfig)} · 푸쉬풀(${String(gA.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gA.killswitch === '있음' ? 'O' : 'X'})</span>
+        <span>[A] ${escapeHtml(gA.brand)} ${escapeHtml(gA.model)}${escapeHtml(accA)}</span>
+        <span>전장 ${Math.round(dimA.lengthMm)}mm · 폭 ${Math.round(dimA.widthMm)}mm · 스케일 ${escapeHtml(gA.scaleLength)} · ${escapeHtml(gA.frets)} · ${escapeHtml(gA.pickupConfig)} · 푸쉬풀(${String(gA.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gA.killswitch === '있음' ? 'O' : 'X'})</span>
       </div>` : '';
 
     const calloutBottom = state.showCallouts ? `
       <div class="tp-bp-callout-bar" style="inset-block-end:10px;color:#FECDD3;">
-        <span>[B] ${escapeHtml(gB.brand)} ${escapeHtml(gB.model)}</span>
-        <span>전장 ${gB.lengthMm}mm · 폭 ${gB.widthMm}mm · 스케일 ${escapeHtml(gB.scaleLength)} · ${escapeHtml(gB.frets)} · ${escapeHtml(gB.pickupConfig)} · 푸쉬풀(${String(gB.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gB.killswitch === '있음' ? 'O' : 'X'})</span>
+        <span>[B] ${escapeHtml(gB.brand)} ${escapeHtml(gB.model)}${escapeHtml(accB)}</span>
+        <span>전장 ${Math.round(dimB.lengthMm)}mm · 폭 ${Math.round(dimB.widthMm)}mm · 스케일 ${escapeHtml(gB.scaleLength)} · ${escapeHtml(gB.frets)} · ${escapeHtml(gB.pickupConfig)} · 푸쉬풀(${String(gB.pushPull).includes('있음') ? 'O' : 'X'}) · 킬스위치(${gB.killswitch === '있음' ? 'O' : 'X'})</span>
       </div>` : '';
 
     wrap.innerHTML = refLineHtml + layersHtml + calloutTop + calloutBottom;
@@ -1964,6 +2050,53 @@
     });
   }
 
+  function syncCompareBlueprintTabs(gA, gB) {
+    const tabWrap = document.getElementById('compareViewTabWrap');
+    const tab2d = document.getElementById('compareTab2d');
+    const tab3d = document.getElementById('compareTab3d');
+    const panel2d = document.getElementById('comparePanel2d');
+    const panel3d = document.getElementById('comparePanel3d');
+    const mount3d = document.getElementById('blueprint3dCompareWrap');
+    if (!tabWrap || !panel2d || !panel3d) return;
+
+    const specs = [gA, gB].filter((g) => g && hasBlueprintSpec(g));
+    const hasAnySpec = specs.length > 0;
+    tabWrap.classList.toggle('tp-hidden', !hasAnySpec);
+
+    if (!hasAnySpec) {
+      state.compareBlueprintTab = '2d';
+    }
+    const is3d = hasAnySpec && state.compareBlueprintTab === '3d';
+    if (tab2d) {
+      tab2d.setAttribute('aria-selected', is3d ? 'false' : 'true');
+      tab2d.tabIndex = is3d ? -1 : 0;
+    }
+    if (tab3d) {
+      tab3d.setAttribute('aria-selected', is3d ? 'true' : 'false');
+      tab3d.tabIndex = is3d ? 0 : -1;
+    }
+    panel2d.classList.toggle('tp-hidden', is3d);
+    panel2d.hidden = is3d;
+    panel3d.classList.toggle('tp-hidden', !is3d);
+    panel3d.hidden = !is3d;
+
+    if (is3d && mount3d && BP3D) {
+      BP3D.mount(mount3d, { guitars: specs, mode: specs.length >= 2 ? 'compare' : 'single' });
+    } else if (mount3d && BP3D) {
+      BP3D.disposeContainer(mount3d);
+    }
+  }
+
+  function setCompareBlueprintTab(tab) {
+    state.compareBlueprintTab = tab === '3d' ? '3d' : '2d';
+    const gA = state.guitars.find((g) => g.id === state.compareIds[0]);
+    const gB = state.guitars.find((g) => g.id === state.compareIds[1]);
+    syncCompareBlueprintTabs(gA, gB);
+    if (state.compareBlueprintTab === '2d') {
+      requestAnimationFrame(renderBlueprintCanvas);
+    }
+  }
+
   function renderCompareView() {
     populateCompareSelects();
     const gA = state.guitars.find((g) => g.id === state.compareIds[0]);
@@ -1977,9 +2110,11 @@
     btnOverlay.setAttribute('aria-pressed', state.compareMode === 'overlay' ? 'true' : 'false');
     btnSide.setAttribute('aria-pressed', state.compareMode === 'side' ? 'true' : 'false');
 
-    const lenDiff = gA.lengthMm - gB.lengthMm;
-    const widDiff = gA.widthMm - gB.widthMm;
-    const scaleDiff = gA.scaleMm - gB.scaleMm;
+    const dimA = BP2D ? BP2D.getCanvasDimsMm(gA) : { lengthMm: gA.lengthMm, widthMm: gA.widthMm, scaleMm: gA.scaleMm };
+    const dimB = BP2D ? BP2D.getCanvasDimsMm(gB) : { lengthMm: gB.lengthMm, widthMm: gB.widthMm, scaleMm: gB.scaleMm };
+    const lenDiff = Math.round(dimA.lengthMm - dimB.lengthMm);
+    const widDiff = Math.round(dimA.widthMm - dimB.widthMm);
+    const scaleDiff = Math.round(dimA.scaleMm - dimB.scaleMm);
     document.getElementById('compareQuickDelta').innerHTML = `
       <div class="tp-well">
         <div style="font-size:13px;font-weight:600;color:var(--color-on-surface);margin-block-end:6px;">실측 크기 차이 (A vs B)</div>
@@ -2045,7 +2180,10 @@
       `;
     }).join('');
 
-    requestAnimationFrame(renderBlueprintCanvas);
+    syncCompareBlueprintTabs(gA, gB);
+    if (state.compareBlueprintTab !== '3d') {
+      requestAnimationFrame(renderBlueprintCanvas);
+    }
   }
 
   /* =====================================================================
@@ -2293,6 +2431,9 @@
     const prevView = state.view;
     const isKeyboardNav = lastInputModality === 'keyboard';
     if (viewName !== 'detail' && viewName !== 'login' && viewName !== 'signup') state.lastListView = viewName;
+    if (prevView !== viewName && BP3D) {
+      BP3D.disposeAll();
+    }
     state.view = viewName;
 
     const transitionApi = typeof document.startViewTransition === 'function' &&
@@ -2591,6 +2732,18 @@
       if (reqInline) { openModal('requestModal'); return; }
 
       // Detail page internal controls
+      const detailBpTab = e.target.closest('.detail-bp-tab-btn');
+      if (detailBpTab) {
+        setDetailBlueprintTab(detailBpTab.dataset.bptab);
+        detailBpTab.focus();
+        return;
+      }
+      const compareBpTab = e.target.closest('.compare-bp-tab-btn');
+      if (compareBpTab) {
+        setCompareBlueprintTab(compareBpTab.dataset.bptab);
+        compareBpTab.focus();
+        return;
+      }
       const revBtn = e.target.closest('.review-src-btn');
       if (revBtn) {
         state.detailReviewSource = revBtn.dataset.src;
@@ -2660,6 +2813,25 @@
     });
 
     document.getElementById('detailBackBtn').addEventListener('click', leaveDetail);
+    // Accessible arrow-key navigation inside Blueprint 2D/3D tablists
+    document.addEventListener('keydown', (e) => {
+      const tab = e.target && e.target.closest ? e.target.closest('.detail-bp-tab-btn, .compare-bp-tab-btn') : null;
+      if (!tab) return;
+      const list = tab.closest('[role="tablist"]');
+      if (!list) return;
+      const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+      if (tabs.length < 2) return;
+      const idx = tabs.indexOf(tab);
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+      }
+    });
     const explorePagEl = document.getElementById('explorePagination');
     if (explorePagEl) {
       explorePagEl.addEventListener('click', (e) => {
@@ -3128,6 +3300,7 @@
      14. DATA NORMALIZATION & INIT
      ===================================================================== */
   function isComparable(g) {
+    if (hasBlueprintSpec(g)) return true;
     return g.dataStatus !== 'catalog' && !!g.imageUrl && g.lengthMm > 0 && g.widthMm > 0 && g.scaleMm > 0;
   }
 
@@ -3143,6 +3316,12 @@
       'activePassive', 'killswitch', 'pickguardStyle', 'nutType', 'toneFeel', 'bodyShape', 'saleStatus'
     ].forEach((k) => { if (g[k] === undefined || g[k] === null || g[k] === '') g[k] = MISSING; });
     ['priceKrw', 'priceMinKrw', 'priceMaxKrw', 'priceUsd', 'likes', 'lengthMm', 'widthMm', 'scaleMm'].forEach((k) => { g[k] = Number(g[k]) || 0; });
+    if (g.blueprintSpec && typeof g.blueprintSpec === 'object' && g.blueprintSpec.dimensionsMm) {
+      const dim = g.blueprintSpec.dimensionsMm;
+      if (g.lengthMm <= 0 && Number(dim.totalLength) > 0) g.lengthMm = Math.round(Number(dim.totalLength));
+      if (g.widthMm <= 0 && Number(dim.bodyWidth) > 0) g.widthMm = Math.round(Number(dim.bodyWidth));
+      if (g.scaleMm <= 0 && Number(dim.scaleLength) > 0) g.scaleMm = Math.round(Number(dim.scaleLength));
+    }
     g.brandTier = g.brandTier || '해외 중소·부티크';
     g.targetLevel = g.targetLevel || (g.dataStatus === 'catalog' ? '검증 전' : '');
     g.colorName = g.colorName || '';

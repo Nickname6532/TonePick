@@ -2461,3 +2461,266 @@ html[data-guitar-type="acoustic"] {
   font-family: var(--font-mono);
   font-size: 12.5px;
 }
+
+/* =====================================================================
+   Parametric 2D SVG Blueprint & Three.js 3D Viewer (Item #34)
+   - Complete offline-safe layout (zero Tailwind CDN dependency)
+   - 48x48px minimum touch targets & WCAG AA contrast
+   ===================================================================== */
+.tp-bp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.tp-bp-compare-tablist {
+  margin-block-end: 12px;
+}
+
+.tp-bp2d-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.tp-bp2d-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--color-surface-container-low);
+  border-block-end: 1px solid var(--color-outline-variant);
+}
+
+.tp-bp2d-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-bp-acc-badge {
+  font-size: 12px;
+  font-weight: 700;
+}
+.tp-bp-acc-official {
+  background: var(--color-success-container);
+  color: var(--color-on-success-container);
+  border: 1px solid rgba(4, 120, 87, 0.28);
+}
+.tp-bp-acc-estimated {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border: 1px solid rgba(63, 107, 43, 0.28);
+}
+.tp-bp-acc-template {
+  background: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+  border: 1px solid rgba(180, 83, 9, 0.28);
+}
+
+.tp-bp2d-coord-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface-muted);
+}
+
+.tp-bp2d-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.tp-bp2d-stage {
+  position: relative;
+  inline-size: 100%;
+  padding: 12px;
+  background-color: var(--color-blueprint-canvas);
+  background-image:
+    linear-gradient(var(--color-blueprint-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-blueprint-grid) 1px, transparent 1px),
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  overflow: hidden;
+}
+
+.tp-bp2d-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 420px;
+  margin-inline: auto;
+}
+
+.tp-bp-meta-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--color-surface-container-low);
+  border-block-start: 1px solid var(--color-outline-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-on-surface-muted);
+}
+
+.tp-bp-source-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap-target-min);
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tp-bp-source-link:hover {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.tp-bp-layer-svg {
+  border: 0;
+  overflow: visible;
+}
+
+.tp-bp-svg-layer {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* Parametric 3D Viewer (Three.js) */
+.tp-bp3d-shell {
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.tp-bp3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  background: var(--color-surface-container-low);
+  border-block-end: 1px solid var(--color-outline-variant);
+}
+
+.tp-bp3d-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.tp-bp3d-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-on-surface-muted);
+}
+
+.tp-bp3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-bp3d-cam-btn,
+.tp-bp3d-reset-btn {
+  min-block-size: var(--tap-target-min);
+  min-inline-size: var(--tap-target-min);
+}
+
+.tp-bp3d-cam-btn[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.tp-bp3d-canvas-host {
+  position: relative;
+  inline-size: 100%;
+  block-size: 420px;
+  background: var(--color-blueprint-canvas);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.tp-bp3d-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: grab;
+}
+.tp-bp3d-canvas:active {
+  cursor: grabbing;
+}
+
+.tp-bp3d-loading,
+.tp-bp3d-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 240px;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-on-blueprint);
+}
+
+.tp-bp3d-fallback-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.tp-bp3d-fallback-desc {
+  font-size: 14px;
+  color: var(--color-on-blueprint);
+  max-inline-size: 460px;
+  line-height: 1.55;
+}
+
+@media (max-width: 639px) {
+  .tp-bp3d-canvas-host {
+    block-size: 320px;
+  }
+  .tp-bp2d-header,
+  .tp-bp3d-toolbar {
+    padding: 12px;
+  }
+  .tp-bp3d-actions {
+    inline-size: 100%;
+  }
+  .tp-bp3d-actions > .tp-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-bp-layer {
+    transition: none;
+  }
+}
