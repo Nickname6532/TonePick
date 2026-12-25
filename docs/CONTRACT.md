@@ -258,10 +258,16 @@ TonePick/
         "nutXMm": 175,
         "nutWidth": 42.8,
         "neckWidth12f": 52.4,
-        "frets": 22
+        "frets": 22,
+        "neckJointFret": 16
       },
+      "headstockStyle": "6-in-line-stepped | 3+3-angled | 6-in-line-angled",
       "bodyContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
       "headstockContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
+      "pickguardSvgPath": "M ... Z (선택, 전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
+      "tuners": [
+        { "xMm": 124, "yMm": 134, "side": "top | bottom", "diameterMm": 14 }
+      ],
       "pickups": [
         {
           "slot": "neck | middle | bridge | soundhole",
