@@ -280,8 +280,8 @@ TonePick/
         "type": "2-point-tremolo | vintage-tremolo | tune-o-matic | tele-ashtray | jazzmaster-tremolo | acoustic-saddle",
         "xMm": 823,
         "yMm": 162.5,
-        "widthMm": 74,
-        "heightMm": 42
+        "widthMm": 42,
+        "heightMm": 74
       },
       "sourceUrls": ["https://..."]
     }
@@ -292,7 +292,7 @@ TonePick/
   1. `Store.java`와 `export_static_bundle.js`는 `guitarId` 일치 시 `blueprintSpec`을 병합하고, 없으면 `norm(brand) + "|" + norm(model)` 일치 시 병합한다.
   2. `blueprintSpec`이 없는 모델은 기존 `blueprintUrl` / `imageUrl` 기반 도면 오버레이 폴백을 100% 유지한다.
   3. `accuracySource`는 반드시 `'official_exact' | 'image_estimated' | 'template_fallback'` 중 하나여야 하며, UI에는 출처/정밀도 배지를 정직하게 표기한다.
-  4. **통일 좌표계 (`mm_top_down_v1`)**: 모든 Path와 좌표(`xMm`, `yMm`)는 단일 mm 캔버스(`X: 0[헤드 끝] .. totalLength[바디 끝]`, `Y: 0 .. bodyWidth`, 센터라인 `Y = bodyWidth / 2`)를 사용한다. 브릿지 새들 기준선은 `nutXMm + scaleLength`와 정합되어야 하며, 2D SVG 렌더러와 Three.js 3D 뷰어가 동일 좌표를 그대로 사용한다.
+  4. **통일 좌표계 (`mm_top_down_v1`)**: 모든 Path와 좌표(`xMm`, `yMm`) 및 치수(`widthMm` = X축[헤드→테일, 현 방향], `heightMm` = Y축[상→하, 현 수직 폭])는 단일 mm 캔버스(`X: 0[헤드 끝] .. totalLength[바디 끝]`, `Y: 0 .. bodyWidth`, 센터라인 `Y = bodyWidth / 2`)를 사용한다. `pickups`와 `bridge` 모두 동일하게 `widthMm`=X축 길이, `heightMm`=Y축 폭으로 표기하며, 브릿지 새들 기준선은 `nutXMm + scaleLength`와 정합되어야 하고, 2D SVG 렌더러와 Three.js 3D 뷰어가 동일 좌표를 그대로 사용한다.
 
 ---
 
