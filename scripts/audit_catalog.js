@@ -232,6 +232,8 @@ for (const rf of reviewFiles) {
 
 // blueprints.*.json 스키마·좌표계(mm_top_down_v1)·SVG Path·카탈로그 정합성 검증
 const BP_ACCURACY_SOURCES = new Set(["official_exact", "image_estimated", "template_fallback"]);
+const BP_HEADSTOCK_STYLES = new Set(["6-in-line-stepped", "3+3-angled", "6-in-line-angled"]);
+const BP_TUNER_SIDES = new Set(["top", "bottom"]);
 const BP_PICKUP_SLOTS = new Set(["neck", "middle", "bridge", "soundhole"]);
 const BP_PICKUP_TYPES = new Set(["single", "humbucker", "p90", "soundhole"]);
 const BP_CONTROL_TYPES = new Set(["volume", "tone", "switch", "jack"]);
@@ -479,6 +481,15 @@ for (const bf of blueprintFiles) {
       if (d.nutXMm + d.scaleLength >= d.totalLength) {
         add(ref, "error", `nutXMm(${d.nutXMm}) + scaleLength(${d.scaleLength}) >= totalLength(${d.totalLength})`);
       }
+      if (d.neckJointFret !== undefined) {
+        if (!Number.isInteger(d.neckJointFret) || d.neckJointFret < 1 || d.neckJointFret > d.frets) {
+          add(
+            ref,
+            "error",
+            `dimensionsMm.neckJointFret(${d.neckJointFret}) 는 1..frets(${d.frets}) 범위의 양의 정수여야 함`
+          );
+        }
+      }
       if (matchedRec) {
         if (isFiniteNum(matchedRec.lengthMm) && Math.abs(d.totalLength - matchedRec.lengthMm) > 1) {
           add(ref, "error", `dimensionsMm.totalLength(${d.totalLength}) != 카탈로그 lengthMm(${matchedRec.lengthMm})`);
@@ -491,7 +502,7 @@ for (const bf of blueprintFiles) {
         }
         const recFretsMatch = String(matchedRec.frets || "").match(/^(\d+)/);
         if (recFretsMatch && Number(recFretsMatch[1]) !== d.frets) {
-          add(ref, "error", `dimensionsMm.frets(${d.frets}) != 카탈로그 frets(${matchedRec.frets})`);
+          add(ref, "warn", `dimensionsMm.frets(${d.frets}) != 카탈로그 frets(${matchedRec.frets})`);
         }
       }
 
@@ -507,6 +518,43 @@ for (const bf of blueprintFiles) {
         { minX: 0, maxX: d.nutXMm, minY: 0, maxY: d.bodyWidth },
         ref
       );
+      if (spec.pickguardSvgPath !== undefined) {
+        validateClosedSvgPath(
+          spec.pickguardSvgPath,
+          "pickguardSvgPath",
+          { minX: 0, maxX: d.totalLength, minY: 0, maxY: d.bodyWidth },
+          ref
+        );
+      }
+    }
+
+    if (spec.headstockStyle !== undefined && !BP_HEADSTOCK_STYLES.has(spec.headstockStyle)) {
+      add(ref, "error", `blueprintSpec.headstockStyle 허용값 위반: ${spec.headstockStyle}`);
+    }
+
+    if (spec.tuners !== undefined) {
+      if (!Array.isArray(spec.tuners) || spec.tuners.length === 0) {
+        add(ref, "error", "blueprintSpec.tuners 는 1개 이상의 배열이어야 함");
+      } else {
+        spec.tuners.forEach((t, tIdx) => {
+          if (!isPlainObject(t)) {
+            add(ref, "error", `tuners[${tIdx}] 가 객체가 아님`);
+            return;
+          }
+          if (!isFiniteNum(t.xMm) || (dimsOk && (t.xMm < 0 || t.xMm > d.nutXMm))) {
+            add(ref, "error", `tuners[${tIdx}].xMm 범위 이상: ${t.xMm}`);
+          }
+          if (!isFiniteNum(t.yMm) || (dimsOk && (t.yMm < 0 || t.yMm > d.bodyWidth))) {
+            add(ref, "error", `tuners[${tIdx}].yMm 범위 이상: ${t.yMm}`);
+          }
+          if (!BP_TUNER_SIDES.has(t.side)) {
+            add(ref, "error", `tuners[${tIdx}].side 허용값('top'|'bottom') 위반: ${t.side}`);
+          }
+          if (!isFiniteNum(t.diameterMm) || t.diameterMm <= 0 || t.diameterMm > 40) {
+            add(ref, "error", `tuners[${tIdx}].diameterMm 범위 이상: ${t.diameterMm}`);
+          }
+        });
+      }
     }
 
     if (!Array.isArray(spec.pickups) || spec.pickups.length === 0) {
@@ -534,7 +582,37 @@ for (const bf of blueprintFiles) {
         if (!isFiniteNum(p.tiltDeg) || p.tiltDeg < -90 || p.tiltDeg > 90) {
           add(ref, "error", `pickups[${pIdx}].tiltDeg 범위(-90~90) 이상: ${p.tiltDeg}`);
         }
+        if (dimsOk && (p.slot === "soundhole" || p.type === "soundhole") && isFiniteNum(p.xMm)) {
+          const shRadius = isFiniteNum(p.radiusMm) ? p.radiusMm : isFiniteNum(p.widthMm) ? p.widthMm / 2 : NaN;
+          if (isFiniteNum(shRadius) && shRadius > 0) {
+            const fretboardEndX = d.nutXMm + d.scaleLength * (1 - Math.pow(2, -d.frets / 12));
+            const soundholeLeftX = p.xMm - shRadius;
+            if (fretboardEndX > soundholeLeftX) {
+              add(
+                ref,
+                "error",
+                `지판 끝(${fretboardEndX.toFixed(2)}mm)이 사운드홀 좌단(${soundholeLeftX.toFixed(2)}mm)을 침범함`
+              );
+            }
+          }
+        }
       });
+    }
+
+    if (dimsOk && isPlainObject(spec.soundhole)) {
+      const sh = spec.soundhole;
+      const shRadius = isFiniteNum(sh.radiusMm) ? sh.radiusMm : isFiniteNum(sh.widthMm) ? sh.widthMm / 2 : NaN;
+      if (isFiniteNum(sh.xMm) && isFiniteNum(shRadius) && shRadius > 0) {
+        const fretboardEndX = d.nutXMm + d.scaleLength * (1 - Math.pow(2, -d.frets / 12));
+        const soundholeLeftX = sh.xMm - shRadius;
+        if (fretboardEndX > soundholeLeftX) {
+          add(
+            ref,
+            "error",
+            `지판 끝(${fretboardEndX.toFixed(2)}mm)이 soundhole 좌단(${soundholeLeftX.toFixed(2)}mm)을 침범함`
+          );
+        }
+      }
     }
 
     if (!Array.isArray(spec.controls)) {

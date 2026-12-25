@@ -4,27 +4,68 @@
     "brand": "Fender",
     "model": "American Professional II Stratocaster",
     "blueprintSpec": {
-      "accuracySource": "template_fallback",
-      "confidence": 0.8,
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 984,
-        "bodyLength": 455,
+        "bodyLength": 460,
         "bodyWidth": 325,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 175,
+        "nutXMm": 190,
         "nutWidth": 42.8,
         "neckWidth12f": 52.4,
-        "frets": 22
+        "frets": 22,
+        "neckJointFret": 17
       },
-      "bodyContourSvgPath": "M 602 134.5 C 584 134.5 568 118 552 96 C 538 78 529 76 529 66 C 529 44 574 28 640 32 C 682 35 696 54 720 54 C 758 54 794 0 854 0 C 926 0 984 68 984 162.5 C 984 257 928 325 858 325 C 796 325 768 274 732 274 C 700 274 682 290 644 286 C 596 280 562 268 562 248 C 562 232 586 226 602 214 C 610 208 608 190.5 602 190.5 Z",
-      "headstockContourSvgPath": "M 175 141.1 C 162 141.1 154 128 142 126 L 44 120 C 18 119 0 130 0 150 C 0 174 16 196 40 198 C 74 200 104 184 138 184 C 156 184 164 183.9 175 183.9 Z",
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 596 135 C 593 106 588 76 566 68 C 548 62 524 66 524 51 C 524 31 552 21 584 21.5 C 626 22 666 46 710 49 C 754 51 800 11 862 2 C 918 0 968 38 981 118 C 984 144 984 184 981 210 C 968 288 920 325 866 325 C 806 325 764 278 724 277.5 C 686 277 664 301.5 628 301.5 C 602 301.5 586 292 586 277 C 586 263 606 262 624 252 C 644 240 648 214 640 194 C 636 189 622 190 596 190 Z",
+      "headstockContourSvgPath": "M 190 141.1 C 178 141.1 172 128 160 127 L 30 166 C 12 171 0 181 0 194 C 0 209 14 219 30 219 C 45 219 52 200 66 198 C 88 196 116 210 138 210 C 150 210 156 192 172 185 C 180 183.9 185 183.9 190 183.9 Z",
+      "pickguardSvgPath": "M 656 135 L 656 190 C 656 218 650 246 626 262 C 610 272 598 272 598 280 C 598 288 618 292 640 288 C 672 282 694 268 728 268 C 766 268 806 296 846 310 C 864 316 874 312 872 300 C 868 280 850 254 836 228 C 828 212 822 204 820 196 L 820 124 C 822 104 810 92 790 92 C 758 92 726 116 692 118 C 668 119 644 110 626 110 C 618 110 618 118 626 128 C 634 136 644 135 656 135 Z",
+      "tuners": [
+        {
+          "xMm": 152,
+          "yMm": 143,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 128,
+          "yMm": 150,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 103,
+          "yMm": 157,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 79,
+          "yMm": 164,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 54,
+          "yMm": 171,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 30,
+          "yMm": 178,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "neck",
           "type": "single",
-          "xMm": 660,
+          "xMm": 678,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
@@ -33,7 +74,7 @@
         {
           "slot": "middle",
           "type": "single",
-          "xMm": 718,
+          "xMm": 737,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
@@ -42,7 +83,7 @@
         {
           "slot": "bridge",
           "type": "single",
-          "xMm": 774,
+          "xMm": 794,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
@@ -52,44 +93,45 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 792,
-          "yMm": 222,
-          "diameterMm": 20
+          "xMm": 802,
+          "yMm": 217,
+          "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 830,
-          "yMm": 244,
-          "diameterMm": 20
+          "xMm": 822,
+          "yMm": 258,
+          "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 862,
-          "yMm": 270,
-          "diameterMm": 20
+          "xMm": 852,
+          "yMm": 291,
+          "diameterMm": 22
         },
         {
           "type": "switch",
-          "xMm": 842,
-          "yMm": 215,
+          "xMm": 778,
+          "yMm": 261,
           "diameterMm": 14
         },
         {
           "type": "jack",
-          "xMm": 904,
-          "yMm": 248,
-          "diameterMm": 16
+          "xMm": 896,
+          "yMm": 262,
+          "diameterMm": 18
         }
       ],
       "bridge": {
         "type": "2-point-tremolo",
-        "xMm": 823,
+        "xMm": 838,
         "yMm": 162.5,
         "widthMm": 42,
         "heightMm": 83
       },
       "sourceUrls": [
-        "https://uk.fender.com/products/american-professional-ii-stratocaster"
+        "https://uk.fender.com/products/american-professional-ii-stratocaster",
+        "https://www.fmicassets.com/Damroot/eCommPNG/10001/0113902700_fen_ins_frt_1_rr.png"
       ]
     }
   },
@@ -98,8 +140,8 @@
     "brand": "Fender",
     "model": "American Professional II Telecaster",
     "blueprintSpec": {
-      "accuracySource": "template_fallback",
-      "confidence": 0.8,
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 980,
@@ -107,18 +149,59 @@
         "bodyWidth": 325,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 172,
+        "nutXMm": 186,
         "nutWidth": 42.8,
         "neckWidth12f": 52.4,
-        "frets": 22
+        "frets": 22,
+        "neckJointFret": 16
       },
-      "bodyContourSvgPath": "M 602 134.5 C 586 134.5 574 114 574 92 C 574 52 608 26 658 26 C 698 26 716 44 740 44 C 776 44 806 0 862 0 C 932 0 980 62 980 162.5 C 980 263 932 325 862 325 C 806 325 776 282 740 282 C 706 282 682 296 646 292 C 614 288 598 272 598 254 C 598 236 626 232 634 214 C 638 202 622 190.5 602 190.5 Z",
-      "headstockContourSvgPath": "M 172 141.1 C 160 141.1 152 130 138 128 L 34 126 C 14 126 0 136 0 152 C 0 168 12 184 32 185 C 72 186 106 184 142 184 C 156 184 162 183.9 172 183.9 Z",
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 588 135 C 580 114 574 96 574 72 C 574 36 594 23 626 23 C 662 23 688 48 720 48.5 C 758 48.5 804 10 866 1.5 C 922 0 968 24 977 88 C 980 128 980 198 977 238 C 968 300 924 325 870 325 C 810 325 764 278 722 277.5 C 686 277.5 660 302.5 624 302.5 C 596 302.5 578 292 578 274 C 578 256 604 256 626 242 C 644 230 648 210 638 194 C 632 189 612 190 588 190 Z",
+      "headstockContourSvgPath": "M 186 141.1 C 175 141.1 168 128 156 127 L 26 164 C 10 169 0 177 0 187 C 0 200 12 208 26 208 C 40 208 46 196 58 196 C 74 196 86 204.5 100 204.5 C 120 204.5 138 188 164 185 C 174 183.9 180 183.9 186 183.9 Z",
+      "pickguardSvgPath": "M 652 135 L 652 190 C 656 212 652 238 626 254 C 604 266 590 266 590 276 C 590 289 612 294 636 292 C 668 288 688 268 720 268 C 738 268 756 274 768 280 L 768 242 L 768 206 L 768 85 C 744 76 708 78 674 90 C 644 100 618 116 610 135 Z",
+      "tuners": [
+        {
+          "xMm": 149,
+          "yMm": 142,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 125,
+          "yMm": 149,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 100,
+          "yMm": 156,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 76,
+          "yMm": 163,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 51,
+          "yMm": 170,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 27,
+          "yMm": 177,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "neck",
           "type": "single",
-          "xMm": 658,
+          "xMm": 672,
           "yMm": 162.5,
           "widthMm": 16,
           "heightMm": 66,
@@ -127,48 +210,49 @@
         {
           "slot": "bridge",
           "type": "single",
-          "xMm": 778,
+          "xMm": 786,
           "yMm": 162.5,
-          "widthMm": 20,
+          "widthMm": 18,
           "heightMm": 72,
-          "tiltDeg": -8
+          "tiltDeg": -12
         }
       ],
       "controls": [
         {
           "type": "switch",
-          "xMm": 776,
-          "yMm": 244,
+          "xMm": 792,
+          "yMm": 261,
           "diameterMm": 14
         },
         {
           "type": "volume",
-          "xMm": 820,
-          "yMm": 246,
+          "xMm": 834,
+          "yMm": 261,
           "diameterMm": 19
         },
         {
           "type": "tone",
-          "xMm": 866,
-          "yMm": 248,
+          "xMm": 896,
+          "yMm": 262,
           "diameterMm": 19
         },
         {
           "type": "jack",
-          "xMm": 924,
-          "yMm": 274,
+          "xMm": 938,
+          "yMm": 292,
           "diameterMm": 14
         }
       ],
       "bridge": {
         "type": "tele-ashtray",
-        "xMm": 820,
+        "xMm": 834,
         "yMm": 162.5,
-        "widthMm": 46,
+        "widthMm": 52,
         "heightMm": 76
       },
       "sourceUrls": [
-        "https://uk.fender.com/products/american-professional-ii-telecaster"
+        "https://uk.fender.com/products/american-professional-ii-telecaster",
+        "https://www.fmicassets.com/Damroot/eCommPNG/10001/0113942750_fen_ins_frt_1_rr.png"
       ]
     }
   },
@@ -178,26 +262,67 @@
     "model": "Les Paul Standard '60s",
     "blueprintSpec": {
       "accuracySource": "template_fallback",
-      "confidence": 0.8,
+      "confidence": 0.84,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 1005,
-        "bodyLength": 438,
+        "bodyLength": 446,
         "bodyWidth": 330,
         "bodyThickness": 50.8,
         "scaleLength": 628,
         "nutXMm": 180,
         "nutWidth": 43.05,
         "neckWidth12f": 52.5,
-        "frets": 22
+        "frets": 22,
+        "neckJointFret": 16
       },
-      "bodyContourSvgPath": "M 576 137 C 568 128 567 116 567 104 C 567 66 604 46 650 48 C 688 50 704 72 730 72 C 768 72 806 0 874 0 C 948 0 1005 68 1005 165 C 1005 262 948 330 874 330 C 806 330 768 258 730 258 C 700 258 678 278 644 274 C 614 270 590 258 590 242 C 590 232 608 232 618 220 C 626 210 618 193 576 193 Z",
-      "headstockContourSvgPath": "M 180 143.5 C 166 143.5 160 132 146 130 L 12 123 C 4 123 0 132 0 144 C 0 156 5 161 9 165 C 5 169 0 174 0 186 C 0 198 4 207 12 207 L 146 200 C 160 198 166 186.5 180 186.5 Z",
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 559 137.5 C 561 96 590 50 642 50 C 684 50 698 73 724 73 C 766 73 802 0 868 0 C 944 0 1005 68 1005 165 C 1005 262 944 330 868 330 C 802 330 766 257 724 257 C 694 257 672 280 636 276 C 608 273 590 264 590 250 C 590 240 606 239 616 226 C 624 214 614 193 580 192.5 L 559 192.5 Z",
+      "headstockContourSvgPath": "M 180 143.5 C 168 143.5 162 135 148 133 L 12 123 C 4 123 0 132 0 144 C 0 156 5 161 9 165 C 5 169 0 174 0 186 C 0 198 4 207 12 207 L 148 197 C 162 195 168 186.5 180 186.5 Z",
+      "pickguardSvgPath": "M 636 202 L 786 202 C 790 226 786 256 774 264 C 758 272 738 250 704 252 C 668 254 636 244 632 224 C 630 212 633 206 636 202 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 135,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 138,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 141,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 195,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 192,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 189,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "neck",
           "type": "humbucker",
-          "xMm": 660,
+          "xMm": 664,
           "yMm": 165,
           "widthMm": 38,
           "heightMm": 70,
@@ -216,38 +341,38 @@
       "controls": [
         {
           "type": "switch",
-          "xMm": 656,
-          "yMm": 78,
+          "xMm": 640,
+          "yMm": 84,
           "diameterMm": 16
         },
         {
           "type": "volume",
-          "xMm": 814,
-          "yMm": 234,
-          "diameterMm": 22
+          "xMm": 822,
+          "yMm": 238,
+          "diameterMm": 24
         },
         {
           "type": "volume",
+          "xMm": 864,
+          "yMm": 220,
+          "diameterMm": 24
+        },
+        {
+          "type": "tone",
           "xMm": 856,
-          "yMm": 218,
-          "diameterMm": 22
+          "yMm": 282,
+          "diameterMm": 24
         },
         {
           "type": "tone",
-          "xMm": 850,
-          "yMm": 274,
-          "diameterMm": 22
-        },
-        {
-          "type": "tone",
-          "xMm": 892,
-          "yMm": 258,
-          "diameterMm": 22
+          "xMm": 898,
+          "yMm": 264,
+          "diameterMm": 24
         },
         {
           "type": "jack",
-          "xMm": 938,
-          "yMm": 280,
+          "xMm": 946,
+          "yMm": 286,
           "diameterMm": 14
         }
       ],
@@ -269,21 +394,62 @@
     "model": "SG Standard",
     "blueprintSpec": {
       "accuracySource": "template_fallback",
-      "confidence": 0.8,
+      "confidence": 0.84,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 1010,
-        "bodyLength": 408,
+        "bodyLength": 414,
         "bodyWidth": 332,
         "bodyThickness": 34.9,
         "scaleLength": 628,
         "nutXMm": 180,
         "nutWidth": 43.05,
         "neckWidth12f": 52.5,
-        "frets": 22
+        "frets": 22,
+        "neckJointFret": 20
       },
-      "bodyContourSvgPath": "M 636 138 C 656 138 662 114 646 96 C 632 82 602 80 602 70 C 602 58 642 42 686 42 C 712 42 722 56 742 56 C 782 56 814 0 882 0 C 954 0 1010 68 1010 166 C 1010 264 954 332 882 332 C 814 332 782 276 742 276 C 722 276 712 290 688 290 C 648 290 614 274 614 260 C 614 248 638 248 650 234 C 662 218 656 194 636 194 Z",
-      "headstockContourSvgPath": "M 180 144.5 C 166 144.5 160 133 146 131 L 12 124 C 4 124 0 133 0 145 C 0 157 5 162 9 166 C 5 170 0 175 0 187 C 0 199 4 208 12 208 L 146 201 C 160 199 166 187.5 180 187.5 Z",
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 612 138 C 640 138 656 114 642 90 C 630 72 596 74 596 62 C 596 48 638 36 686 42 C 714 45 724 60 744 60 C 782 60 814 0 882 0 C 954 0 1010 68 1010 166 C 1010 264 954 332 882 332 C 814 332 782 272 744 272 C 724 272 714 287 688 290 C 646 293 606 278 606 266 C 606 254 634 252 646 236 C 660 216 644 194 612 194 Z",
+      "headstockContourSvgPath": "M 180 144.5 C 168 144.5 162 136 148 134 L 12 124 C 4 124 0 133 0 145 C 0 157 5 162 9 166 C 5 170 0 175 0 187 C 0 199 4 208 12 208 L 148 198 C 162 196 168 187.5 180 187.5 Z",
+      "pickguardSvgPath": "M 636 138 C 650 124 656 102 646 82 C 662 80 686 92 712 96 C 742 100 768 98 788 112 L 788 228 C 786 248 776 266 756 268 C 730 270 710 254 684 254 C 664 254 652 248 652 238 C 660 222 652 206 636 194 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 136,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 139,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 142,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 196,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 193,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 190,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "neck",
@@ -307,38 +473,38 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 822,
-          "yMm": 234,
-          "diameterMm": 21
+          "xMm": 826,
+          "yMm": 236,
+          "diameterMm": 22
         },
         {
           "type": "volume",
-          "xMm": 866,
-          "yMm": 222,
-          "diameterMm": 21
+          "xMm": 868,
+          "yMm": 224,
+          "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 842,
-          "yMm": 274,
-          "diameterMm": 21
+          "xMm": 844,
+          "yMm": 276,
+          "diameterMm": 22
         },
         {
           "type": "tone",
           "xMm": 886,
-          "yMm": 262,
-          "diameterMm": 21
+          "yMm": 264,
+          "diameterMm": 22
         },
         {
           "type": "switch",
-          "xMm": 916,
-          "yMm": 228,
+          "xMm": 914,
+          "yMm": 232,
           "diameterMm": 15
         },
         {
           "type": "jack",
-          "xMm": 938,
-          "yMm": 266,
+          "xMm": 936,
+          "yMm": 268,
           "diameterMm": 15
         }
       ],
@@ -359,8 +525,8 @@
     "brand": "Ibanez",
     "model": "AZ2402 Prestige",
     "blueprintSpec": {
-      "accuracySource": "template_fallback",
-      "confidence": 0.8,
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 978,
@@ -368,18 +534,58 @@
         "bodyWidth": 312,
         "bodyThickness": 44,
         "scaleLength": 648,
-        "nutXMm": 172,
+        "nutXMm": 192,
         "nutWidth": 42,
         "neckWidth12f": 52,
-        "frets": 24
+        "frets": 24,
+        "neckJointFret": 18
       },
-      "bodyContourSvgPath": "M 614 128 C 592 128 574 108 554 88 C 538 72 526 72 526 62 C 526 42 570 28 636 30 C 678 32 692 50 716 50 C 756 50 792 0 854 0 C 924 0 978 64 978 156 C 978 248 926 312 858 312 C 796 312 764 264 728 264 C 696 264 676 280 640 276 C 594 270 558 258 558 238 C 558 222 596 220 622 204 C 632 198 626 184 614 184 Z",
-      "headstockContourSvgPath": "M 172 135 C 158 135 150 124 136 122 L 18 118 C 6 118 0 126 0 136 C 0 152 14 172 34 180 L 138 178 C 154 178 162 177 172 177 Z",
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 614 128 C 612 96 598 72 572 64 C 550 58 526 62 526 48 C 526 32 554 23 586 23.5 C 628 24 672 49 714 51 C 760 52 806 8 866 1.5 C 922 0 968 38 977 124 C 978 144 978 168 977 188 C 968 274 922 312 872 312 C 816 312 770 267 736 267.5 C 700 268 674 294 640 294 C 620 294 608 286 608 275 C 608 264 632 260 652 246 C 674 232 680 206 672 190 C 666 184 646 184 614 184 Z",
+      "headstockContourSvgPath": "M 192 135 C 178 135 170 120 158 117 L 18 160 C 6 165 0 176 0 188 C 0 196 10 198 28 197 L 124 195 C 140 195 144 200 150 200 C 158 200 166 182 178 178 C 184 177 188 177 192 177 Z",
+      "tuners": [
+        {
+          "xMm": 150,
+          "yMm": 134,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 126,
+          "yMm": 141,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 103,
+          "yMm": 148,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 79,
+          "yMm": 156,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 55,
+          "yMm": 163,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 31,
+          "yMm": 170,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "neck",
           "type": "humbucker",
-          "xMm": 684,
+          "xMm": 706,
           "yMm": 156,
           "widthMm": 38,
           "heightMm": 70,
@@ -388,7 +594,7 @@
         {
           "slot": "bridge",
           "type": "humbucker",
-          "xMm": 766,
+          "xMm": 790,
           "yMm": 156,
           "widthMm": 38,
           "heightMm": 70,
@@ -398,44 +604,45 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 804,
-          "yMm": 214,
-          "diameterMm": 20
+          "xMm": 806,
+          "yMm": 226,
+          "diameterMm": 22
         },
         {
           "type": "tone",
           "xMm": 858,
-          "yMm": 242,
-          "diameterMm": 20
+          "yMm": 281,
+          "diameterMm": 22
         },
         {
           "type": "switch",
-          "xMm": 824,
-          "yMm": 254,
+          "xMm": 790,
+          "yMm": 265,
           "diameterMm": 14
         },
         {
           "type": "switch",
-          "xMm": 834,
-          "yMm": 224,
+          "xMm": 830,
+          "yMm": 254,
           "diameterMm": 10
         },
         {
           "type": "jack",
-          "xMm": 912,
-          "yMm": 256,
+          "xMm": 900,
+          "yMm": 294,
           "diameterMm": 14
         }
       ],
       "bridge": {
         "type": "2-point-tremolo",
-        "xMm": 820,
+        "xMm": 840,
         "yMm": 156,
         "widthMm": 42,
         "heightMm": 82
       },
       "sourceUrls": [
-        "https://www.ibanez.com/jp/products/detail/az2402_5x_01.html"
+        "https://www.ibanez.com/jp/products/detail/az2402_5x_01.html",
+        "https://www.ibanez.com/common/product_artist_file/file/p_region_AZ2402_PPK_5X_01.png"
       ]
     }
   },
@@ -444,38 +651,79 @@
     "brand": "Fender",
     "model": "Player II Jazzmaster",
     "blueprintSpec": {
-      "accuracySource": "template_fallback",
-      "confidence": 0.8,
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 1025,
-        "bodyLength": 502,
+        "bodyLength": 482,
         "bodyWidth": 345,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 178,
+        "nutXMm": 191,
         "nutWidth": 42,
         "neckWidth12f": 52,
-        "frets": 22
+        "frets": 22,
+        "neckJointFret": 16
       },
-      "bodyContourSvgPath": "M 606 144.5 C 584 144.5 568 124 548 102 C 534 86 523 86 523 74 C 523 48 568 30 634 34 C 672 36 682 60 706 60 C 750 60 792 0 866 0 C 954 0 1025 56 1025 148 C 1025 244 966 345 886 345 C 824 345 796 286 760 286 C 718 286 686 306 644 302 C 594 298 566 284 566 262 C 566 242 592 234 608 220 C 616 212 614 200.5 606 200.5 Z",
-      "headstockContourSvgPath": "M 178 151.5 C 164 151.5 156 136 142 134 L 44 128 C 18 126 0 140 0 162 C 0 186 18 212 44 214 C 80 216 108 196 140 194 C 158 193.5 166 193.5 178 193.5 Z",
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 594 145 C 594 114 584 96 566 82 C 550 70 543 66 543 54 C 543 40 564 36 588 36 C 628 36 668 58 708 59 C 754 60 806 6 876 0 C 948 0 1004 52 1019 154 C 1025 196 1025 248 1012 292 C 996 332 968 345 942 344.5 C 896 344 850 288 802 288 C 766 288 738 312 698 312 C 662 312 642 300 642 276 C 642 252 652 232 644 210 C 638 199 620 199 594 199 Z",
+      "headstockContourSvgPath": "M 191 151.5 C 178 151.5 172 139 160 139 L 30 178 C 12 183 0 194 0 208 C 0 224 14 234 30 234 C 46 234 52 213 66 213 C 88 213 118 227 142 227 C 154 227 160 202 174 194 C 182 193.5 186 193.5 191 193.5 Z",
+      "pickguardSvgPath": "M 656 145 L 656 199 C 662 220 658 248 654 274 C 650 294 666 303 696 303 C 734 303 760 278 800 278 C 844 278 880 314 912 328 C 924 332 930 322 922 306 C 908 278 880 250 854 228 C 844 218 832 212 826 206 L 826 126 C 816 114 786 114 748 100 C 696 82 646 72 606 72 C 594 72 590 80 598 92 C 610 110 618 128 618 145 Z",
+      "tuners": [
+        {
+          "xMm": 154,
+          "yMm": 155,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 130,
+          "yMm": 162,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 105,
+          "yMm": 169,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 81,
+          "yMm": 176,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 56,
+          "yMm": 183,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 32,
+          "yMm": 190,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "neck",
           "type": "single",
-          "xMm": 676,
+          "xMm": 688,
           "yMm": 172.5,
-          "widthMm": 46,
+          "widthMm": 42,
           "heightMm": 92,
           "tiltDeg": 0
         },
         {
           "slot": "bridge",
           "type": "single",
-          "xMm": 768,
+          "xMm": 788,
           "yMm": 172.5,
-          "widthMm": 46,
+          "widthMm": 42,
           "heightMm": 92,
           "tiltDeg": 0
         }
@@ -483,38 +731,39 @@
       "controls": [
         {
           "type": "switch",
-          "xMm": 652,
-          "yMm": 266,
+          "xMm": 694,
+          "yMm": 276,
           "diameterMm": 16
         },
         {
           "type": "volume",
-          "xMm": 816,
-          "yMm": 256,
+          "xMm": 802,
+          "yMm": 254,
           "diameterMm": 20
         },
         {
           "type": "tone",
-          "xMm": 862,
-          "yMm": 274,
+          "xMm": 853,
+          "yMm": 268,
           "diameterMm": 20
         },
         {
           "type": "jack",
           "xMm": 904,
-          "yMm": 288,
+          "yMm": 302,
           "diameterMm": 15
         }
       ],
       "bridge": {
         "type": "jazzmaster-tremolo",
-        "xMm": 826,
+        "xMm": 839,
         "yMm": 172.5,
         "widthMm": 36,
         "heightMm": 84
       },
       "sourceUrls": [
-        "https://www.fender.com/products/player-ii-jazzmaster"
+        "https://www.fender.com/products/player-ii-jazzmaster",
+        "https://www.fmicassets.com/Damroot/eCommPNG/10121/0140590530_fen_ins_frt_1_rr.png"
       ]
     }
   },
@@ -524,7 +773,7 @@
     "model": "Custom Shop J-45 50s Original with HiFi DNA",
     "blueprintSpec": {
       "accuracySource": "template_fallback",
-      "confidence": 0.68,
+      "confidence": 0.78,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 1034,
@@ -535,15 +784,56 @@
         "nutXMm": 178,
         "nutWidth": 43.8,
         "neckWidth12f": 54,
-        "frets": 22
+        "frets": 20,
+        "neckJointFret": 14
       },
-      "bodyContourSvgPath": "M 526 173 C 526 112 574 52 642 52 C 684 52 700 68 728 68 C 768 68 804 0 886 0 C 972 0 1034 80 1034 203 C 1034 326 972 406 886 406 C 804 406 768 338 728 338 C 700 338 684 354 642 354 C 574 354 526 294 526 233 Z",
-      "headstockContourSvgPath": "M 178 181.1 C 164 181.1 158 170 144 168 L 12 162 C 4 162 0 170 0 182 C 0 194 5 199 9 203 C 5 207 0 212 0 224 C 0 236 4 244 12 244 L 144 238 C 158 236 164 224.9 178 224.9 Z",
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 526 174 C 530 116 574 56 642 56 C 684 56 700 68 726 68 C 766 68 802 0 886 0 C 972 0 1034 78 1034 203 C 1034 328 972 406 886 406 C 802 406 766 338 726 338 C 700 338 684 350 642 350 C 574 350 530 290 526 232 Z",
+      "headstockContourSvgPath": "M 178 181.1 C 166 181.1 160 172 146 170 L 12 162 C 4 162 0 170 0 182 C 0 194 5 199 9 203 C 5 207 0 212 0 224 C 0 236 4 244 12 244 L 146 236 C 160 234 166 224.9 178 224.9 Z",
+      "pickguardSvgPath": "M 622 238 C 636 254 654 261 674 261 C 698 261 718 246 730 226 C 750 230 770 242 776 258 C 782 276 774 316 752 324 C 728 332 706 318 682 318 C 656 318 632 326 608 310 C 584 294 584 252 622 238 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 174,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 176,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 179,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 232,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 230,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 227,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "soundhole",
           "type": "soundhole",
-          "xMm": 682,
+          "xMm": 674,
           "yMm": 203,
           "widthMm": 100,
           "heightMm": 100,
@@ -553,14 +843,14 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 682,
-          "yMm": 156,
+          "xMm": 664,
+          "yMm": 158,
           "diameterMm": 10
         },
         {
           "type": "tone",
-          "xMm": 700,
-          "yMm": 158,
+          "xMm": 686,
+          "yMm": 160,
           "diameterMm": 10
         },
         {
@@ -588,7 +878,7 @@
     "model": "Modern Black",
     "blueprintSpec": {
       "accuracySource": "template_fallback",
-      "confidence": 0.66,
+      "confidence": 0.78,
       "coordinateSpace": "mm_top_down_v1",
       "dimensionsMm": {
         "totalLength": 1028,
@@ -599,32 +889,72 @@
         "nutXMm": 176,
         "nutWidth": 45,
         "neckWidth12f": 55.5,
-        "frets": 20
+        "frets": 20,
+        "neckJointFret": 14
       },
-      "bodyContourSvgPath": "M 536 162 C 536 106 580 50 640 50 C 680 50 694 74 722 74 C 766 74 802 0 882 0 C 966 0 1028 76 1028 192 C 1028 308 966 384 882 384 C 802 384 766 310 722 310 C 694 310 676 328 640 324 C 614 320 604 302 604 282 C 604 256 592 238 564 230 C 548 225 536 226 536 222 Z",
-      "headstockContourSvgPath": "M 176 169.5 C 162 169.5 156 158 142 156 L 16 152 C 6 152 0 172 0 192 C 0 212 6 232 16 232 L 142 228 C 156 226 162 214.5 176 214.5 Z",
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 536 163 C 540 108 580 48 638 48 C 678 48 694 76 724 76 C 768 76 804 0 884 0 C 966 0 1028 76 1028 192 C 1028 308 966 384 884 384 C 804 384 768 308 724 308 C 694 308 672 324 636 318 C 608 314 596 296 596 274 C 596 250 584 234 562 226 C 548 222 536 223 536 221 Z",
+      "headstockContourSvgPath": "M 176 169.5 C 164 169.5 158 160 144 158 L 16 152 C 6 152 0 164 0 176 C 0 184 4 189 8 192 C 4 195 0 200 0 208 C 0 220 6 232 16 232 L 144 226 C 158 224 164 214.5 176 214.5 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 164,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 166,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 168,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 220,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 218,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 216,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
       "pickups": [
         {
           "slot": "soundhole",
           "type": "soundhole",
-          "xMm": 676,
+          "xMm": 684,
           "yMm": 192,
-          "widthMm": 98,
-          "heightMm": 98,
+          "widthMm": 96,
+          "heightMm": 96,
           "tiltDeg": 0
         }
       ],
       "controls": [
         {
           "type": "volume",
-          "xMm": 676,
-          "yMm": 146,
+          "xMm": 674,
+          "yMm": 148,
           "diameterMm": 10
         },
         {
           "type": "tone",
           "xMm": 694,
-          "yMm": 148,
+          "yMm": 150,
           "diameterMm": 10
         },
         {
