@@ -9,7 +9,7 @@
  *   - 판매중인데 가격/이미지/사양이 없는 항목 집계
  *   - 중고 전용(중고존재) 항목에 신품 표식이 섞이지 않았는지
  *   - reviews.*.json 배열 스키마, https 출처 URL, 평점 범위(0~5) 검증
- *   - blueprints.*.json 배열 스키마, mm_top_down_v1 좌표계·SVG Path·브릿지 정합성 검증
+ *   - blueprints.*.json 배열 스키마, mm_top_down_v2 좌표계·SVG Path·브릿지 정합성 검증
  *   - 전체 제조사 대비 모델·공식·가격·리뷰 커버리지 통계 집계
  *   - 이미지 / 공식 페이지 / 도면 URL 실제 응답 (403 은 '확인 불가'로 따로 집계)
  *  결과: backend/data/audit_report.json
@@ -230,7 +230,7 @@ for (const rf of reviewFiles) {
   });
 }
 
-// blueprints.*.json 스키마·좌표계(mm_top_down_v1)·SVG Path·카탈로그 정합성 검증
+// blueprints.*.json 스키마·좌표계(mm_top_down_v2)·SVG Path·카탈로그 정합성 검증
 const BP_ACCURACY_SOURCES = new Set(["official_exact", "image_estimated", "template_fallback"]);
 const BP_HEADSTOCK_STYLES = new Set(["6-in-line-stepped", "3+3-angled", "6-in-line-angled"]);
 const BP_TUNER_SIDES = new Set(["top", "bottom"]);
@@ -426,8 +426,8 @@ for (const bf of blueprintFiles) {
       return;
     }
 
-    if (spec.coordinateSpace !== "mm_top_down_v1") {
-      add(ref, "error", `blueprintSpec.coordinateSpace 는 'mm_top_down_v1' 이어야 함 (현재: ${spec.coordinateSpace})`);
+    if (spec.coordinateSpace !== "mm_top_down_v2") {
+      add(ref, "error", `blueprintSpec.coordinateSpace 는 'mm_top_down_v2' 이어야 함 (현재: ${spec.coordinateSpace})`);
     }
     if (!BP_ACCURACY_SOURCES.has(spec.accuracySource)) {
       add(ref, "error", `blueprintSpec.accuracySource 허용값 위반: ${spec.accuracySource}`);
@@ -458,7 +458,7 @@ for (const bf of blueprintFiles) {
       ["bodyWidth", 200, 480],
       ["bodyThickness", 20, 160],
       ["scaleLength", 550, 762],
-      ["nutXMm", 50, 300],
+      ["nutXMm", 300, 1250],
       ["nutWidth", 35, 65],
       ["neckWidth12f", 42, 80],
       ["frets", 12, 30],
@@ -478,8 +478,15 @@ for (const bf of blueprintFiles) {
       if (d.neckWidth12f < d.nutWidth) {
         add(ref, "error", `dimensionsMm.neckWidth12f(${d.neckWidth12f}) < nutWidth(${d.nutWidth})`);
       }
-      if (d.nutXMm + d.scaleLength >= d.totalLength) {
-        add(ref, "error", `nutXMm(${d.nutXMm}) + scaleLength(${d.scaleLength}) >= totalLength(${d.totalLength})`);
+      if (d.nutXMm < d.totalLength - 320 || d.nutXMm > d.totalLength - 50) {
+        add(
+          ref,
+          "error",
+          `dimensionsMm.nutXMm(${d.nutXMm}) 가 허용 범위([${d.totalLength - 320}..${d.totalLength - 50}])를 벗어남`
+        );
+      }
+      if (d.nutXMm - d.scaleLength <= 0) {
+        add(ref, "error", `nutXMm(${d.nutXMm}) - scaleLength(${d.scaleLength}) <= 0`);
       }
       if (d.neckJointFret !== undefined) {
         if (!Number.isInteger(d.neckJointFret) || d.neckJointFret < 1 || d.neckJointFret > d.frets) {
@@ -515,7 +522,7 @@ for (const bf of blueprintFiles) {
       validateClosedSvgPath(
         spec.headstockContourSvgPath,
         "headstockContourSvgPath",
-        { minX: 0, maxX: d.nutXMm, minY: 0, maxY: d.bodyWidth },
+        { minX: d.nutXMm, maxX: d.totalLength, minY: 0, maxY: d.bodyWidth },
         ref
       );
       if (spec.pickguardSvgPath !== undefined) {
@@ -541,7 +548,7 @@ for (const bf of blueprintFiles) {
             add(ref, "error", `tuners[${tIdx}] 가 객체가 아님`);
             return;
           }
-          if (!isFiniteNum(t.xMm) || (dimsOk && (t.xMm < 0 || t.xMm > d.nutXMm))) {
+          if (!isFiniteNum(t.xMm) || (dimsOk && (t.xMm < d.nutXMm || t.xMm > d.totalLength))) {
             add(ref, "error", `tuners[${tIdx}].xMm 범위 이상: ${t.xMm}`);
           }
           if (!isFiniteNum(t.yMm) || (dimsOk && (t.yMm < 0 || t.yMm > d.bodyWidth))) {
@@ -585,13 +592,13 @@ for (const bf of blueprintFiles) {
         if (dimsOk && (p.slot === "soundhole" || p.type === "soundhole") && isFiniteNum(p.xMm)) {
           const shRadius = isFiniteNum(p.radiusMm) ? p.radiusMm : isFiniteNum(p.widthMm) ? p.widthMm / 2 : NaN;
           if (isFiniteNum(shRadius) && shRadius > 0) {
-            const fretboardEndX = d.nutXMm + d.scaleLength * (1 - Math.pow(2, -d.frets / 12));
-            const soundholeLeftX = p.xMm - shRadius;
-            if (fretboardEndX > soundholeLeftX) {
+            const fretboardEndX = d.nutXMm - d.scaleLength * (1 - Math.pow(2, -d.frets / 12));
+            const soundholeRightX = p.xMm + shRadius;
+            if (fretboardEndX <= soundholeRightX) {
               add(
                 ref,
                 "error",
-                `지판 끝(${fretboardEndX.toFixed(2)}mm)이 사운드홀 좌단(${soundholeLeftX.toFixed(2)}mm)을 침범함`
+                `지판 끝(${fretboardEndX.toFixed(2)}mm)이 사운드홀 우단(${soundholeRightX.toFixed(2)}mm)을 침범함`
               );
             }
           }
@@ -603,13 +610,13 @@ for (const bf of blueprintFiles) {
       const sh = spec.soundhole;
       const shRadius = isFiniteNum(sh.radiusMm) ? sh.radiusMm : isFiniteNum(sh.widthMm) ? sh.widthMm / 2 : NaN;
       if (isFiniteNum(sh.xMm) && isFiniteNum(shRadius) && shRadius > 0) {
-        const fretboardEndX = d.nutXMm + d.scaleLength * (1 - Math.pow(2, -d.frets / 12));
-        const soundholeLeftX = sh.xMm - shRadius;
-        if (fretboardEndX > soundholeLeftX) {
+        const fretboardEndX = d.nutXMm - d.scaleLength * (1 - Math.pow(2, -d.frets / 12));
+        const soundholeRightX = sh.xMm + shRadius;
+        if (fretboardEndX <= soundholeRightX) {
           add(
             ref,
             "error",
-            `지판 끝(${fretboardEndX.toFixed(2)}mm)이 soundhole 좌단(${soundholeLeftX.toFixed(2)}mm)을 침범함`
+            `지판 끝(${fretboardEndX.toFixed(2)}mm)이 soundhole 우단(${soundholeRightX.toFixed(2)}mm)을 침범함`
           );
         }
       }
@@ -643,8 +650,8 @@ for (const bf of blueprintFiles) {
       if (!BP_BRIDGE_TYPES.has(br.type)) add(ref, "error", `bridge.type 허용값 위반: ${br.type}`);
       if (!isFiniteNum(br.xMm)) {
         add(ref, "error", `bridge.xMm 숫자 누락: ${br.xMm}`);
-      } else if (dimsOk && Math.abs(br.xMm - (d.nutXMm + d.scaleLength)) > 1e-6) {
-        add(ref, "error", `bridge.xMm(${br.xMm}) != nutXMm + scaleLength(${d.nutXMm + d.scaleLength})`);
+      } else if (dimsOk && Math.abs(br.xMm - (d.nutXMm - d.scaleLength)) > 1e-6) {
+        add(ref, "error", `bridge.xMm(${br.xMm}) != nutXMm - scaleLength(${d.nutXMm - d.scaleLength})`);
       }
       if (!isFiniteNum(br.yMm)) {
         add(ref, "error", `bridge.yMm 숫자 누락: ${br.yMm}`);

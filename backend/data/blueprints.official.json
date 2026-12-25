@@ -6,56 +6,56 @@
     "blueprintSpec": {
       "accuracySource": "image_estimated",
       "confidence": 0.94,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 984,
         "bodyLength": 460,
         "bodyWidth": 325,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 190,
+        "nutXMm": 794,
         "nutWidth": 42.8,
         "neckWidth12f": 52.4,
         "frets": 22,
         "neckJointFret": 17
       },
       "headstockStyle": "6-in-line-stepped",
-      "bodyContourSvgPath": "M 596 135 C 593 106 588 76 566 68 C 548 62 524 66 524 51 C 524 31 552 21 584 21.5 C 626 22 666 46 710 49 C 754 51 800 11 862 2 C 918 0 968 38 981 118 C 984 144 984 184 981 210 C 968 288 920 325 866 325 C 806 325 764 278 724 277.5 C 686 277 664 301.5 628 301.5 C 602 301.5 586 292 586 277 C 586 263 606 262 624 252 C 644 240 648 214 640 194 C 636 189 622 190 596 190 Z",
-      "headstockContourSvgPath": "M 190 141.1 C 178 141.1 172 128 160 127 L 30 166 C 12 171 0 181 0 194 C 0 209 14 219 30 219 C 45 219 52 200 66 198 C 88 196 116 210 138 210 C 150 210 156 192 172 185 C 180 183.9 185 183.9 190 183.9 Z",
-      "pickguardSvgPath": "M 656 135 L 656 190 C 656 218 650 246 626 262 C 610 272 598 272 598 280 C 598 288 618 292 640 288 C 672 282 694 268 728 268 C 766 268 806 296 846 310 C 864 316 874 312 872 300 C 868 280 850 254 836 228 C 828 212 822 204 820 196 L 820 124 C 822 104 810 92 790 92 C 758 92 726 116 692 118 C 668 119 644 110 626 110 C 618 110 618 118 626 128 C 634 136 644 135 656 135 Z",
+      "bodyContourSvgPath": "M 388 135 C 391 106 396 76 418 68 C 436 62 460 66 460 51 C 460 31 432 21 400 21.5 C 358 22 318 46 274 49 C 230 51 184 11 122 2 C 66 0 16 38 3 118 C 0 144 0 184 3 210 C 16 288 64 325 118 325 C 178 325 220 278 260 277.5 C 298 277 320 301.5 356 301.5 C 382 301.5 398 292 398 277 C 398 263 378 262 360 252 C 340 240 336 214 344 194 C 348 189 362 190 388 190 Z",
+      "headstockContourSvgPath": "M 794 141.1 C 806 141.1 812 128 824 127 L 954 166 C 972 171 984 181 984 194 C 984 209 970 219 954 219 C 939 219 932 200 918 198 C 896 196 868 210 846 210 C 834 210 828 192 812 185 C 804 183.9 799 183.9 794 183.9 Z",
+      "pickguardSvgPath": "M 328 135 L 328 190 C 328 218 334 246 358 262 C 374 272 386 272 386 280 C 386 288 366 292 344 288 C 312 282 290 268 256 268 C 218 268 178 296 138 310 C 120 316 110 312 112 300 C 116 280 134 254 148 228 C 156 212 162 204 164 196 L 164 124 C 162 104 174 92 194 92 C 226 92 258 116 292 118 C 316 119 340 110 358 110 C 366 110 366 118 358 128 C 350 136 340 135 328 135 Z",
       "tuners": [
         {
-          "xMm": 152,
+          "xMm": 832,
           "yMm": 143,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 128,
+          "xMm": 856,
           "yMm": 150,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 103,
+          "xMm": 881,
           "yMm": 157,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 79,
+          "xMm": 905,
           "yMm": 164,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 54,
+          "xMm": 930,
           "yMm": 171,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 30,
+          "xMm": 954,
           "yMm": 178,
           "side": "top",
           "diameterMm": 14
@@ -65,7 +65,7 @@
         {
           "slot": "neck",
           "type": "single",
-          "xMm": 678,
+          "xMm": 306,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
@@ -74,7 +74,7 @@
         {
           "slot": "middle",
           "type": "single",
-          "xMm": 737,
+          "xMm": 247,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
@@ -83,48 +83,48 @@
         {
           "slot": "bridge",
           "type": "single",
-          "xMm": 794,
+          "xMm": 190,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
-          "tiltDeg": -10
+          "tiltDeg": 10
         }
       ],
       "controls": [
         {
           "type": "volume",
-          "xMm": 802,
+          "xMm": 182,
           "yMm": 217,
           "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 822,
+          "xMm": 162,
           "yMm": 258,
           "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 852,
+          "xMm": 132,
           "yMm": 291,
           "diameterMm": 22
         },
         {
           "type": "switch",
-          "xMm": 778,
+          "xMm": 206,
           "yMm": 261,
           "diameterMm": 14
         },
         {
           "type": "jack",
-          "xMm": 896,
+          "xMm": 88,
           "yMm": 262,
           "diameterMm": 18
         }
       ],
       "bridge": {
         "type": "2-point-tremolo",
-        "xMm": 838,
+        "xMm": 146,
         "yMm": 162.5,
         "widthMm": 42,
         "heightMm": 83
@@ -142,56 +142,56 @@
     "blueprintSpec": {
       "accuracySource": "image_estimated",
       "confidence": 0.94,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 980,
         "bodyLength": 406,
         "bodyWidth": 325,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 186,
+        "nutXMm": 794,
         "nutWidth": 42.8,
         "neckWidth12f": 52.4,
         "frets": 22,
         "neckJointFret": 16
       },
       "headstockStyle": "6-in-line-stepped",
-      "bodyContourSvgPath": "M 588 135 C 580 114 574 96 574 72 C 574 36 594 23 626 23 C 662 23 688 48 720 48.5 C 758 48.5 804 10 866 1.5 C 922 0 968 24 977 88 C 980 128 980 198 977 238 C 968 300 924 325 870 325 C 810 325 764 278 722 277.5 C 686 277.5 660 302.5 624 302.5 C 596 302.5 578 292 578 274 C 578 256 604 256 626 242 C 644 230 648 210 638 194 C 632 189 612 190 588 190 Z",
-      "headstockContourSvgPath": "M 186 141.1 C 175 141.1 168 128 156 127 L 26 164 C 10 169 0 177 0 187 C 0 200 12 208 26 208 C 40 208 46 196 58 196 C 74 196 86 204.5 100 204.5 C 120 204.5 138 188 164 185 C 174 183.9 180 183.9 186 183.9 Z",
-      "pickguardSvgPath": "M 652 135 L 652 190 C 656 212 652 238 626 254 C 604 266 590 266 590 276 C 590 289 612 294 636 292 C 668 288 688 268 720 268 C 738 268 756 274 768 280 L 768 242 L 768 206 L 768 85 C 744 76 708 78 674 90 C 644 100 618 116 610 135 Z",
+      "bodyContourSvgPath": "M 392 135 C 400 114 406 96 406 72 C 406 36 386 23 354 23 C 318 23 292 48 260 48.5 C 222 48.5 176 10 114 1.5 C 58 0 12 24 3 88 C 0 128 0 198 3 238 C 12 300 56 325 110 325 C 170 325 216 278 258 277.5 C 294 277.5 320 302.5 356 302.5 C 384 302.5 402 292 402 274 C 402 256 376 256 354 242 C 336 230 332 210 342 194 C 348 189 368 190 392 190 Z",
+      "headstockContourSvgPath": "M 794 141.1 C 805 141.1 812 128 824 127 L 954 164 C 970 169 980 177 980 187 C 980 200 968 208 954 208 C 940 208 934 196 922 196 C 906 196 894 204.5 880 204.5 C 860 204.5 842 188 816 185 C 806 183.9 800 183.9 794 183.9 Z",
+      "pickguardSvgPath": "M 328 135 L 328 190 C 324 212 328 238 354 254 C 376 266 390 266 390 276 C 390 289 368 294 344 292 C 312 288 292 268 260 268 C 242 268 224 274 212 280 L 212 242 L 212 206 L 212 85 C 236 76 272 78 306 90 C 336 100 362 116 370 135 Z",
       "tuners": [
         {
-          "xMm": 149,
+          "xMm": 831,
           "yMm": 142,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 125,
+          "xMm": 855,
           "yMm": 149,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 100,
+          "xMm": 880,
           "yMm": 156,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 76,
+          "xMm": 904,
           "yMm": 163,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 51,
+          "xMm": 929,
           "yMm": 170,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 27,
+          "xMm": 953,
           "yMm": 177,
           "side": "top",
           "diameterMm": 14
@@ -201,7 +201,7 @@
         {
           "slot": "neck",
           "type": "single",
-          "xMm": 672,
+          "xMm": 308,
           "yMm": 162.5,
           "widthMm": 16,
           "heightMm": 66,
@@ -210,42 +210,42 @@
         {
           "slot": "bridge",
           "type": "single",
-          "xMm": 786,
+          "xMm": 194,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 72,
-          "tiltDeg": -12
+          "tiltDeg": 12
         }
       ],
       "controls": [
         {
           "type": "switch",
-          "xMm": 792,
+          "xMm": 188,
           "yMm": 261,
           "diameterMm": 14
         },
         {
           "type": "volume",
-          "xMm": 834,
+          "xMm": 146,
           "yMm": 261,
           "diameterMm": 19
         },
         {
           "type": "tone",
-          "xMm": 896,
+          "xMm": 84,
           "yMm": 262,
           "diameterMm": 19
         },
         {
           "type": "jack",
-          "xMm": 938,
+          "xMm": 42,
           "yMm": 292,
           "diameterMm": 14
         }
       ],
       "bridge": {
         "type": "tele-ashtray",
-        "xMm": 834,
+        "xMm": 146,
         "yMm": 162.5,
         "widthMm": 52,
         "heightMm": 76
@@ -263,56 +263,56 @@
     "blueprintSpec": {
       "accuracySource": "template_fallback",
       "confidence": 0.84,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 1005,
         "bodyLength": 446,
         "bodyWidth": 330,
         "bodyThickness": 50.8,
         "scaleLength": 628,
-        "nutXMm": 180,
+        "nutXMm": 825,
         "nutWidth": 43.05,
         "neckWidth12f": 52.5,
         "frets": 22,
         "neckJointFret": 16
       },
       "headstockStyle": "3+3-angled",
-      "bodyContourSvgPath": "M 559 137.5 C 561 96 590 50 642 50 C 684 50 698 73 724 73 C 766 73 802 0 868 0 C 944 0 1005 68 1005 165 C 1005 262 944 330 868 330 C 802 330 766 257 724 257 C 694 257 672 280 636 276 C 608 273 590 264 590 250 C 590 240 606 239 616 226 C 624 214 614 193 580 192.5 L 559 192.5 Z",
-      "headstockContourSvgPath": "M 180 143.5 C 168 143.5 162 135 148 133 L 12 123 C 4 123 0 132 0 144 C 0 156 5 161 9 165 C 5 169 0 174 0 186 C 0 198 4 207 12 207 L 148 197 C 162 195 168 186.5 180 186.5 Z",
-      "pickguardSvgPath": "M 636 202 L 786 202 C 790 226 786 256 774 264 C 758 272 738 250 704 252 C 668 254 636 244 632 224 C 630 212 633 206 636 202 Z",
+      "bodyContourSvgPath": "M 446 137.5 C 444 96 415 50 363 50 C 321 50 307 73 281 73 C 239 73 203 0 137 0 C 61 0 0 68 0 165 C 0 262 61 330 137 330 C 203 330 239 257 281 257 C 311 257 333 280 369 276 C 397 273 415 264 415 250 C 415 240 399 239 389 226 C 381 214 391 193 425 192.5 L 446 192.5 Z",
+      "headstockContourSvgPath": "M 825 143.5 C 837 143.5 843 135 857 133 L 993 123 C 1001 123 1005 132 1005 144 C 1005 156 1000 161 996 165 C 1000 169 1005 174 1005 186 C 1005 198 1001 207 993 207 L 857 197 C 843 195 837 186.5 825 186.5 Z",
+      "pickguardSvgPath": "M 369 202 L 219 202 C 215 226 219 256 231 264 C 247 272 267 250 301 252 C 337 254 369 244 373 224 C 375 212 372 206 369 202 Z",
       "tuners": [
         {
-          "xMm": 44,
+          "xMm": 961,
           "yMm": 135,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 925,
           "yMm": 138,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 889,
           "yMm": 141,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 44,
+          "xMm": 961,
           "yMm": 195,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 925,
           "yMm": 192,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 889,
           "yMm": 189,
           "side": "bottom",
           "diameterMm": 14
@@ -322,7 +322,7 @@
         {
           "slot": "neck",
           "type": "humbucker",
-          "xMm": 664,
+          "xMm": 341,
           "yMm": 165,
           "widthMm": 38,
           "heightMm": 70,
@@ -331,7 +331,7 @@
         {
           "slot": "bridge",
           "type": "humbucker",
-          "xMm": 762,
+          "xMm": 243,
           "yMm": 165,
           "widthMm": 38,
           "heightMm": 70,
@@ -341,44 +341,44 @@
       "controls": [
         {
           "type": "switch",
-          "xMm": 640,
+          "xMm": 365,
           "yMm": 84,
           "diameterMm": 16
         },
         {
           "type": "volume",
-          "xMm": 822,
+          "xMm": 183,
           "yMm": 238,
           "diameterMm": 24
         },
         {
           "type": "volume",
-          "xMm": 864,
+          "xMm": 141,
           "yMm": 220,
           "diameterMm": 24
         },
         {
           "type": "tone",
-          "xMm": 856,
+          "xMm": 149,
           "yMm": 282,
           "diameterMm": 24
         },
         {
           "type": "tone",
-          "xMm": 898,
+          "xMm": 107,
           "yMm": 264,
           "diameterMm": 24
         },
         {
           "type": "jack",
-          "xMm": 946,
+          "xMm": 59,
           "yMm": 286,
           "diameterMm": 14
         }
       ],
       "bridge": {
         "type": "tune-o-matic",
-        "xMm": 808,
+        "xMm": 197,
         "yMm": 165,
         "widthMm": 46,
         "heightMm": 84
@@ -395,56 +395,56 @@
     "blueprintSpec": {
       "accuracySource": "template_fallback",
       "confidence": 0.84,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 1010,
         "bodyLength": 414,
         "bodyWidth": 332,
         "bodyThickness": 34.9,
         "scaleLength": 628,
-        "nutXMm": 180,
+        "nutXMm": 830,
         "nutWidth": 43.05,
         "neckWidth12f": 52.5,
         "frets": 22,
         "neckJointFret": 20
       },
       "headstockStyle": "3+3-angled",
-      "bodyContourSvgPath": "M 612 138 C 640 138 656 114 642 90 C 630 72 596 74 596 62 C 596 48 638 36 686 42 C 714 45 724 60 744 60 C 782 60 814 0 882 0 C 954 0 1010 68 1010 166 C 1010 264 954 332 882 332 C 814 332 782 272 744 272 C 724 272 714 287 688 290 C 646 293 606 278 606 266 C 606 254 634 252 646 236 C 660 216 644 194 612 194 Z",
-      "headstockContourSvgPath": "M 180 144.5 C 168 144.5 162 136 148 134 L 12 124 C 4 124 0 133 0 145 C 0 157 5 162 9 166 C 5 170 0 175 0 187 C 0 199 4 208 12 208 L 148 198 C 162 196 168 187.5 180 187.5 Z",
-      "pickguardSvgPath": "M 636 138 C 650 124 656 102 646 82 C 662 80 686 92 712 96 C 742 100 768 98 788 112 L 788 228 C 786 248 776 266 756 268 C 730 270 710 254 684 254 C 664 254 652 248 652 238 C 660 222 652 206 636 194 Z",
+      "bodyContourSvgPath": "M 398 138 C 370 138 354 114 368 90 C 380 72 414 74 414 62 C 414 48 372 36 324 42 C 296 45 286 60 266 60 C 228 60 196 0 128 0 C 56 0 0 68 0 166 C 0 264 56 332 128 332 C 196 332 228 272 266 272 C 286 272 296 287 322 290 C 364 293 404 278 404 266 C 404 254 376 252 364 236 C 350 216 366 194 398 194 Z",
+      "headstockContourSvgPath": "M 830 144.5 C 842 144.5 848 136 862 134 L 998 124 C 1006 124 1010 133 1010 145 C 1010 157 1005 162 1001 166 C 1005 170 1010 175 1010 187 C 1010 199 1006 208 998 208 L 862 198 C 848 196 842 187.5 830 187.5 Z",
+      "pickguardSvgPath": "M 374 138 C 360 124 354 102 364 82 C 348 80 324 92 298 96 C 268 100 242 98 222 112 L 222 228 C 224 248 234 266 254 268 C 280 270 300 254 326 254 C 346 254 358 248 358 238 C 350 222 358 206 374 194 Z",
       "tuners": [
         {
-          "xMm": 44,
+          "xMm": 966,
           "yMm": 136,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 930,
           "yMm": 139,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 894,
           "yMm": 142,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 44,
+          "xMm": 966,
           "yMm": 196,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 930,
           "yMm": 193,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 894,
           "yMm": 190,
           "side": "bottom",
           "diameterMm": 14
@@ -454,7 +454,7 @@
         {
           "slot": "neck",
           "type": "humbucker",
-          "xMm": 668,
+          "xMm": 342,
           "yMm": 166,
           "widthMm": 38,
           "heightMm": 70,
@@ -463,7 +463,7 @@
         {
           "slot": "bridge",
           "type": "humbucker",
-          "xMm": 762,
+          "xMm": 248,
           "yMm": 166,
           "widthMm": 38,
           "heightMm": 70,
@@ -473,44 +473,44 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 826,
+          "xMm": 184,
           "yMm": 236,
           "diameterMm": 22
         },
         {
           "type": "volume",
-          "xMm": 868,
+          "xMm": 142,
           "yMm": 224,
           "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 844,
+          "xMm": 166,
           "yMm": 276,
           "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 886,
+          "xMm": 124,
           "yMm": 264,
           "diameterMm": 22
         },
         {
           "type": "switch",
-          "xMm": 914,
+          "xMm": 96,
           "yMm": 232,
           "diameterMm": 15
         },
         {
           "type": "jack",
-          "xMm": 936,
+          "xMm": 74,
           "yMm": 268,
           "diameterMm": 15
         }
       ],
       "bridge": {
         "type": "tune-o-matic",
-        "xMm": 808,
+        "xMm": 202,
         "yMm": 166,
         "widthMm": 46,
         "heightMm": 84
@@ -527,55 +527,55 @@
     "blueprintSpec": {
       "accuracySource": "image_estimated",
       "confidence": 0.94,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 978,
         "bodyLength": 452,
         "bodyWidth": 312,
         "bodyThickness": 44,
         "scaleLength": 648,
-        "nutXMm": 192,
+        "nutXMm": 786,
         "nutWidth": 42,
         "neckWidth12f": 52,
         "frets": 24,
         "neckJointFret": 18
       },
       "headstockStyle": "6-in-line-stepped",
-      "bodyContourSvgPath": "M 614 128 C 612 96 598 72 572 64 C 550 58 526 62 526 48 C 526 32 554 23 586 23.5 C 628 24 672 49 714 51 C 760 52 806 8 866 1.5 C 922 0 968 38 977 124 C 978 144 978 168 977 188 C 968 274 922 312 872 312 C 816 312 770 267 736 267.5 C 700 268 674 294 640 294 C 620 294 608 286 608 275 C 608 264 632 260 652 246 C 674 232 680 206 672 190 C 666 184 646 184 614 184 Z",
-      "headstockContourSvgPath": "M 192 135 C 178 135 170 120 158 117 L 18 160 C 6 165 0 176 0 188 C 0 196 10 198 28 197 L 124 195 C 140 195 144 200 150 200 C 158 200 166 182 178 178 C 184 177 188 177 192 177 Z",
+      "bodyContourSvgPath": "M 364 128 C 366 96 380 72 406 64 C 428 58 452 62 452 48 C 452 32 424 23 392 23.5 C 350 24 306 49 264 51 C 218 52 172 8 112 1.5 C 56 0 10 38 1 124 C 0 144 0 168 1 188 C 10 274 56 312 106 312 C 162 312 208 267 242 267.5 C 278 268 304 294 338 294 C 358 294 370 286 370 275 C 370 264 346 260 326 246 C 304 232 298 206 306 190 C 312 184 332 184 364 184 Z",
+      "headstockContourSvgPath": "M 786 135 C 800 135 808 120 820 117 L 960 160 C 972 165 978 176 978 188 C 978 196 968 198 950 197 L 854 195 C 838 195 834 200 828 200 C 820 200 812 182 800 178 C 794 177 790 177 786 177 Z",
       "tuners": [
         {
-          "xMm": 150,
+          "xMm": 828,
           "yMm": 134,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 126,
+          "xMm": 852,
           "yMm": 141,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 103,
+          "xMm": 875,
           "yMm": 148,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 79,
+          "xMm": 899,
           "yMm": 156,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 55,
+          "xMm": 923,
           "yMm": 163,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 31,
+          "xMm": 947,
           "yMm": 170,
           "side": "top",
           "diameterMm": 14
@@ -585,7 +585,7 @@
         {
           "slot": "neck",
           "type": "humbucker",
-          "xMm": 706,
+          "xMm": 272,
           "yMm": 156,
           "widthMm": 38,
           "heightMm": 70,
@@ -594,7 +594,7 @@
         {
           "slot": "bridge",
           "type": "humbucker",
-          "xMm": 790,
+          "xMm": 188,
           "yMm": 156,
           "widthMm": 38,
           "heightMm": 70,
@@ -604,38 +604,38 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 806,
+          "xMm": 172,
           "yMm": 226,
           "diameterMm": 22
         },
         {
           "type": "tone",
-          "xMm": 858,
+          "xMm": 120,
           "yMm": 281,
           "diameterMm": 22
         },
         {
           "type": "switch",
-          "xMm": 790,
+          "xMm": 188,
           "yMm": 265,
           "diameterMm": 14
         },
         {
           "type": "switch",
-          "xMm": 830,
+          "xMm": 148,
           "yMm": 254,
           "diameterMm": 10
         },
         {
           "type": "jack",
-          "xMm": 900,
+          "xMm": 78,
           "yMm": 294,
           "diameterMm": 14
         }
       ],
       "bridge": {
         "type": "2-point-tremolo",
-        "xMm": 840,
+        "xMm": 138,
         "yMm": 156,
         "widthMm": 42,
         "heightMm": 82
@@ -653,56 +653,56 @@
     "blueprintSpec": {
       "accuracySource": "image_estimated",
       "confidence": 0.94,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 1025,
         "bodyLength": 482,
         "bodyWidth": 345,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 191,
+        "nutXMm": 834,
         "nutWidth": 42,
         "neckWidth12f": 52,
         "frets": 22,
         "neckJointFret": 16
       },
       "headstockStyle": "6-in-line-stepped",
-      "bodyContourSvgPath": "M 594 145 C 594 114 584 96 566 82 C 550 70 543 66 543 54 C 543 40 564 36 588 36 C 628 36 668 58 708 59 C 754 60 806 6 876 0 C 948 0 1004 52 1019 154 C 1025 196 1025 248 1012 292 C 996 332 968 345 942 344.5 C 896 344 850 288 802 288 C 766 288 738 312 698 312 C 662 312 642 300 642 276 C 642 252 652 232 644 210 C 638 199 620 199 594 199 Z",
-      "headstockContourSvgPath": "M 191 151.5 C 178 151.5 172 139 160 139 L 30 178 C 12 183 0 194 0 208 C 0 224 14 234 30 234 C 46 234 52 213 66 213 C 88 213 118 227 142 227 C 154 227 160 202 174 194 C 182 193.5 186 193.5 191 193.5 Z",
-      "pickguardSvgPath": "M 656 145 L 656 199 C 662 220 658 248 654 274 C 650 294 666 303 696 303 C 734 303 760 278 800 278 C 844 278 880 314 912 328 C 924 332 930 322 922 306 C 908 278 880 250 854 228 C 844 218 832 212 826 206 L 826 126 C 816 114 786 114 748 100 C 696 82 646 72 606 72 C 594 72 590 80 598 92 C 610 110 618 128 618 145 Z",
+      "bodyContourSvgPath": "M 431 145 C 431 114 441 96 459 82 C 475 70 482 66 482 54 C 482 40 461 36 437 36 C 397 36 357 58 317 59 C 271 60 219 6 149 0 C 77 0 21 52 6 154 C 0 196 0 248 13 292 C 29 332 57 345 83 344.5 C 129 344 175 288 223 288 C 259 288 287 312 327 312 C 363 312 383 300 383 276 C 383 252 373 232 381 210 C 387 199 405 199 431 199 Z",
+      "headstockContourSvgPath": "M 834 151.5 C 847 151.5 853 139 865 139 L 995 178 C 1013 183 1025 194 1025 208 C 1025 224 1011 234 995 234 C 979 234 973 213 959 213 C 937 213 907 227 883 227 C 871 227 865 202 851 194 C 843 193.5 839 193.5 834 193.5 Z",
+      "pickguardSvgPath": "M 369 145 L 369 199 C 363 220 367 248 371 274 C 375 294 359 303 329 303 C 291 303 265 278 225 278 C 181 278 145 314 113 328 C 101 332 95 322 103 306 C 117 278 145 250 171 228 C 181 218 193 212 199 206 L 199 126 C 209 114 239 114 277 100 C 329 82 379 72 419 72 C 431 72 435 80 427 92 C 415 110 407 128 407 145 Z",
       "tuners": [
         {
-          "xMm": 154,
+          "xMm": 871,
           "yMm": 155,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 130,
+          "xMm": 895,
           "yMm": 162,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 105,
+          "xMm": 920,
           "yMm": 169,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 81,
+          "xMm": 944,
           "yMm": 176,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 56,
+          "xMm": 969,
           "yMm": 183,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 32,
+          "xMm": 993,
           "yMm": 190,
           "side": "top",
           "diameterMm": 14
@@ -712,7 +712,7 @@
         {
           "slot": "neck",
           "type": "single",
-          "xMm": 688,
+          "xMm": 337,
           "yMm": 172.5,
           "widthMm": 42,
           "heightMm": 92,
@@ -721,7 +721,7 @@
         {
           "slot": "bridge",
           "type": "single",
-          "xMm": 788,
+          "xMm": 237,
           "yMm": 172.5,
           "widthMm": 42,
           "heightMm": 92,
@@ -731,32 +731,32 @@
       "controls": [
         {
           "type": "switch",
-          "xMm": 694,
+          "xMm": 331,
           "yMm": 276,
           "diameterMm": 16
         },
         {
           "type": "volume",
-          "xMm": 802,
+          "xMm": 223,
           "yMm": 254,
           "diameterMm": 20
         },
         {
           "type": "tone",
-          "xMm": 853,
+          "xMm": 172,
           "yMm": 268,
           "diameterMm": 20
         },
         {
           "type": "jack",
-          "xMm": 904,
+          "xMm": 121,
           "yMm": 302,
           "diameterMm": 15
         }
       ],
       "bridge": {
         "type": "jazzmaster-tremolo",
-        "xMm": 839,
+        "xMm": 186,
         "yMm": 172.5,
         "widthMm": 36,
         "heightMm": 84
@@ -774,56 +774,56 @@
     "blueprintSpec": {
       "accuracySource": "template_fallback",
       "confidence": 0.78,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 1034,
         "bodyLength": 508,
         "bodyWidth": 406,
         "bodyThickness": 118,
         "scaleLength": 629,
-        "nutXMm": 178,
+        "nutXMm": 856,
         "nutWidth": 43.8,
         "neckWidth12f": 54,
         "frets": 20,
         "neckJointFret": 14
       },
       "headstockStyle": "3+3-angled",
-      "bodyContourSvgPath": "M 526 174 C 530 116 574 56 642 56 C 684 56 700 68 726 68 C 766 68 802 0 886 0 C 972 0 1034 78 1034 203 C 1034 328 972 406 886 406 C 802 406 766 338 726 338 C 700 338 684 350 642 350 C 574 350 530 290 526 232 Z",
-      "headstockContourSvgPath": "M 178 181.1 C 166 181.1 160 172 146 170 L 12 162 C 4 162 0 170 0 182 C 0 194 5 199 9 203 C 5 207 0 212 0 224 C 0 236 4 244 12 244 L 146 236 C 160 234 166 224.9 178 224.9 Z",
-      "pickguardSvgPath": "M 622 238 C 636 254 654 261 674 261 C 698 261 718 246 730 226 C 750 230 770 242 776 258 C 782 276 774 316 752 324 C 728 332 706 318 682 318 C 656 318 632 326 608 310 C 584 294 584 252 622 238 Z",
+      "bodyContourSvgPath": "M 508 174 C 504 116 460 56 392 56 C 350 56 334 68 308 68 C 268 68 232 0 148 0 C 62 0 0 78 0 203 C 0 328 62 406 148 406 C 232 406 268 338 308 338 C 334 338 350 350 392 350 C 460 350 504 290 508 232 Z",
+      "headstockContourSvgPath": "M 856 181.1 C 868 181.1 874 172 888 170 L 1022 162 C 1030 162 1034 170 1034 182 C 1034 194 1029 199 1025 203 C 1029 207 1034 212 1034 224 C 1034 236 1030 244 1022 244 L 888 236 C 874 234 868 224.9 856 224.9 Z",
+      "pickguardSvgPath": "M 412 238 C 398 254 380 261 360 261 C 336 261 316 246 304 226 C 284 230 264 242 258 258 C 252 276 260 316 282 324 C 306 332 328 318 352 318 C 378 318 402 326 426 310 C 450 294 450 252 412 238 Z",
       "tuners": [
         {
-          "xMm": 44,
+          "xMm": 990,
           "yMm": 174,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 954,
           "yMm": 176,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 918,
           "yMm": 179,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 44,
+          "xMm": 990,
           "yMm": 232,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 954,
           "yMm": 230,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 918,
           "yMm": 227,
           "side": "bottom",
           "diameterMm": 14
@@ -833,7 +833,7 @@
         {
           "slot": "soundhole",
           "type": "soundhole",
-          "xMm": 674,
+          "xMm": 360,
           "yMm": 203,
           "widthMm": 100,
           "heightMm": 100,
@@ -843,26 +843,26 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 664,
+          "xMm": 370,
           "yMm": 158,
           "diameterMm": 10
         },
         {
           "type": "tone",
-          "xMm": 686,
+          "xMm": 348,
           "yMm": 160,
           "diameterMm": 10
         },
         {
           "type": "jack",
-          "xMm": 1024,
+          "xMm": 10,
           "yMm": 203,
           "diameterMm": 12
         }
       ],
       "bridge": {
         "type": "acoustic-saddle",
-        "xMm": 807,
+        "xMm": 227,
         "yMm": 203,
         "widthMm": 36,
         "heightMm": 152
@@ -879,55 +879,55 @@
     "blueprintSpec": {
       "accuracySource": "template_fallback",
       "confidence": 0.78,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 1028,
         "bodyLength": 492,
         "bodyWidth": 384,
         "bodyThickness": 104,
         "scaleLength": 648,
-        "nutXMm": 176,
+        "nutXMm": 852,
         "nutWidth": 45,
         "neckWidth12f": 55.5,
         "frets": 20,
         "neckJointFret": 14
       },
       "headstockStyle": "3+3-angled",
-      "bodyContourSvgPath": "M 536 163 C 540 108 580 48 638 48 C 678 48 694 76 724 76 C 768 76 804 0 884 0 C 966 0 1028 76 1028 192 C 1028 308 966 384 884 384 C 804 384 768 308 724 308 C 694 308 672 324 636 318 C 608 314 596 296 596 274 C 596 250 584 234 562 226 C 548 222 536 223 536 221 Z",
-      "headstockContourSvgPath": "M 176 169.5 C 164 169.5 158 160 144 158 L 16 152 C 6 152 0 164 0 176 C 0 184 4 189 8 192 C 4 195 0 200 0 208 C 0 220 6 232 16 232 L 144 226 C 158 224 164 214.5 176 214.5 Z",
+      "bodyContourSvgPath": "M 492 163 C 488 108 448 48 390 48 C 350 48 334 76 304 76 C 260 76 224 0 144 0 C 62 0 0 76 0 192 C 0 308 62 384 144 384 C 224 384 260 308 304 308 C 334 308 356 324 392 318 C 420 314 432 296 432 274 C 432 250 444 234 466 226 C 480 222 492 223 492 221 Z",
+      "headstockContourSvgPath": "M 852 169.5 C 864 169.5 870 160 884 158 L 1012 152 C 1022 152 1028 164 1028 176 C 1028 184 1024 189 1020 192 C 1024 195 1028 200 1028 208 C 1028 220 1022 232 1012 232 L 884 226 C 870 224 864 214.5 852 214.5 Z",
       "tuners": [
         {
-          "xMm": 44,
+          "xMm": 984,
           "yMm": 164,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 948,
           "yMm": 166,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 912,
           "yMm": 168,
           "side": "top",
           "diameterMm": 14
         },
         {
-          "xMm": 44,
+          "xMm": 984,
           "yMm": 220,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 80,
+          "xMm": 948,
           "yMm": 218,
           "side": "bottom",
           "diameterMm": 14
         },
         {
-          "xMm": 116,
+          "xMm": 912,
           "yMm": 216,
           "side": "bottom",
           "diameterMm": 14
@@ -937,7 +937,7 @@
         {
           "slot": "soundhole",
           "type": "soundhole",
-          "xMm": 684,
+          "xMm": 344,
           "yMm": 192,
           "widthMm": 96,
           "heightMm": 96,
@@ -947,32 +947,2318 @@
       "controls": [
         {
           "type": "volume",
-          "xMm": 674,
+          "xMm": 354,
           "yMm": 148,
           "diameterMm": 10
         },
         {
           "type": "tone",
-          "xMm": 694,
+          "xMm": 334,
           "yMm": 150,
           "diameterMm": 10
         },
         {
           "type": "jack",
-          "xMm": 1018,
+          "xMm": 10,
           "yMm": 192,
           "diameterMm": 12
         }
       ],
       "bridge": {
         "type": "acoustic-saddle",
-        "xMm": 824,
+        "xMm": 204,
         "yMm": 192,
         "widthMm": 34,
         "heightMm": 148
       },
       "sourceUrls": [
         "https://www.cortguitars.com/dp/modern-black/"
+      ]
+    }
+  },
+  {
+    "guitarId": "prs-se-custom24-quilt",
+    "brand": "PRS",
+    "model": "SE Custom 24 Quilt",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.92,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 985,
+        "bodyLength": 465,
+        "bodyWidth": 330,
+        "bodyThickness": 44.5,
+        "scaleLength": 635,
+        "nutXMm": 849.1,
+        "nutWidth": 43,
+        "neckWidth12f": 52.6,
+        "frets": 24,
+        "neckJointFret": 21
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 33.1 56 C 27 65.5 22.8 73.5 18.6 85.1 C 14.3 96.8 11.9 107.2 9.5 121 C 7.2 134.8 6.1 147.9 5.8 161.6 C 5.5 175.3 6.1 184.7 8 197.5 C 9.8 210.3 12.1 220.6 15.9 232.9 C 19.6 245.2 23.4 255.3 28.9 265.7 C 34.3 276 38.4 282.6 46.3 290.9 C 54.2 299.1 62.1 305.4 72.9 311.6 C 83.8 317.8 95.4 322.3 106.8 325.4 C 117.7 328.3 125.5 329 136.2 328.7 C 146.8 328.5 155.1 327.3 166.2 323.9 C 178.8 320 191.4 314.5 206.1 307.3 C 222.1 299.4 239.8 287.7 254.7 280.5 C 267.3 274.4 277.9 269 289 267.1 C 299.2 265.4 306.1 267.6 316.2 270 C 326.6 272.4 337 277.6 346.5 280.6 C 355.1 283.3 362.7 285.8 369.4 286.6 C 374.8 287.2 379.2 286.4 383.6 285.1 C 388 283.8 391.4 280.7 394 279.2 L 391.3 271.8 C 384.1 270.5 371.9 269.4 362.2 266.4 C 352.5 263.4 343.6 259.9 337.6 255.1 C 332.4 251 330 246.6 328.7 240.1 C 327.3 233.1 327.1 221.6 329.7 215.8 C 332.3 210.3 341 211.6 343.6 207.8 C 346.1 204 344 197.9 344.1 194.6 L 353.6 189.9 L 353.6 133.8 C 357.9 133.5 365.6 136.8 370.6 132.7 C 376.6 127.9 380.2 115.2 386.6 107.2 C 393 99.2 399 93.2 406.2 88.3 C 413 83.6 419.4 82 426.3 79.8 C 433 77.7 439 77.8 444.4 76.2 C 449.1 74.8 453.2 72.2 456.1 70.9 C 454.7 67.6 453.6 62.2 450.5 57.9 C 447.5 53.6 444.1 50 439 47 C 434 44 429 42.2 422.4 41.2 C 415.6 40.3 408.9 40.3 400.8 41.6 C 391 43.2 380.2 46.6 367.7 50.1 C 354.6 53.7 341.1 59.4 327.8 61.9 C 315 64.2 306.4 65.9 293.7 63.5 C 280 61.1 267.3 55.1 251.8 48.1 C 234.4 40.3 213.7 27.8 196.7 20.1 C 182.1 13.6 170.1 8.6 157.4 5.5 C 145.7 2.7 136.8 2.8 125.8 3.2 C 114.9 3.6 106.2 5.1 96.6 7.6 C 87.1 10.2 80.5 12.9 72.6 17.4 C 64.6 21.9 59.2 25.8 52.3 32.5 C 45.2 39.5 39.1 46.5 33.1 56 Z",
+      "headstockContourSvgPath": "M 873.5 110.5 C 872.8 112.9 872.6 117.6 870.8 120 C 869.1 122.5 864.9 122.6 862.8 125.7 C 859.9 129.9 854.4 138 852.6 146.5 C 850.7 155.1 850.5 171.1 851.4 179.3 C 852.2 186.7 856.3 193.3 858.3 197.6 C 859.9 201.2 862.5 204.1 863.9 206.2 C 866.3 206 870 206.2 873.5 205.3 C 877.3 204.4 882.1 201.9 887.5 200.3 C 893 198.7 900.6 196.8 907.8 195.6 C 915.1 194.3 926.6 193.1 932.7 192.7 C 937.9 192.4 942.9 193 946.2 193 L 938.3 198.8 L 939.9 205.7 C 942.3 206 946.9 206.9 949.7 206.8 C 952.5 206.7 955.5 205.6 957.4 205.2 L 958.5 196.7 L 950 192.5 C 953.4 191.9 960.8 191.7 963.8 190.3 C 966.6 188.9 967.9 186.7 968.8 183.7 C 969.9 179.9 969.8 172.2 970.9 166.7 C 972 161.2 974.7 153.5 975.6 149.2 C 976.4 145.8 976.3 142.4 976.5 140.1 L 947.8 137 L 957.9 130.1 L 956.3 122.7 C 954.5 122.3 951.2 121.1 948.9 121 C 946.6 120.9 944 121.4 942.2 122.2 C 940.3 123 938.4 125 937.2 125.9 C 938 127.4 938.7 130.4 940.2 132.2 C 941.7 133.9 945.1 135.8 946.8 137 C 942.4 136.8 934.9 136.9 929.5 136.5 C 924.1 136 918 134.8 912.9 134 C 907.8 133.1 902.1 132.4 897.3 131.2 C 892.5 130 886.6 127.6 883 126.4 C 883.3 125.6 883.2 124 884.1 123.2 C 885 122.5 887.3 122.3 888.5 121.6 C 889.8 120.8 891.2 119.2 892.1 118.5 L 890.5 111.6 C 888.5 111.1 885.3 109.7 882.6 109.6 C 879.9 109.4 875.8 110.3 873.5 110.5 Z",
+      "tuners": [
+        {
+          "xMm": 893.1,
+          "yMm": 142.1,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 925.6,
+          "yMm": 148.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 958.1,
+          "yMm": 150.1,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 893.1,
+          "yMm": 186.8,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 925.6,
+          "yMm": 181,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 958.1,
+          "yMm": 192.5,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 344.9,
+          "yMm": 165,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 264.1,
+          "yMm": 165,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 240.1,
+          "yMm": 233,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 188.1,
+          "yMm": 271,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 255.8,
+          "yMm": 253.1,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 146.1,
+          "yMm": 279,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 214.1,
+        "yMm": 165,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://prsguitars.com/electrics/model/se_custom_24_quilt",
+        "https://d159anurvk4929.cloudfront.net/guitar-images/se-custom-24-2025-hor-black-gold-burst.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-jackson-american-series-rhoads-rr24",
+    "brand": "Jackson",
+    "model": "American Series Rhoads RR24",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.91,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1042,
+        "bodyLength": 468,
+        "bodyWidth": 371,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 893.1,
+        "nutWidth": 42,
+        "neckWidth12f": 51.6,
+        "frets": 24,
+        "neckJointFret": 18
+      },
+      "headstockStyle": "6-in-line-angled",
+      "bodyContourSvgPath": "M 7.6 4.5 C 27.2 18.7 59.5 40.9 85.9 61.5 C 112.2 82.2 136.8 104.7 153.8 119.1 L 148.2 122.1 L 148.2 125.7 L 153.8 127.7 L 157.6 123.6 C 168.6 137.4 191.6 164.3 201.5 178.8 C 207.4 187.5 212.9 193.7 212.4 204.1 C 211.8 215.4 204.3 227.6 198.3 241.5 C 189.7 261.7 173 297.5 164.5 316.2 L 468.9 218.3 L 467.5 148.9 C 378.7 120.5 194.9 61.4 112.1 35.4 C 72.6 23 33.8 12.2 7.6 4.5 Z",
+      "headstockContourSvgPath": "M 1039.9 119.1 C 1037.2 119.9 1033.1 120.8 1029.2 122.3 C 1022.5 124.9 1010.2 130.7 998.4 135.2 C 986.2 140 968.7 146.6 953 151.8 C 937.3 157 913.5 163.7 900.4 167.6 L 899 164.4 L 893.1 164.4 L 893.1 206.3 L 899 206.3 L 899.3 203.4 C 901.4 204.6 904.6 206.1 907.5 208.1 C 910.7 210.4 916.2 215.7 919.4 217.6 C 922.2 219.2 925.1 220.1 927.4 219.8 C 929.8 219.5 932.7 216.6 934.4 215.6 C 934.3 216.8 933.9 219.1 934.1 220.4 C 934.3 221.7 935.4 223 935.8 223.9 C 937.7 223.3 941.4 222.8 943.5 221.5 C 945.5 220.2 947.3 217.3 948.6 215.9 C 947.7 215.2 946.3 213.8 944.8 213.2 C 943.3 212.6 940.6 212.3 939.3 212 L 951.4 203.1 C 951.4 204.3 951.1 206.6 951.5 208 C 951.8 209.4 953 210.8 953.5 211.7 C 955.2 211.1 958.6 210.4 960.5 209.1 C 962.3 207.8 963.8 205 964.9 203.7 C 964.1 203 963.1 201.8 961.7 201.1 C 960.3 200.5 957.6 200.1 956.3 199.8 L 967.7 191.8 C 967.7 192.9 967.4 195.2 967.6 196.5 C 967.9 197.8 968.7 199 969.1 199.8 C 971.3 199.4 975.9 199.6 977.8 198.3 C 979.7 197 980.1 193.4 980.9 191.8 C 980.2 191.2 979.2 190 977.9 189.5 C 976.6 188.9 973.9 188.5 972.6 188.2 L 983 180.4 L 985.1 188.2 C 987.2 187.9 991.9 188.2 993.8 187 C 995.6 185.8 996.1 182.1 996.9 180.4 C 996.1 179.9 995.1 178.7 993.8 178.1 C 992.4 177.5 989.6 176.9 988.2 176.6 L 999.3 168.5 C 999.4 169.6 999.2 171.7 999.6 172.9 C 999.9 174.1 1000.9 175.4 1001.4 176.3 C 1003.4 176 1007.5 176.6 1009.4 175.4 C 1011.3 174.2 1012.2 170.5 1013.2 168.8 C 1012.4 168.2 1011.5 166.9 1010.2 166.3 C 1008.9 165.7 1006.2 165.3 1004.9 165 L 1014.9 157.5 C 1015 158.6 1014.9 160.5 1015.3 161.8 C 1015.8 163.1 1017.1 164.6 1017.7 165.6 L 1027.4 162.6 L 1028.5 156.3 L 1020.8 153.3 C 1023.4 150.1 1028 145.9 1031.1 140.5 C 1034.1 135 1037.7 124.4 1039.9 119.1 Z",
+      "tuners": [
+        {
+          "xMm": 929.1,
+          "yMm": 208.7,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 947.8,
+          "yMm": 198.8,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 966.5,
+          "yMm": 182,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 985.2,
+          "yMm": 177.7,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1003.9,
+          "yMm": 166.4,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1022.6,
+          "yMm": 154.8,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 379.1,
+          "yMm": 185.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 295.8,
+          "yMm": 185.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 271.1,
+          "yMm": 253.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 221,
+          "yMm": 280.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 279.8,
+          "yMm": 256.3,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 255.1,
+          "yMm": 256.8,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 245.1,
+        "yMm": 185.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://www.jacksonguitars.com/products/american-series-rhoads-rr24",
+        "https://cdn.shopify.com/s/files/1/0898/1967/6986/files/2805001800_jac_ins_frt_1_rr.png?v=1755554294"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-martin-0-17",
+    "brand": "Martin",
+    "model": "0-17",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.88,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 973,
+        "bodyLength": 470,
+        "bodyWidth": 349,
+        "bodyThickness": 102,
+        "scaleLength": 632,
+        "nutXMm": 821,
+        "nutWidth": 44,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 12.9 77.2 C 6.7 89.3 4.1 99.8 2 113.3 C 0 126.9 0.2 138.5 0.8 152.5 C 1.4 166.5 2.4 176.8 5.2 191.2 C 7.9 205.6 11.4 219.5 15.9 232.3 C 20.1 244.4 25.3 254.6 30.2 262.8 C 34.1 269.3 37.5 273.1 43.1 278 C 48.7 282.9 54 286.3 61.4 290 C 69.8 294.3 78.6 298.8 90 301.7 C 102.7 305 115.7 307.5 131.7 308.3 C 148.1 309.2 165.6 308.3 181.1 306.5 C 195.3 304.9 205.4 302.6 217.8 298.5 C 230.2 294.5 238.1 289.9 250 284 C 261.9 278.2 273.6 270.6 283.9 265.9 C 292.3 262 298 258.7 307 258 C 316.1 257.2 323.9 259.6 334 261.7 C 346.4 264.2 361.7 269.7 376 271.8 C 390.2 274 402.4 274.7 413.6 273.6 C 423.3 272.6 430.8 269.4 438 265.4 C 444.9 261.6 448.9 258 453.5 251.6 C 458.2 245.2 461.4 238.7 463.9 229.9 C 466.7 219.7 468.2 208.6 469.2 195.3 C 470.4 180.6 469.2 157.3 470.4 148.2 C 470.7 145.9 474.4 145.8 475.8 145 C 474.5 141.1 472.2 135.4 470.8 129.3 C 468.9 120.9 468.2 108.4 465.3 97.9 C 462.3 87.3 459.4 78.5 454.5 70.6 C 449.9 63.2 444.5 58.8 438.2 54.3 C 431.9 49.8 426.5 47.8 419.5 45.7 C 412.5 43.5 407.1 42.3 399.3 42.5 C 390.7 42.6 382.3 44.3 372.1 46.5 C 360.5 49.1 349 56.1 334.8 56.7 C 320.5 57.3 308.2 55.1 292.9 50 C 273.5 43.6 249.1 29.2 227 20.8 C 206.1 12.9 188.7 7.1 170.5 3.7 C 153.9 0.6 140.1 1 126 1.8 C 112.9 2.4 103.2 4.1 92 7.8 C 80.9 11.4 73.8 15.2 64 21.9 C 53.9 28.8 45.4 36.1 36.2 46 C 27 56 19 65.1 12.9 77.2 Z",
+      "headstockContourSvgPath": "M 971.2 133.9 C 968.5 133 964.7 131.1 960.5 130.5 C 956.3 129.9 948.9 130.2 945.1 130 C 942.1 129.8 940 128.7 937.2 129.1 C 934.5 129.4 931.6 131.5 927.9 132.3 C 923.9 133.1 916.3 133.9 911.8 134.4 C 907.2 134.9 903.1 134.7 899.3 135.3 C 895.5 135.8 892 137.3 888.1 137.9 C 884.3 138.6 879.1 139.2 875 139.5 C 870.9 139.9 866.2 139.6 862.5 140 C 858.8 140.5 854.9 141.7 851.8 142.4 C 848.6 143 845.3 143.4 842.8 144.1 C 840.3 144.9 838.1 145.9 836.1 147 C 834 148 832.5 149.7 830.1 150.7 C 827.7 151.7 823.3 152.4 821 153 L 821 196 C 823.9 195.8 828.9 195.1 832.5 195.1 C 836 195.1 840.8 195.6 843.3 196 C 845.1 196.3 846.7 197.2 847.8 197.6 L 846 202.4 C 848.7 203.6 853.9 207.2 856.7 207.2 C 859.6 207.2 862.1 203.6 863.9 202.4 L 862.1 197.6 C 863 196.8 864.3 194.8 865.7 194.4 C 867.1 194.1 868.8 195.3 870.8 195.3 C 873.1 195.3 877.7 194.6 880 194.4 C 880.9 196 881.5 199.7 883.6 200.8 C 885.7 201.9 890.7 201.7 893.1 201.3 C 895.5 201 897.5 199.9 898.9 198.5 C 900.2 197.1 900.8 194.2 901.5 192.8 C 905 192.8 912.6 191.8 915.8 192.8 C 918.8 193.8 919.2 198.1 921.1 199.4 C 923 200.6 925.4 201.1 927.7 200.6 C 929.9 200.2 933.4 197.9 935.3 196.4 C 937.1 194.9 936.7 192 939 191.2 C 942.3 190.2 951.7 192.4 955.9 189.8 C 960.2 187.2 963.7 181.5 965.5 175 C 967.9 166.1 969.8 144.2 971.2 133.9 Z",
+      "tuners": [
+        {
+          "xMm": 865,
+          "yMm": 151.1,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 903,
+          "yMm": 147,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 941,
+          "yMm": 142,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 865,
+          "yMm": 186.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 903,
+          "yMm": 186.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 941,
+          "yMm": 186.5,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 337.1,
+          "yMm": 174.5,
+          "widthMm": 90,
+          "heightMm": 90,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 189,
+        "yMm": 174.5,
+        "widthMm": 35,
+        "heightMm": 150
+      },
+      "sourceUrls": [
+        "https://www.martinguitar.com/guitars/standard-series/0-17.html",
+        "https://www.martinguitar.com/dw/image/v2/bgjt_prd/on/demandware.static/-/Sites-martin-master-catalog/default/dwe76a6ce5/images/0-17/card_0-17_f.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "yamaha-pacifica-612viifm",
+    "brand": "Yamaha",
+    "model": "Pacifica 612VIIFM",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.9,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 984,
+        "bodyLength": 477,
+        "bodyWidth": 325,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 795.2,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 21
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 41.3 50.4 C 34.4 61 28.8 71 23.5 84.2 C 18.1 97.4 14.7 108.9 11.7 123.9 C 8.7 138.9 7.1 150.9 6.8 167.6 C 6.6 184.3 7.7 200.6 10.2 217 C 12.7 233.2 15.9 245.2 20.7 258.8 C 25.6 272.3 30.9 283.2 37.4 292.7 C 43.2 301.1 48 306.2 56.9 311.5 C 65.8 316.7 75.2 319.6 87 321.9 C 98.8 324.2 111.2 324.9 122.2 324.4 C 132.2 323.9 138.5 322.3 148.1 319 C 159 315.3 169.8 309.8 182.9 303.7 C 196 297.6 209.1 289.9 221 285.1 C 231.1 281.1 238.4 278.1 248.7 277.4 C 258.9 276.7 267 278.7 277.9 281.4 C 288.9 284.1 299.4 289.2 309.7 292.4 C 319.4 295.4 327 298 335.5 299.1 C 343.7 300.2 350.1 299.8 357.1 298.4 C 364.2 297 369.9 294.4 374.8 291.3 C 379.3 288.6 382.5 284.7 384.5 281.4 C 386.2 278.7 385.6 275.2 386 273.1 C 379.8 271.5 368.7 269.1 361 266.5 C 354.1 264.2 348.8 262.1 343.5 258.8 C 338.3 255.5 335.1 252.8 331.7 247.9 C 328.3 243.1 325.7 238.5 324.6 232.1 C 323.5 225.7 324.4 219.8 325.5 212.4 C 326.9 203.8 330.9 195.2 332.1 184.2 C 333.8 169.9 334.1 145.5 334.7 132.6 C 342.4 132.4 358.1 132.7 365.4 131.5 C 369.5 130.8 372.6 127.5 375 126.1 C 374.9 123.2 374.1 118.8 374.9 114.4 C 375.6 109.9 376.2 105.3 379.2 100.9 C 382.8 95.7 387.8 89.8 394.9 85.3 C 403 80.2 413.5 75.8 424.5 72.3 C 435.5 68.7 447.8 67.6 455.9 65.7 C 461.1 64.5 466 62.7 469.3 61.7 C 466.8 58.1 463.9 51.9 459.4 47.4 C 454.9 42.8 450.7 39.4 444.4 36.3 C 437.9 33.2 431.8 31.1 423.6 30.1 C 415.1 28.9 407.1 28.5 397.3 30.1 C 385.8 31.9 373.8 35.8 359.7 40 C 344.4 44.7 327.9 52.3 312 55.7 C 297 59 286.7 61.2 271.6 59 C 256.5 56.9 244.3 50.4 228.1 43.6 C 210.1 36 189.5 24.1 171.5 16.8 C 155.7 10.4 141.3 5.7 128.5 3.5 C 118.2 1.6 109.6 2.9 100.8 4.4 C 92.5 5.9 86.8 8.2 79.7 12 C 72.7 15.8 67.8 19.5 61.8 25.5 C 54.9 32.4 48 40.2 41.3 50.4 Z",
+      "headstockContourSvgPath": "M 795.2 141 L 795.2 183.5 C 797.3 183.8 801 183.3 803.6 184.5 C 806.3 185.7 809.3 187.9 811.8 190.9 C 814.7 194.2 819.3 201.9 821.8 205.6 C 835.8 204.2 862.6 201.1 877.8 199.9 C 892.6 198.8 907.2 197.9 916.8 198.3 C 925 198.7 932.2 200.6 937.9 202.5 C 943.6 204.4 948.2 208.5 952.4 209.9 C 956.5 211.4 960.5 212.3 964 211.6 C 967.5 210.9 971.8 208.6 974.5 205.6 C 977.1 202.6 980.5 197.2 980.6 192.7 C 980.7 188.1 978.3 181.4 975.1 177.2 C 971.9 173 964.9 168.6 960.8 166.4 C 956.8 164.2 952.6 164 949.2 163.1 C 945.7 162.2 942.3 161.4 939.3 160.5 C 936.3 159.6 933.8 158.4 930.5 157.4 C 927.1 156.5 921.6 155.7 918.6 154.6 C 915.7 153.6 914.2 151.5 911.5 150.8 C 908.8 150 905.1 150.5 901.6 149.7 C 898.1 148.8 893.3 146.6 889.7 145.5 C 886.1 144.3 882.6 143.6 879.1 142.5 C 875.6 141.3 871.1 139.4 867.7 138.4 C 864.4 137.3 861.3 136.9 858.1 135.9 C 855 134.9 851.5 133.5 848.3 132.2 C 845.1 130.8 842.1 128.8 837.9 127.7 C 833.5 126.4 825 123 820.3 124.3 C 815.7 125.6 812.7 133 808.7 135.7 C 804.7 138.3 798.6 139.6 795.2 141 Z",
+      "tuners": [
+        {
+          "xMm": 831.2,
+          "yMm": 137.3,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 852.4,
+          "yMm": 144.4,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 873.6,
+          "yMm": 152,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 894.8,
+          "yMm": 158.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 916,
+          "yMm": 165.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 937.2,
+          "yMm": 172.5,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 292.1,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "middle",
+          "type": "single",
+          "xMm": 237.9,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 191.2,
+          "yMm": 162.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 173.2,
+          "yMm": 230.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 121.2,
+          "yMm": 268.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 193.2,
+          "yMm": 264.5,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 79.2,
+          "yMm": 276.5,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 147.2,
+        "yMm": 162.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://shop.usa.yamaha.com/en/p/instruments/guitars-basses-amps/electric-guitars/pac612viifm-pacifica-electric-guitar",
+        "https://shop.usa.yamaha.com/media/catalog/product/p/a/pac612viifm_idb_2000x2000.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-esp-e-ii-horizon-fr-ii",
+    "brand": "ESP",
+    "model": "E-II HORIZON FR-II",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.95,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 907,
+        "bodyLength": 445,
+        "bodyWidth": 303,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 764.4,
+        "nutWidth": 42,
+        "neckWidth12f": 51.6,
+        "frets": 24,
+        "neckJointFret": 19
+      },
+      "headstockStyle": "6-in-line-angled",
+      "bodyContourSvgPath": "M 23.7 42 C 19.8 48.4 17 53.5 14.7 61.3 C 12.1 70.1 10.6 79.7 9.2 91.2 C 7.7 103.8 7.4 120.8 6.4 131 C 5.8 137.4 4.5 143.5 3.9 147.7 L 0 146.5 C 0.4 149.2 0.7 153.2 1.5 157.2 C 2.5 162.3 4.7 168.2 5.7 175.2 C 7 184.4 7.3 196.8 8.9 208.3 C 10.4 219.7 11.1 228.5 14.2 238.8 C 17.2 249.1 19.4 256.4 25.8 265.3 C 32.2 274.2 39 282.1 49.8 288.3 C 60.6 294.5 73.7 297.6 85.7 299.7 C 97.3 301.7 105.1 301.7 116.6 299.7 C 130.1 297.4 143.9 292.3 160.2 286.8 C 179.4 280.4 203.8 268.4 223.4 263.8 C 240.2 259.8 252 259.3 268.9 261.1 C 285.7 263 302.5 271.2 317.1 274.2 C 329.3 276.7 340.8 278.1 349.8 277.7 C 356.7 277.4 362.3 274.6 367.2 271.9 C 371.6 269.6 374.4 265.2 376.8 263 C 375.8 260 376.7 253.5 372.6 251.1 C 365.1 246.8 345.6 243.5 335.5 239 C 327.4 235.4 321 230.8 316.1 226.1 C 311.9 221.9 310 217.1 308.4 212.5 C 306.9 208.1 306.8 204.3 307.4 200.4 C 308 196.5 309.3 193.7 311.6 190.8 C 313.9 187.9 316.5 186.1 320.1 184.3 C 323.9 182.4 329.7 181 332.9 180 L 332.9 119.6 L 353.7 118 C 353.3 114.9 351.3 110.3 351.9 105.6 C 352.5 100.7 353.7 95.7 357.3 91 C 361.6 85.4 367.4 79.2 375.6 74.6 C 384 69.9 393.7 67.3 403.9 64.8 C 414.2 62.3 425.3 62.1 432.7 60.5 C 437.7 59.4 442.2 56.9 445.4 55.8 C 444.1 53.6 443.1 49.8 440.3 47.3 C 436.2 43.7 430.2 38.6 422.8 35.6 C 413.9 31.9 403.2 27.6 390.5 26.8 C 376.8 26 363.2 28 346.7 31 C 328.6 34.3 307.3 41.9 290 45 C 275.2 47.8 264.5 50.1 250.7 48.7 C 236.8 47.3 227.2 42.1 213.1 37.1 C 195.7 31 173.7 21 154.3 14.8 C 136 8.9 119.3 4.7 105.1 2.7 C 94 1.1 84.6 2.1 75.5 3.7 C 67.1 5.2 61.4 7.9 54.4 11.8 C 47.4 15.7 42.2 20 36.7 25.5 C 31.1 30.9 27.7 35.5 23.7 42 Z",
+      "headstockContourSvgPath": "M 905.5 117.3 C 895.4 115.6 879 110.6 865.3 110.5 C 851.6 110.4 835.8 114 820 116.7 C 804.1 119.5 779.5 124.9 766 127.7 C 766.4 138.1 765.8 159.3 767.7 169.5 C 769.3 178.4 774.1 186.5 777.6 191 C 780.9 195.3 786.4 197.1 789.8 198.1 C 793 199.2 796 198.6 798.7 197.7 C 801.5 196.9 804.3 194.6 807 193 C 809.8 191.5 813.2 189.7 815.9 188 C 818.6 186.4 821.2 184.4 823.9 182.8 C 826.5 181.3 829.6 179.9 832.3 178.3 C 835 176.8 838 174.9 840.7 173.3 C 843.5 171.8 846.8 170.1 849.4 168.6 C 852.1 167.1 854.8 165.2 857.4 163.7 C 860 162.2 863.1 160.7 865.6 159.2 C 868.2 157.7 870.8 155.6 873.3 154.2 C 875.8 152.7 879.2 151.6 881.2 150.1 C 883.2 148.6 884.3 147 885.9 144.8 C 887.6 142.6 888.9 138.8 891.7 135.9 C 894.8 132.7 903.3 127.9 905.5 125 C 907 122.6 905.5 119.2 905.5 117.3 Z",
+      "tuners": [
+        {
+          "xMm": 800.4,
+          "yMm": 187.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 818,
+          "yMm": 176,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 835.7,
+          "yMm": 164,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 853.3,
+          "yMm": 152,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 871,
+          "yMm": 140,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 888.6,
+          "yMm": 128,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 250.4,
+          "yMm": 151.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 167.1,
+          "yMm": 151.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 142.4,
+          "yMm": 219.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 90.4,
+          "yMm": 257.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 162.4,
+          "yMm": 253.5,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 48.4,
+          "yMm": 265.5,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 116.4,
+        "yMm": 151.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://www.espguitars.com/products/34286-e-ii-horizon-fr-ii",
+        "https://cdn.connectsites.net/user_files/esp/product_images/000/038/353/original.png?1768572142"
+      ]
+    }
+  },
+  {
+    "guitarId": "esp-ltd-ec1000-fluence",
+    "brand": "LTD",
+    "model": "LTD EC-1000 Fluence",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.95,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 995,
+        "bodyLength": 453,
+        "bodyWidth": 325,
+        "bodyThickness": 50.8,
+        "scaleLength": 628,
+        "nutXMm": 846.1,
+        "nutWidth": 42,
+        "neckWidth12f": 51.6,
+        "frets": 24,
+        "neckJointFret": 20
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 31.8 64.5 C 24.6 76.4 20.5 88.2 16 101.6 C 11.5 115.1 8.7 126.6 6.8 139.3 C 5 151.8 3.8 160 5.4 172.5 C 7.4 188.2 11.9 209 17.7 226.5 C 23.5 243.6 29.9 257.2 37.8 269.7 C 45 281.1 52.1 288.2 61.5 296 C 71 303.8 78.5 308.5 90.4 313.1 C 102.5 317.7 114.6 320.4 128.5 321.8 C 142.5 323.2 154.3 322.7 167.7 320.8 C 181 318.8 190.2 316.1 202.7 310.9 C 215.2 305.8 224.4 299.9 237 292 C 249.8 283.9 263 272.9 273.8 266.1 C 282.2 260.9 288.4 256.1 297.1 254.6 C 305.9 253.2 313.1 256 322.6 258.2 C 333.8 260.8 348.2 266.3 359.7 269 C 369.8 271.3 379.9 271.9 386.6 272.9 C 386.2 270 386.1 265.7 385 261.5 C 383.6 255.5 379.4 248 378.6 239.7 C 377.7 231.4 377.4 222.8 380.3 215.3 C 383.3 207.9 388.2 202.6 394.9 198.2 C 401.6 193.9 411.9 193 417.6 191.2 L 418 130.2 L 447.8 129.8 C 448 126.3 447.6 120.2 448.5 115.9 C 449.5 111.8 452.1 108.4 453.3 105.9 C 451.7 103.7 449.8 100.3 447.1 97.3 C 444.2 94.1 440.8 91.9 437.3 88.3 C 432.6 83.4 427.7 76.2 420.8 69.9 C 413.9 63.7 406.6 57.6 399.2 53.6 C 392.3 50 387.3 48.1 379.5 48 C 371.3 47.8 363.4 50.1 353.8 52.7 C 342.2 55.9 329 64.4 315 65.7 C 301.1 67 290 65.5 276.1 59.9 C 259.4 53.1 239.6 37.4 222.1 28 C 206.2 19.4 192.4 12.1 179.2 7.5 C 167.9 3.6 159.8 2.7 148.4 2.3 C 136.9 1.9 127.3 2.8 115.6 5.2 C 103.9 7.6 94.3 10.4 83.5 15.8 C 72.8 21.2 65.1 26.2 55.8 35 C 46.5 43.8 39 52.5 31.8 64.5 Z",
+      "headstockContourSvgPath": "M 990.2 150.8 C 989.3 144.2 987.2 135.6 985.2 131.3 C 983.4 127.6 980.5 124.9 977.4 123.7 C 974.4 122.5 968.9 123.7 966.1 123.7 C 965.4 120.9 964.8 115.2 963.6 112.4 C 962.3 109.7 960.3 107.6 958.4 106.5 C 956.4 105.4 953.6 105.3 951.4 105.4 C 949.3 105.5 946.7 106.7 945.1 107.1 L 945.9 123.7 C 944.6 124.2 942.5 125.4 940.7 125.5 C 939 125.7 936.5 125.1 935 124.9 C 934.9 122.6 935 118.5 934.4 115.7 C 933.7 113 931.7 109.9 930.8 107.9 C 928 108 922 107.4 919.6 108.1 C 917.4 108.8 916.3 110.4 915.6 112.5 C 914.8 114.7 915.4 119.3 915 121.6 C 914.7 123.7 913.7 125.6 913.2 126.9 L 904.9 125.7 C 904.7 123 905.1 117.6 904.3 114.8 C 903.4 112 901.8 109.5 899.8 108.2 C 897.8 106.9 894.3 106.5 891.9 106.6 C 889.6 106.7 886.8 108.2 885.1 108.7 C 885.2 111.6 885.8 117.5 885.3 120.1 C 884.9 122.2 883.9 123.7 881.9 124.8 C 879.4 126.1 874.1 126.8 869.6 128.6 C 863.9 131 852.3 136.8 846.6 139.5 L 846.1 183.5 C 852.1 186.4 864.1 192.4 869.8 195 C 874.1 197 879.1 198.5 881.5 199.9 C 883 200.8 883.8 202 884.4 203.7 C 885.1 205.3 884.5 208.4 885.5 210.3 C 886.6 212.3 888.7 214.9 890.7 216 C 892.7 217 896 217 898.1 216.8 C 900.1 216.5 902.2 214.9 903.6 214.2 C 903.8 211.4 903.8 205.6 904.5 203 C 905.1 200.8 906.8 198.9 908.1 198.1 C 909.4 197.2 911.4 197.5 912.7 197.8 C 914 198.1 915.3 199.2 916.2 199.7 C 916.2 201.9 915.6 206.4 916.3 208.7 C 917.1 211 918.7 213.1 920.8 214.1 C 922.8 215 926.9 215.4 929 214.7 C 931.2 214 933.3 212.2 934.3 209.7 C 935.2 207.3 934.8 201.9 935 199.3 C 935.9 198.8 937.3 197.7 938.5 197.5 C 939.8 197.2 941.6 197.7 942.7 197.7 C 943.3 198.8 944.7 200.3 945 202.2 C 945.4 204.7 945.1 210.6 945.1 213.4 C 946.5 214.2 948.6 215.9 950.5 216.4 C 952.4 216.8 955 217.1 957 216.1 C 959 215.2 961.6 213 963 210.3 C 964.4 207.6 965 202 965.6 199.3 C 970.5 199.4 980.5 200.1 985 199.9 C 988.4 199.8 991.6 198.5 993.7 198.1 C 993.5 195.7 993.3 192.2 993 188.7 C 992.5 184.6 991.5 178.6 991.1 172.6 C 990.6 166.5 991.2 157.4 990.2 150.8 Z",
+      "tuners": [
+        {
+          "xMm": 890.1,
+          "yMm": 117.4,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 928.1,
+          "yMm": 118.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 966.1,
+          "yMm": 135.2,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 890.1,
+          "yMm": 205.9,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 928.1,
+          "yMm": 204.8,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 966.1,
+          "yMm": 187.8,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 347.1,
+          "yMm": 162.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 269.3,
+          "yMm": 162.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "switch",
+          "xMm": 123.1,
+          "yMm": 230.5,
+          "diameterMm": 16
+        },
+        {
+          "type": "volume",
+          "xMm": 202.1,
+          "yMm": 234.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "volume",
+          "xMm": 162.1,
+          "yMm": 218.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 170.1,
+          "yMm": 274.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 130.1,
+          "yMm": 258.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "jack",
+          "xMm": 96.1,
+          "yMm": 274.5,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "tune-o-matic",
+        "xMm": 218.1,
+        "yMm": 162.5,
+        "widthMm": 46,
+        "heightMm": 84
+      },
+      "sourceUrls": [
+        "https://www.espguitars.com/products/32048-ec-1000",
+        "https://cdn.connectsites.net/user_files/esp/product_images/000/034/953/original.png?1705676645"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-orangewood-austen-retro",
+    "brand": "Orangewood",
+    "model": "Austen Retro",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.92,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1017,
+        "bodyLength": 504,
+        "bodyWidth": 387,
+        "bodyThickness": 116,
+        "scaleLength": 648,
+        "nutXMm": 862.8,
+        "nutWidth": 44,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 25.6 69.3 C 20.1 80.2 16.9 89.6 13.7 102.6 C 10.5 115.6 9 126.6 7.9 141.5 C 6.6 158.6 6.1 176.6 6.7 198.1 C 7.3 220.2 8.6 245.1 11.1 264.6 C 13.2 280.7 16.3 294.1 20.8 306.3 C 24.7 317 29.3 323.7 36 332.3 C 42.8 341 48.8 347.4 58.2 354.4 C 67.5 361.5 75.8 366.9 88.1 371.3 C 100.7 375.8 112.6 378.7 128.1 379.6 C 143.8 380.4 157.7 379.5 175.4 376 C 193.2 372.5 207.9 366.9 227 360 C 246.2 353 264.8 343.5 281.7 337.4 C 296.1 332.1 306.6 327.9 320.4 325.8 C 334.3 323.8 344.1 325 358.6 325.9 C 374.3 326.9 392.1 330.5 407.7 331.1 C 421.9 331.6 433.2 332.1 445 329.3 C 456.6 326.5 464.8 321.8 473.3 315.4 C 481.8 309 487.3 302.1 492.1 293.8 C 496.9 285.5 498.8 279 500.1 269.3 C 501.9 255.9 502.5 238.2 502.3 219.1 C 502.1 194.8 501.4 158.3 499 134.3 C 497.2 115.6 493.4 97.5 489.3 85.7 C 486.7 78.2 482.2 74 476.6 69.2 C 471 64.3 466 60.8 458.2 58.8 C 448.2 56.2 435.2 55 420.9 54.9 C 403.2 54.7 379.4 57.7 360.1 58 C 342.5 58.2 329.7 59.2 313.9 56.5 C 298.1 53.8 287.8 48.8 272.2 43 C 253.6 36 230.1 24.9 210.7 17.9 C 193.6 11.7 179 6.9 164.9 4 C 152.9 1.5 144.1 1.1 132.6 1.5 C 121.2 1.9 112.5 2.9 101.3 6.3 C 90.1 9.7 80.7 13.9 70.5 20.3 C 60.2 26.8 52.2 33.3 44.1 42.1 C 36.1 50.9 31.1 58.4 25.6 69.3 Z",
+      "headstockContourSvgPath": "M 1013.4 173.3 C 1012.3 169.3 1010 165.4 1008.9 162.7 C 1001.9 161.8 991.6 159 980.8 159 C 965.7 158.9 931 160.5 914.5 162.1 C 900.2 163.5 885.8 167.5 877.5 169.1 C 871.9 170.1 866.5 171 862.8 171.6 L 862.8 215.4 C 866.3 216.5 871.3 218.5 876.6 219.7 C 885 221.7 900.5 226.2 915.5 227.6 C 936.1 229.6 983 230.7 1005.5 231.7 C 1007.1 228.5 1010.3 223.4 1011.9 218.9 C 1013.5 214.3 1014.9 208.2 1015.6 203.2 C 1016.2 198.1 1016.3 192 1016 187.2 C 1015.7 182.5 1014.6 177.2 1013.4 173.3 Z",
+      "tuners": [
+        {
+          "xMm": 906.8,
+          "yMm": 170.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 944.8,
+          "yMm": 170.1,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 982.8,
+          "yMm": 169.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 906.8,
+          "yMm": 218.9,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 944.8,
+          "yMm": 219.6,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 982.8,
+          "yMm": 220.2,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 316.4,
+          "yMm": 193.5,
+          "widthMm": 98,
+          "heightMm": 98,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 214.8,
+        "yMm": 193.5,
+        "widthMm": 35,
+        "heightMm": 150
+      },
+      "sourceUrls": [
+        "https://orangewoodguitars.com/products/austen-retro-guitar",
+        "https://cdn.shopify.com/s/files/1/0550/6737/files/OW-AUSTEN-S-AN-RETRO-FRONT-FULL_e1abe246-f4be-4597-9bde-5ea50343b010.jpg?v=1790797043"
+      ]
+    }
+  },
+  {
+    "guitarId": "sire-t7-newgen",
+    "brand": "Sire",
+    "model": "Larry Carlton T7 New Gen",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.92,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 980,
+        "bodyLength": 426,
+        "bodyWidth": 325,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 797.2,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 18
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 30.5 55.4 C 23.1 67.9 18.8 79.8 15.1 95.8 C 11 114 9.3 141.5 7.4 156.8 L 0 159.5 L 0 164.9 L 7.4 168.2 C 8.5 181.4 9.3 204.3 11.6 220.7 C 13.7 235.8 16 247.9 20.2 259.8 C 24 270.8 27.6 278.1 34.7 286.8 C 41.7 295.5 48.5 302.3 59.3 308.4 C 70 314.4 80.8 318.3 94.2 320.5 C 107.7 322.8 119.4 322.9 133.9 321 C 148.3 319.1 159.5 315.2 174.6 309.9 C 190.7 304.2 208.2 295.1 223.6 289.5 C 237.1 284.6 247.8 280.3 260 278.9 C 272 277.6 279.8 279.5 291.6 281.9 C 303.4 284.3 313.4 289.3 325.4 292.3 C 337.4 295.2 346.9 297.9 358.1 298.4 C 369.2 298.9 379 297.4 387.3 295 C 394.7 292.8 400.6 288.6 404.6 284.6 C 407.9 281.2 408.9 276.7 409.1 272.8 C 409.4 268.9 408.6 265.8 406 262.8 C 402.9 259.3 397.7 256.6 392.2 253.6 C 385 249.8 373.6 245.8 366.2 241.5 C 359.9 238 354.6 234.3 350.9 230.1 C 347.7 226.3 346.7 222.4 346 218 C 345.3 213.6 345.1 209.8 347.1 205.7 C 349.1 201.6 352.3 198.2 356.9 195.3 C 362.1 192.1 371 189.6 375.7 187.7 L 376.4 132.6 L 397.9 129.2 C 398.5 125.3 398.5 119.5 400.2 113.8 C 402 107.8 405.5 101.3 408 95.6 C 410.2 90.5 412 86 414 82.4 C 415.7 79.4 418.1 77.1 419.5 75.4 C 416.2 68.5 411.3 55.9 406.1 48.1 C 401.4 41.1 396.8 36.1 390.7 32.1 C 384.7 28 379.7 25.9 372.3 25.6 C 363.2 25.1 352.2 26.8 340.3 29.4 C 325.8 32.6 306.9 39.8 291.9 43 C 278.8 45.9 270.3 48.8 256.9 47.6 C 243.4 46.3 231.7 41.3 216.7 36.1 C 199.4 30.1 177.2 20.1 161.1 14.3 C 148.3 9.7 136.7 5.8 126.9 3.9 C 119.2 2.4 114 2.7 106.3 3.7 C 98.5 4.8 91.9 6 83.9 9.6 C 74.9 13.7 65.8 18.4 56.5 26.3 C 46.9 34.6 38 42.9 30.5 55.4 Z",
+      "headstockContourSvgPath": "M 797.2 141.3 L 797.2 183.7 C 802.8 184.7 811.2 185.2 819.5 187.5 C 827.8 189.8 839.5 195.6 849 198.1 C 858.5 200.5 867.3 201.9 878.7 202.8 C 890.4 203.7 907.7 202.2 922.1 204 C 936.5 205.8 960.1 213.3 968.5 214 C 971.8 214.2 973.7 210.9 975.1 208.3 C 976.4 205.6 977.7 201.6 977.1 197.4 C 976.5 192.7 974 183.9 971.1 178.6 C 968.2 173.4 962.1 168.3 959.1 164.9 L 967.9 158.8 C 967.5 157.7 967.3 155.6 966.4 154.4 C 965.5 153.2 964 151.9 962.2 151.3 C 960.5 150.7 957.7 150.6 955.8 150.8 C 953.9 151 951.7 152.3 950.3 152.7 C 950.4 154.1 950.1 156.4 950.7 158 C 951.2 159.6 952.9 161.6 953.7 162.8 C 952.4 162.8 950.4 163.2 948.5 162.8 C 945.8 162.3 939.7 160.3 936.8 159.5 L 944.3 153.4 C 943.8 152.1 943.6 149.4 942.5 148 C 941.5 146.5 939.6 145.2 937.9 144.6 C 936.2 143.9 933.6 143.7 932 143.9 C 930.4 144.2 928.9 145 928 146.2 C 927 147.4 926.5 150.1 926 151.4 L 930.8 156.8 L 929.4 158.1 L 913.9 152.7 L 922 146.7 C 921.6 145.5 921.3 143.4 920.3 142.1 C 919.2 140.8 917.2 139.4 915.5 138.7 C 913.7 138 911 137.8 909.2 137.9 C 907.5 138 905.7 138.9 904.5 139.3 C 904.5 140.8 904.2 143.4 904.5 145.3 C 904.9 147.3 906 149.9 906.5 151.4 L 891.6 147.4 L 891.6 144.7 C 892.7 144.4 894.9 144.1 895.9 143.4 C 897 142.7 898.1 141.4 898.3 140.2 C 898.5 138.9 898.3 136.8 897.2 135.5 C 896.1 134.3 893.8 132.9 891.4 132.4 C 889 131.9 884.5 132.5 882.2 132.6 C 881.9 134.2 880.4 137.5 880.9 139.3 C 881.3 141.1 883.9 142.8 884.9 144 L 883.6 145.3 C 881.2 144.6 876.8 143.4 874 142.4 C 871.2 141.3 868 139.5 866 138.6 C 867.3 138 870.1 137.1 871.3 136.2 C 872.6 135.2 873.8 133.8 874 132.6 C 874.2 131.3 873.9 129.5 872.6 128.4 C 871.4 127.2 868.7 125.7 866.2 125.3 C 863.8 124.9 859.5 125.7 857.2 125.8 C 857.4 127.3 857.1 129.9 857.8 131.7 C 858.4 133.6 860.4 135.9 861.3 137.3 C 859.2 137 856 136.9 852.8 136.1 C 849.7 135.2 844.5 132.9 841.7 131.9 L 850.5 126.5 C 850 125.2 849.8 122.7 848.5 121.4 C 847.2 120.1 844.8 118.8 842.3 118.6 C 839.9 118.3 835.3 119.5 833 119.8 C 833.1 121.1 832.8 123.4 833.5 125.2 C 834.1 126.9 836.1 129.2 837 130.5 C 836.1 130.8 834.8 131.1 833.4 131.4 C 831.3 132 827.4 132.5 823.9 133.7 C 820.3 135 815.4 138.2 811.1 139.5 C 806.8 140.7 800.7 140.8 797.2 141.3 Z",
+      "tuners": [
+        {
+          "xMm": 833.2,
+          "yMm": 131.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 854.4,
+          "yMm": 147.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 875.6,
+          "yMm": 153.3,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 896.8,
+          "yMm": 146.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 918,
+          "yMm": 151.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 939.2,
+          "yMm": 156.7,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 289.1,
+          "yMm": 162.5,
+          "widthMm": 16,
+          "heightMm": 66,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "single",
+          "xMm": 205.2,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 72,
+          "tiltDeg": 12
+        }
+      ],
+      "controls": [
+        {
+          "type": "switch",
+          "xMm": 189.2,
+          "yMm": 254.5,
+          "diameterMm": 14
+        },
+        {
+          "type": "volume",
+          "xMm": 149.2,
+          "yMm": 254.5,
+          "diameterMm": 19
+        },
+        {
+          "type": "tone",
+          "xMm": 93.2,
+          "yMm": 254.5,
+          "diameterMm": 19
+        },
+        {
+          "type": "jack",
+          "xMm": 51.2,
+          "yMm": 278.5,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "tele-ashtray",
+        "xMm": 149.2,
+        "yMm": 162.5,
+        "widthMm": 52,
+        "heightMm": 76
+      },
+      "sourceUrls": [
+        "https://www.sire-usa.com/products/sire-larry-carlton-t7-new-gen",
+        "https://www.sire-usa.com/cdn/shop/files/T7_BTSC_1_def6d021-0e0c-4662-98c0-b697bb0cd9bb.png?v=1759370795&width=1500"
+      ]
+    }
+  },
+  {
+    "guitarId": "jackson-js32-dinky",
+    "brand": "Jackson",
+    "model": "JS Series Dinky Arch Top JS32 DKA",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.95,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 980,
+        "bodyLength": 462,
+        "bodyWidth": 315,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 823.4,
+        "nutWidth": 42,
+        "neckWidth12f": 51.6,
+        "frets": 24,
+        "neckJointFret": 21
+      },
+      "headstockStyle": "6-in-line-angled",
+      "bodyContourSvgPath": "M 27 35.7 C 21.1 43.1 17.5 49 14.3 58.3 C 10.8 68.6 9.1 79.5 7.3 92.8 C 5.4 106.3 5 123.1 3.8 133.8 C 3.1 140.7 1.7 146.9 1 151.8 C 0.5 155.3 0.3 158.7 0 161 C 1.4 161.9 5.4 162 5.8 164.5 C 7.4 175.7 7.2 205.9 9.1 223 C 10.6 237.2 12.6 248.9 16.2 259.8 C 19.5 269.5 22.9 275.9 29.2 283.4 C 35.4 290.8 41.3 296.2 50.8 301.1 C 60.5 306.2 70.5 310.1 83.4 311.7 C 96.5 313.3 108.3 312.7 123.2 310.1 C 138.7 307.4 153.2 302.2 169.5 296.6 C 185.8 291 200.1 283.6 213.7 278.9 C 225.4 275 234.2 271.5 245 270.9 C 255.8 270.3 263 272.9 273.7 275.6 C 285.3 278.5 296.8 284 309.5 287.3 C 322.3 290.6 333.7 293.3 344.5 293.8 C 354 294.2 362.2 292.6 369.3 290.1 C 375.7 287.9 380.5 283.6 383.9 280 C 386.7 277 387 272.4 388 269.9 C 385.5 268.1 382.2 264.8 377.9 262.9 C 371.1 259.9 359.4 257.8 350.2 253.2 C 341 248.5 332.8 243.3 326.9 237.1 C 321.5 231.4 319 225.2 317.3 218.8 C 315.6 212.5 316 206.7 317.6 201.6 C 319.1 196.5 322 193.4 325.8 190.3 C 329.5 187.2 335.4 185.8 338.6 184.3 L 338.6 126 L 359.3 122.5 C 358.7 117.2 356.2 108.1 357 101.5 C 357.8 95 359.6 90.6 363.7 85.6 C 368.1 80.2 373.8 75.6 381.4 71.8 C 389.9 67.5 399.2 64.5 410.7 61.8 C 424.7 58.6 447.3 55.7 459.5 53.7 L 460.6 47.8 C 455 44.1 446.9 37.3 438 33 C 429 28.7 421.6 25.5 410.9 24 C 399.5 22.3 388.4 22.2 374.8 23.8 C 360.9 25.5 348.1 29.4 333.7 33.2 C 319.3 37 308.4 41.9 294.9 44.9 C 281.4 47.8 271.4 50.2 258.7 49.7 C 246 49.1 237 46.1 224.4 41.9 C 210.4 37.3 196.7 29.9 181.3 24 C 165.9 18 151.8 12.9 138.8 9.1 C 127.6 5.7 118.1 3.7 108.9 2.4 C 100.8 1.3 94.9 1.3 87.5 1.9 C 80.1 2.6 74.9 3.3 67.7 5.9 C 60.3 8.6 54 11.5 46.7 16.8 C 39.4 22.2 32.8 28.2 27 35.7 Z",
+      "headstockContourSvgPath": "M 823.4 136.5 C 823.4 145 824.3 168.9 824.5 179.7 C 840.3 185.3 870.1 195.3 887.6 202.2 C 905 209.2 921.6 217.1 933.8 223.1 C 945.5 228.8 957.3 236.1 963.9 239.5 C 968.1 241.6 972.8 243.7 975.1 244.2 C 976.6 244.6 977.9 243.1 978.8 242.7 C 976.7 236.1 973.2 223.2 970.3 216.4 C 967.4 210 961.8 203.9 960.4 200.7 C 959.7 199 961.9 197.9 962 196.1 C 962 194.4 961.5 191.7 960.6 189.8 C 959.6 187.9 957 185.7 955.8 184.3 L 944.3 187.8 C 944 187.2 942.9 186.5 943.1 185.5 C 943.4 184.4 945.5 182.4 945.8 180.8 C 946.2 179.3 946 177.3 945.1 175.7 C 944.2 174 941.8 171.6 940.2 170.7 C 938.6 169.8 936.6 169.7 934.8 170.2 C 933.1 170.7 930.7 172.9 929.3 173.8 L 925.9 170.3 C 926.5 168.9 928.1 166.4 928.6 164.8 C 929 163.1 929.2 161.3 928.6 159.8 C 928 158.4 926.5 156.6 924.9 155.7 C 923.2 154.8 920.3 154.1 918.1 154.4 C 915.8 154.7 912.7 156.7 910.9 157.5 L 908.6 155.2 C 909.2 153.7 910.7 151.7 911 149.5 C 911.4 147.2 910.9 143.2 910.9 141.2 C 908.3 140.3 903.1 137.5 900.5 137.7 C 898 137.9 896.2 141.2 894.8 142.3 L 892.5 140 C 893 138.4 894.5 135.9 894.7 133.7 C 894.9 131.4 893.9 127.9 893.6 126 C 891.3 125.4 886.8 123.3 884.4 123.7 C 882 124 880.1 127.2 878.7 128.3 L 875.2 124.8 C 875.7 123.2 877.1 120.7 877.1 118.2 C 877.1 115.8 875.7 111.8 875.2 109.7 C 872.9 109.1 868.6 107.1 866 107.3 C 863.4 107.5 861.8 110.2 859.2 111 C 856.6 111.7 852.8 110 849.9 112 C 846.3 114.5 841.2 122.6 836.9 126.5 C 832.7 130.5 824.9 130.3 823.4 136.5 Z",
+      "tuners": [
+        {
+          "xMm": 859.4,
+          "yMm": 123.2,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 879.7,
+          "yMm": 138.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 900,
+          "yMm": 154,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 920.3,
+          "yMm": 169.4,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 940.6,
+          "yMm": 184.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 960.8,
+          "yMm": 200.3,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 309.4,
+          "yMm": 157.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 226.1,
+          "yMm": 157.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 209.4,
+          "yMm": 213.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 187.4,
+          "yMm": 253.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 157.4,
+          "yMm": 283.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 230.8,
+          "yMm": 247.1,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 117.4,
+          "yMm": 255.5,
+          "diameterMm": 18
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 175.4,
+        "yMm": 157.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://www.jacksonguitars.com/products/js-series-dinky-arch-top-js32-dka",
+        "https://www.fender.com/cdn-cgi/image/format=auto,resize=height=auto,width=850/https://www.fmicassets.com/Damroot/eCommPNG/10001/2910238552_gtr_frt_001_rr.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "prs-se-silver-sky",
+    "brand": "PRS",
+    "model": "SE Silver Sky",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.91,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 986,
+        "bodyLength": 484,
+        "bodyWidth": 326,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 819.8,
+        "nutWidth": 43,
+        "neckWidth12f": 52.6,
+        "frets": 22,
+        "neckJointFret": 19
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 32 46.3 C 26.4 55 22.6 63.1 19.1 74.2 C 15.2 86.4 12.1 98.9 10.5 114.4 C 8.7 131.8 7.9 149.2 9 170.5 C 10.2 192.1 13 215.9 16.9 234.9 C 20.3 251.1 25.1 264.6 31 276 C 36.1 285.9 41.9 291.7 49.8 298.4 C 57.7 305 65.2 309 75 313 C 84.7 316.9 93.7 318.9 103.9 320.3 C 114.2 321.7 121.3 322.3 131.8 320.5 C 144.1 318.4 157.4 314.2 172.5 308.7 C 190.5 302.2 213.9 290.9 231.4 284.5 C 245.7 279.3 256.9 274.2 269.7 273.2 C 282.2 272.1 290.1 275.6 302.4 278.5 C 316.3 281.7 333.2 288.5 347 291.4 C 358.9 293.9 370 295.1 378.9 294.4 C 386 293.9 391.6 290.7 396.4 287.5 C 400.8 284.5 403.4 280.7 405.3 276.7 C 407.2 272.7 406.6 268.1 407 265.2 C 398.7 260 382.1 250.7 373.7 244.3 C 367.6 239.6 363 234.8 360.2 229.3 C 357.5 224.1 357.8 219.9 357.9 214 C 358.1 207.9 356.4 200.7 361 195.7 C 365.5 190.7 377.6 188.8 383.2 186.4 C 384.3 171 384.7 141.3 387.7 124.7 C 389.9 112.5 394.4 102.1 399.7 94.3 C 404.3 87.6 409.7 85.2 416.9 81.8 C 424.1 78.3 431.5 76.9 439.7 75 C 447.9 73.1 455.7 73 462.5 71.3 C 468.4 69.8 473.7 66.9 477.4 65.4 C 476.2 62.2 475.7 56.8 472.8 52.5 C 469.7 47.9 466.2 43.1 460.3 39.8 C 453 35.7 443.5 31.2 432.4 30.1 C 419 28.8 403.5 30 386 32.6 C 366.9 35.4 345.3 42.6 326.1 45.8 C 308.5 48.7 295.7 51.7 279.4 50.3 C 263.1 49 251.8 44 235.5 38.2 C 217.3 31.8 196.6 21.3 178.2 14.8 C 161.6 8.9 146.9 4.4 133.5 2.2 C 122.3 0.3 114.2 0.8 103.7 2.3 C 93.2 3.9 84.7 6.5 75.1 10.7 C 65.5 15 58 19.4 50.2 25.9 C 42.4 32.3 37.6 37.6 32 46.3 Z",
+      "headstockContourSvgPath": "M 819.8 141.1 L 819.8 183.9 C 823.2 184.1 829 184 833.4 184.7 C 837.8 185.3 843.1 186.5 847.4 188.1 C 851.7 189.8 856.5 192.6 860.3 194.8 C 864.1 197 868.2 200.4 871.2 201.9 C 874 203.3 877.1 203.8 879.1 204.5 C 877.9 205.7 875.4 207.7 874.4 209.3 C 873.4 211 873.2 213.4 872.7 214.8 C 874.5 215.8 877.5 218.1 879.9 218.9 C 882.2 219.7 885 219.9 887.2 219.7 C 889.5 219.6 892.2 218.3 893.9 217.8 L 895 209.6 L 885.4 202.9 C 889.5 201.4 895.3 198.6 901.7 197 C 909.7 195 924.7 192.2 935.3 190.5 C 946 188.8 960.8 187.7 968.3 186.5 C 973.5 185.6 978.4 183.7 981.8 182.8 C 979.9 178.9 976 171.7 974.4 167.2 C 972.8 162.8 972.3 158.7 971.9 154.7 C 971.5 150.8 971.8 145.6 971.7 142.5 C 968.4 140.9 963.9 137.3 958.4 136.2 C 949.1 134.3 928.5 133 913.6 130.9 C 898.8 128.8 876.2 124 865.4 123 C 858.2 122.3 850.8 122.8 846.4 124.8 C 841.9 126.8 840.3 132.8 837.6 135.4 C 835 137.8 832.5 139.6 829.6 140.5 C 826.8 141.5 822.3 141 819.8 141.1 Z",
+      "tuners": [
+        {
+          "xMm": 863.8,
+          "yMm": 133.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 901.8,
+          "yMm": 142.3,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 939.8,
+          "yMm": 146.4,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 863.8,
+          "yMm": 185.3,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 901.8,
+          "yMm": 184.2,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 939.8,
+          "yMm": 177.1,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 316.7,
+          "yMm": 163,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "middle",
+          "type": "single",
+          "xMm": 262.5,
+          "yMm": 163,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "single",
+          "xMm": 212.9,
+          "yMm": 163,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 10
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 205.8,
+          "yMm": 219,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 183.8,
+          "yMm": 259,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 153.8,
+          "yMm": 289,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 227.8,
+          "yMm": 261,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 113.8,
+          "yMm": 261,
+          "diameterMm": 18
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 171.8,
+        "yMm": 163,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://prsguitars.com/electrics/model/se_silver_sky_rosewood_2024",
+        "https://d159anurvk4929.cloudfront.net/guitar-images/se-silver-sky-2023-moon-white.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "hex-e300-gbg",
+    "brand": "HEX",
+    "model": "E300 G/BG (Essence)",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.9,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 984,
+        "bodyLength": 481,
+        "bodyWidth": 325,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 802.8,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 19
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 34.5 43.2 C 27.2 54.2 22 65.5 17.8 78.5 C 13.5 91.5 12.3 101.7 10.8 115.4 C 9.3 129.1 9.8 144.9 9.5 154.8 L 0 156.7 L 0 166.4 L 9.5 168.3 C 10.1 182.4 10 207.7 11.6 224.7 C 13 239.3 15.6 251.8 18.7 262.7 C 21.2 271.7 24 277.8 28.8 285.2 C 33.6 292.7 38.5 298.1 45.5 304 C 52.6 309.8 59.3 313.9 67.8 317.5 C 76.3 321.1 82.9 322.9 92.6 323.7 C 103.1 324.6 113.8 324.7 126.5 322.4 C 140.8 319.9 155.4 315.6 172.2 309.6 C 189.1 303.6 205.8 294.6 220.2 289.1 C 232.2 284.5 240.9 279.8 252.4 278.8 C 263.8 277.7 272.1 280.6 283.8 283.3 C 298 286.5 315.7 293.7 330.8 296.7 C 344.7 299.4 357.2 300.5 367.9 299.7 C 376.7 299 384.1 295.4 389.9 292.1 C 394.8 289.4 398 285.8 400.3 281.6 C 402.5 277.4 401.8 272.1 402.4 268.9 C 393.8 266.1 378 262.3 368 257.5 C 359 253.2 351.9 247.9 346.6 242.2 C 342 237.3 340 232.1 338.8 226.3 C 337.6 220.5 337.9 215.7 340.1 210 C 342.2 204.4 345.6 198.9 350.7 194.9 C 355.7 190.9 363.7 189.5 368 187.6 L 368 131.5 L 394.7 127.7 C 393.6 124.2 391.1 118.8 390.3 113.7 C 389.5 108.6 388.9 104.5 390.3 99.5 C 391.7 94.6 393.5 89.9 398.1 86.2 C 404.1 81.3 413.3 76.1 423.7 72.4 C 437.2 67.7 460.6 63.1 472.9 60 C 472.6 57.9 472.9 54.7 471.7 51.8 C 470.3 48.7 468.7 45.4 465.5 42.6 C 461.6 39.1 456.6 35.1 450.1 32.5 C 441.7 29.1 431.3 25.2 419.2 23.8 C 405.5 22.3 390.4 22.1 374.2 23.8 C 358 25.5 343.9 29.7 329 33.3 C 314.7 36.8 306.5 42.9 291.8 43.9 C 276.2 44.9 260.7 43.3 242.3 39 C 220.4 33.9 191.9 21.8 170 15.4 C 151.4 10 135.5 5.4 120.4 3.6 C 107.3 2.1 97 3.1 85.8 5.6 C 74.7 8 67.4 10.6 58.3 17.4 C 49.1 24.1 41.8 32.2 34.5 43.2 Z",
+      "headstockContourSvgPath": "M 802.8 141.2 L 802.8 181.8 C 804.7 182.3 807.6 183 810.4 183.8 C 814.8 184.9 822.9 186.3 830.1 189.1 C 838.1 192.2 853.4 202.1 860 203.1 C 865.3 203.9 866.5 196.4 871.7 195.6 C 876.9 194.7 884.7 196.2 892.5 197.7 C 902.4 199.6 923.2 205.8 933.3 207.7 C 941.6 209.3 950.3 209.4 955.4 209.8 C 959 210 961.9 209.5 964.9 209.8 C 967.9 210.1 971.3 211.3 974 211.5 C 976.8 211.7 980.1 211 982.1 210.9 C 981.5 203.4 981.4 188.6 979.6 181.1 C 977.9 174.2 972.9 168.6 970.7 164.4 C 971.8 162.9 974.2 160.4 975.1 158.2 C 976 156 976.1 152.7 976.4 150.9 C 974.5 150.2 971.2 148.6 968.7 148.3 C 966.3 148 963 148.8 961.1 149 C 961.3 150.4 961.3 152.9 962 154.8 C 962.6 156.6 964.2 159.1 964.9 160.6 C 962.9 160.7 959.6 161.5 956.9 161.2 C 954.1 160.9 950 159.3 947.8 158.6 C 947.8 157.7 946.9 155.9 947.8 154.8 C 948.7 153.5 952.6 152.4 953.5 150.9 C 954.4 149.3 953.5 146.5 953.5 145.1 C 951.8 144.4 949.4 142.8 946.9 142.5 C 944.5 142.2 940.4 143 938.2 143.2 C 938.4 144.9 938.5 148.2 939.1 150 C 939.7 151.9 941.3 153.6 942 154.8 L 940.1 156.7 C 937.2 156 931.5 155.1 928.5 153.9 C 925.4 152.7 922.9 150.2 921.1 149 L 928.7 145.1 L 928.7 137.4 C 926.3 136.4 921.6 133.5 919.2 133.5 C 916.7 133.5 914.9 136.4 913.4 137.4 C 913.7 138.3 913.7 140 914.3 141.2 C 914.9 142.5 917.1 143.5 917.3 145.1 C 917.4 146.6 915.8 149.4 915.3 150.9 C 912 149.9 904.4 148.6 902 147 C 900 145.8 900.6 142.7 900.1 141.2 C 901.5 140.3 904.9 138.9 905.8 137.4 C 906.7 135.8 905.8 133 905.8 131.5 C 904.2 130.9 901.7 129.3 899.3 129 C 896.8 128.6 892.7 129.4 890.6 129.6 C 890.8 131 890.8 133.4 891.4 135 C 892 136.5 893.6 138.2 894.4 139.3 L 892.5 143.2 C 889.9 142.6 885 141.7 882.3 140.8 C 879.5 139.9 877 138.2 875.3 137.4 C 877.2 135.9 881.7 133.4 882.9 131.5 C 884.1 129.7 882.9 127.2 882.9 125.7 C 881.3 125.1 878.8 123.5 876.4 123.2 C 873.9 122.8 869.8 123.6 867.7 123.8 C 867.9 125.2 867.9 127.6 868.5 129.2 C 869.1 130.7 870.7 132.4 871.5 133.5 L 867.7 137.4 C 865.5 136.8 861.4 135.9 859 135 C 856.5 134.1 854.1 132.4 852.4 131.5 C 853.9 129.4 857.1 125.3 858.4 123.2 C 859.4 121.4 859.6 119.3 860 118 C 858.6 117.3 856.2 115.5 854.3 115 C 852.5 114.5 850.4 114.5 848.6 115 C 846.8 115.5 844.3 117.3 842.9 118 C 843.1 119 843.1 120.6 843.7 121.9 C 844.3 123.1 846 124.8 846.7 125.7 L 844.8 129.6 C 840.5 129 831.5 127.2 827.6 127 C 824.8 126.9 822.1 127.5 820.4 128.5 C 818.8 129.6 818.7 131.9 817.3 133.5 C 815.8 135.1 813.8 137.2 811.5 138.4 C 809.2 139.7 805 140.5 802.8 141.2 Z",
+      "tuners": [
+        {
+          "xMm": 838.8,
+          "yMm": 141.3,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 860,
+          "yMm": 143.7,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 881.2,
+          "yMm": 146.1,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 902.4,
+          "yMm": 148.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 923.6,
+          "yMm": 150.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 944.8,
+          "yMm": 153.2,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 299.7,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "middle",
+          "type": "single",
+          "xMm": 245.5,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 198.8,
+          "yMm": 162.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 188.8,
+          "yMm": 218.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 166.8,
+          "yMm": 258.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 136.8,
+          "yMm": 288.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 210.8,
+          "yMm": 260.5,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 96.8,
+          "yMm": 260.5,
+          "diameterMm": 18
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 154.8,
+        "yMm": 162.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://hexguitars.com/product/e300-gbg/528/",
+        "https://hexguitars.com/web/product/big/202606/5be47cfb6b76a39b29817e9b185760a4.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-lowden-32-se-stage-edition",
+    "brand": "Lowden",
+    "model": "32-SE Stage Edition",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.93,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1006,
+        "bodyLength": 495,
+        "bodyWidth": 401,
+        "bodyThickness": 116,
+        "scaleLength": 648,
+        "nutXMm": 854.4,
+        "nutWidth": 44,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 39.2 60.1 C 31.4 72.3 25.4 84.1 19.3 99.8 C 13.2 115.5 8.5 130.4 5.4 147.5 C 2.2 164.7 1.3 177.8 1.9 195.1 C 2.4 212.4 4.7 227.5 8.5 243.7 C 12.2 259.7 16.7 272 22.7 284.7 C 28.5 296.8 33.8 304.5 42.1 314.2 C 50.5 323.8 57.7 330.7 69.1 338.4 C 80.5 346.1 91 352 105.5 356.8 C 120 361.6 133.5 364.2 149.8 364.9 C 166.1 365.6 180.1 364.7 196.3 360.9 C 212.4 357.1 224.2 351.4 239.4 343.7 C 254.7 336 266.4 324.6 281 318.2 C 295.1 312 304.9 308.9 320.3 308.3 C 336.8 307.6 356.6 313.1 373.1 314.4 C 387.9 315.6 402 316.4 412.1 315.5 C 418.9 314.8 424.4 313.4 428.9 309 C 433.3 304.5 435 298.1 436.8 290.8 C 438.8 282 438.1 269.4 440.3 260.6 C 442.1 252.9 443.6 247 448.7 241.5 C 453.8 236 460.5 233.2 468.7 229.9 C 477 226.5 488.5 224.6 495 222.9 C 495.2 213 495.3 193.4 495.7 183.5 C 496 177.6 497.3 172.4 497.5 168 C 497.7 164.5 497.9 162.3 497.3 158.8 C 496.5 154.8 495 150.4 493.3 145.3 C 490.8 137.6 488.6 126.4 483.3 115.9 C 477.8 105 471.1 93.8 462.4 84.5 C 453.7 75.3 444.6 69.5 435 64.5 C 425.8 59.8 419.2 57.8 409 56.8 C 398.3 55.7 388.3 57.1 375.8 58.7 C 362.1 60.5 345.1 65 332.8 66.7 C 323.2 67.9 316 69.5 307.3 67.6 C 298.7 65.8 292.9 61.3 284.7 56.4 C 274.8 50.4 263.8 41.7 252.4 34.6 C 240.9 27.4 232.4 22 221.1 16.8 C 209.8 11.5 200.6 8.1 189.6 5.3 C 178.6 2.5 171.2 1.3 159.8 1.3 C 147.9 1.3 136.6 2.6 123.8 5.3 C 111 7.9 99.4 11.3 88.4 16.1 C 77.9 20.8 71.4 24.6 62.8 32.3 C 53.9 40.2 46.7 48.5 39.2 60.1 Z",
+      "headstockContourSvgPath": "M 1004 176.1 C 1003.4 172.5 1001.6 169.3 1000 167.3 C 998.4 165.3 995.9 164.9 994.2 163.4 C 992.5 162 991.4 159.6 989.4 158.3 C 987.4 157 984.8 155.7 981.6 155.3 C 978.5 154.9 973.6 155.5 969.9 155.6 C 966.3 155.8 963.1 155.9 958.9 156.3 C 954.7 156.7 948.5 157.7 943.7 158.1 C 938.9 158.6 933 158.4 928.8 159 C 924.6 159.5 921.4 160.6 917.3 161.4 C 913.2 162.1 907.2 163 903.2 163.4 C 899.1 163.8 895.4 163.4 892.2 163.8 C 889 164.2 886.5 165 883.1 166 C 879.6 167 874.2 168.5 870.7 170.1 C 867.1 171.7 863.2 174.7 860.6 176 C 858.4 177.1 856 177.6 854.4 178.1 L 854.4 221.9 C 856.4 221.8 860.5 221.8 862.3 221.5 C 863.8 221.2 864.6 219.7 866.1 220 C 867.6 220.2 869.8 222.4 871.8 223.2 C 873.9 224 877.1 224.4 878.8 224.8 L 878.8 235.5 C 880.8 236.4 884.2 238.6 886.7 239.1 C 889.2 239.6 892.5 239.4 894.6 238.8 C 896.7 238.2 898.6 236.4 900 235.5 L 898.9 222.9 C 901.9 222.7 908.3 222.3 911 222.3 C 912.9 222.3 914.7 222.7 915.9 222.9 L 915.9 234.6 C 917.5 235.3 920.4 237 922.5 237.4 C 924.6 237.8 927.2 237.5 929.2 236.8 C 931.2 236.2 933.5 234.4 935 233.6 L 933.9 220.9 L 950.9 220.9 L 949.8 233.6 C 951.5 234.3 954.4 236.1 956.6 236.4 C 958.9 236.7 962 236.7 964 235.7 C 965.9 234.7 967.9 232.7 969 230.1 C 970.2 227.6 970.5 222.5 971 220 C 975 219.7 983.5 220.2 986.9 219 C 990 217.9 990 214.7 992.2 212.3 C 994.4 209.9 998.5 207.1 1000.5 203.8 C 1002.5 200.6 1003.9 196.6 1004.5 192.2 C 1005 187.8 1004.7 180.1 1004 176.1 Z",
+      "tuners": [
+        {
+          "xMm": 898.4,
+          "yMm": 176,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 936.4,
+          "yMm": 171.1,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 974.4,
+          "yMm": 167,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 898.4,
+          "yMm": 225.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 936.4,
+          "yMm": 212.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 974.4,
+          "yMm": 212.5,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 298.9,
+          "yMm": 200.5,
+          "widthMm": 98,
+          "heightMm": 98,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "jack",
+          "xMm": 8,
+          "yMm": 200.5,
+          "diameterMm": 12
+        }
+      ],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 206.4,
+        "yMm": 200.5,
+        "widthMm": 35,
+        "heightMm": 150
+      },
+      "sourceUrls": [
+        "https://lowdenguitars.com/products/original-series-model-32-stage-edition",
+        "https://lowdenguitars.com/cdn/shop/files/32-SE_Front.png?v=1795089573&width=400"
+      ]
+    }
+  },
+  {
+    "guitarId": "jackson-js32-king-v",
+    "brand": "Jackson",
+    "model": "JS Series King V JS32",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.95,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1090,
+        "bodyLength": 444,
+        "bodyWidth": 425,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 941.2,
+        "nutWidth": 42,
+        "neckWidth12f": 51.6,
+        "frets": 24,
+        "neckJointFret": 21
+      },
+      "headstockStyle": "6-in-line-angled",
+      "bodyContourSvgPath": "M 0 3.9 C 15.5 17.7 42.2 40.2 61.9 59.4 C 80.9 77.9 92.3 90.1 109.4 110.3 C 127.1 131.3 147.6 159.5 160.3 175.9 L 155.2 178.5 C 156.3 179.9 157.7 182.4 159.7 184.3 C 162.2 186.8 166.2 188.8 169.3 192.4 C 172.6 196.5 176.5 201.8 178.3 206.7 C 179.9 211.4 180.8 215.1 179.1 219.7 C 176.5 226.8 170.4 236.6 163.8 246.1 C 153.2 261.4 138 283.4 120.3 304.7 C 101.9 327 82.6 348.3 61.4 370 C 40.2 391.6 17.3 411.2 2.6 425 C 73.6 399.7 217.6 347.2 286.8 323.8 C 324.4 311.2 368.7 301.1 387.3 295.3 C 388.9 294.8 389.2 292.4 389.8 291.5 L 384.7 290.2 L 384.7 286.3 L 447.5 263.2 L 447.5 245.2 L 419.3 244 L 419.3 179.8 L 447.5 178.5 L 447.5 163.1 L 0 3.9 Z",
+      "headstockContourSvgPath": "M 941.2 190 C 941.2 197.9 941.2 221.8 941.2 232.4 C 955.1 237.4 980.4 245.7 996.7 252.2 C 1013 258.7 1030.9 267.1 1043.3 272.9 C 1055.3 278.6 1067.1 285.4 1074.4 288.8 C 1079.6 291.2 1085.1 292.7 1088.7 294 C 1087.4 288.5 1085.4 277.5 1083.6 272 C 1082 267.1 1079.9 262.9 1077.6 259.6 C 1075.4 256.4 1071.5 253.7 1069.5 251.7 C 1070.2 250.4 1072.1 248.2 1072.5 246.5 C 1072.9 244.9 1072.8 242.9 1071.9 241.4 C 1071.1 239.9 1068.8 238.1 1067.2 237.4 C 1065.6 236.7 1063.5 236.7 1061.8 237.1 C 1060.1 237.5 1057.9 239.4 1056.7 240.1 C 1056.3 239.1 1055.3 237.4 1055.4 236.3 C 1055.5 235.1 1057.2 234.4 1057.4 233.1 C 1057.5 231.8 1057.3 229.9 1056.2 228.3 C 1055.1 226.5 1051.7 223.7 1050.2 222.1 L 1041.3 226 C 1041 225 1039.9 223.2 1040 222.1 C 1040.1 221 1041.7 220.2 1042 219 C 1042.3 217.8 1042.3 215.8 1041.7 214.4 C 1041.1 213 1039.6 211 1038.1 210.1 C 1036.6 209.3 1034.3 208.9 1032.3 209.1 C 1030.3 209.4 1027.5 211.2 1025.9 211.9 C 1025.2 211.2 1023.5 210.7 1023.3 209.3 C 1023.1 207.4 1024.8 202.5 1024.5 200.1 C 1024.2 197.8 1022.8 195.8 1021.5 194.7 C 1020.1 193.7 1017.7 193.5 1015.9 193.7 C 1014.1 194 1011.8 195.8 1010.5 196.5 L 1006.6 193.9 L 1010.5 188.7 L 1006.6 179.8 C 1004.4 179.4 999.7 178.1 997.7 178.5 C 995.6 178.9 994.8 181.4 993.8 182.3 L 990 178.5 C 990.7 177.4 992.5 175.8 993 174.3 C 993.5 172.9 993.6 170.9 993 169.5 C 992.4 168 990.8 166.2 989.1 165.2 C 987.4 164.2 984 163.6 982.3 163.1 L 977.2 168.2 C 976 167.8 974.3 166.1 972.5 166.5 C 970.3 167 966.6 168.8 963.6 171.2 C 960.2 173.9 954.5 180.5 950.9 183.5 C 947.5 186.4 942.1 185.7 941.2 190 Z",
+      "tuners": [
+        {
+          "xMm": 977.2,
+          "yMm": 180.2,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 995.9,
+          "yMm": 194.3,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1014.6,
+          "yMm": 208.4,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1033.3,
+          "yMm": 222.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1052,
+          "yMm": 236.7,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1070.7,
+          "yMm": 250.8,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 427.2,
+          "yMm": 212.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 343.9,
+          "yMm": 212.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 319.2,
+          "yMm": 280.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 262.7,
+          "yMm": 310.1,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 309.1,
+          "yMm": 291,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 225.2,
+          "yMm": 326.5,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 293.2,
+        "yMm": 212.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://www.jacksonguitars.com/products/js-series-king-v-js32",
+        "https://www.fender.com/cdn-cgi/image/format=auto,resize=height=auto,width=850/https://www.fmicassets.com/Damroot/eCommPNG/0/2910124520_gtr_frt_001_rr.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "exp-bacchus-bjm-1-rsm-r-lx",
+    "brand": "Bacchus",
+    "model": "BJM-1-RSM/R-LX",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.95,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1049,
+        "bodyLength": 505,
+        "bodyWidth": 350,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 858.1,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 19
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 52.9 55.7 C 44.5 68.8 36.6 84.2 29.4 102.9 C 21.5 123.1 14.4 151.9 9.4 168.3 L 0 168.3 L 0 178.6 L 7.3 178.6 C 6.6 195.2 4 225.4 4.2 244.9 C 4.3 261 5 274.3 8.1 287.1 C 11 299 14.9 307.3 21.4 316.4 C 27.9 325.5 34.9 332.1 44.2 337.8 C 53.4 343.4 62.1 346 72.6 347.7 C 83.1 349.5 91.3 349.6 102.3 347.4 C 114.2 345 125.2 340.5 138.5 334.6 C 153.8 327.8 171.6 316.9 187.2 309.8 C 201.4 303.4 213.1 297.5 225.5 295.1 C 236.9 293 244.7 294.7 256.1 296.8 C 268.7 299.2 282.1 305 295.4 308.3 C 308.4 311.5 318.6 314.2 330.1 315.1 C 341 316.1 350 315.2 358.9 313.5 C 367.1 312 373.5 309.1 379.4 305.7 C 384.8 302.6 388.5 299 391.5 294.7 C 394.5 290.5 395.8 287 396.2 281.9 C 396.6 276.4 395.2 270.8 394.1 264.1 C 392.9 257.1 390 250.6 389.6 243 C 389.3 235.4 389.6 228.3 392.1 222 C 394.6 215.6 398.3 211.4 403.6 207.5 C 408.9 203.6 417.2 202.1 421.7 200.3 L 421.7 144.5 L 444.8 142.5 C 445.1 138.6 444.1 132.5 446.2 127 C 448.5 120.7 452.3 114.4 457.5 107.6 C 463.7 99.8 473.7 90.3 480.3 83.5 C 485.4 78.1 489.8 73 494.2 69.7 C 497.6 67.1 502 66.2 504.6 65 L 504.6 60.9 C 502.4 59.7 498.8 58.3 495.7 56.1 C 491.9 53.4 489 48.7 483.6 46 C 477.5 42.9 470.3 39.5 461.6 39.2 C 449.5 38.9 433.4 41.1 416.3 44 C 396.7 47.3 371.6 54.7 352.3 57.8 C 336.2 60.3 324.4 62.8 309.5 60.9 C 294.5 59.1 284.1 53.4 269.1 47.3 C 251.5 40.3 230.2 28.8 211.6 21.6 C 194.6 15.1 180.1 10.1 165.8 7.4 C 153.3 5.1 143.6 5.5 132.3 6.8 C 120.9 8 112.9 10.3 102.8 14.4 C 92.7 18.6 85.3 22.4 76.3 29.8 C 67.3 37.2 60.1 44.5 52.9 55.7 Z",
+      "headstockContourSvgPath": "M 858.1 153.8 L 858.1 196.2 C 862.1 196.1 869.9 195.4 874.2 195.8 C 878.4 196.2 881.4 196.9 884.9 198.6 C 888.3 200.2 892.5 203.5 895.7 206.1 C 898.9 208.8 902 213 904.8 215.2 C 907.6 217.4 909.6 219.5 913.2 219.8 C 917.4 220.2 924.4 218.9 931.2 217.6 C 939.1 216.2 952.9 212.1 962.2 210.8 C 971.5 209.5 981.4 208.6 989.2 209.6 C 997 210.5 1004.6 213.7 1011.1 216.7 C 1017.7 219.7 1025.4 225.3 1030.1 228.2 C 1032.1 226.8 1035.7 225.3 1038.2 222.6 C 1040.6 219.8 1044.2 214.8 1045.6 211.1 C 1047.1 207.4 1047.5 202.6 1047.3 199.4 C 1047 196.2 1045.6 193.5 1043.9 191 C 1042.2 188.5 1039.3 185.9 1036.5 184 C 1033.8 182.1 1029.8 180.2 1026.6 178.9 C 1023.4 177.7 1019.6 177.2 1016.4 176.2 C 1013.1 175.3 1009.1 173.8 1006.2 173 C 1003.3 172.2 1001.1 172 998.2 171.3 C 995.3 170.5 990.8 169.2 987.9 168.3 C 985 167.3 982.7 166.1 980.2 165.3 C 977.7 164.5 975.3 164.2 972.3 163.4 C 968.7 162.3 962.1 160.3 957.4 158.9 C 952.7 157.5 946.5 155.8 942.8 154.6 C 939.6 153.7 936.9 152.5 934.5 151.9 C 932.2 151.2 930.4 151.3 927.9 150.6 C 925.2 150 920.5 148.6 917.6 147.6 C 914.7 146.7 912.5 145.4 909.9 144.6 C 907.4 143.9 904.9 143.7 901.8 143 C 897.9 141.9 890.2 137.3 885.4 138.3 C 880.5 139.4 876.1 146.8 871.7 149.3 C 867.4 151.7 861.5 152.7 858.1 153.8 Z",
+      "tuners": [
+        {
+          "xMm": 894.1,
+          "yMm": 152.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 915.3,
+          "yMm": 159,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 936.5,
+          "yMm": 165.2,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 957.7,
+          "yMm": 171.4,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 978.9,
+          "yMm": 177.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 1000.1,
+          "yMm": 183.8,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "p90",
+          "xMm": 348.1,
+          "yMm": 175,
+          "widthMm": 34,
+          "heightMm": 85,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "p90",
+          "xMm": 259.7,
+          "yMm": 175,
+          "widthMm": 34,
+          "heightMm": 85,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 236.1,
+          "yMm": 243,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 184.1,
+          "yMm": 281,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 256.1,
+          "yMm": 277,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 142.1,
+          "yMm": 289,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "jazzmaster-tremolo",
+        "xMm": 210.1,
+        "yMm": 175,
+        "widthMm": 36,
+        "heightMm": 84
+      },
+      "sourceUrls": [
+        "https://www.deviser.co.jp/en/products/bjm-1-rsm-r-lx",
+        "https://www.deviser.co.jp/wp-content/uploads/2026/09/BJM-1-RSMR-LX-DLPB-top.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "exp-aria-pro-ii-212-mk2-bowery",
+    "brand": "Aria Pro II",
+    "model": "212-MK2 -Bowery-",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.92,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 922,
+        "bodyLength": 370,
+        "bodyWidth": 292,
+        "bodyThickness": 70,
+        "scaleLength": 628,
+        "nutXMm": 748.4,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 19
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 22 61.9 C 16.9 71.7 14 80.9 10.8 93 C 7.6 105.1 6.1 120 4.2 129.5 C 2.9 135.6 0.1 139.8 0 145.4 C 0 151 2.6 154.8 3.8 160.7 C 5.3 168.9 6.3 180.1 8.7 190.5 C 11 200.8 13.2 209.4 16.8 218.3 C 20.5 227.2 24.1 233.1 29.2 240.4 C 34.3 247.6 38.1 252.6 45.1 258.6 C 52.2 264.7 58.9 269.8 68.7 274.2 C 79.7 279.1 91.8 283.8 106.4 285.9 C 121 287.9 134.1 288.7 149.8 285.6 C 165.5 282.4 178.2 276.5 193.4 268.4 C 208.6 260.3 221.2 247.2 234.4 240.8 C 245.7 235.4 254.1 232.7 266.6 233.3 C 279.7 233.9 294.5 241.5 307.1 244.2 C 318 246.5 327 248.2 336.3 247.9 C 345.1 247.6 353.1 243.9 358.7 242.5 C 358.7 240.7 360.4 237.5 358.7 235.3 C 356 231.8 347.6 227.7 343.4 223 C 339.4 218.6 336.9 214.4 335.3 209.4 C 333.7 204.4 334 200.6 334.6 195.2 C 335.2 189.6 337.7 182.3 338.7 178 C 337.3 176.9 333.5 176.4 333.2 173.8 C 332.2 162.9 333.2 131.7 333.2 117.6 L 337.5 115.8 C 337.4 114.2 337.8 111.9 337.4 109.5 C 336.8 106.6 335.1 103.7 334.6 100 C 334.1 95.8 333.4 91.5 334.5 86.4 C 335.6 81.3 337.7 75.9 340.6 71.4 C 343.5 66.8 346.7 64.1 350.6 61.3 C 354.5 58.4 359.4 56.9 362.4 55.5 L 361.8 47.7 C 356.4 46.5 348.7 43.1 340.4 43 C 331.2 42.8 321.9 44.2 310.7 46.5 C 297.5 49.3 279.9 56.7 266.9 58.1 C 256.1 59.2 248.5 58.6 238.7 54.2 C 228.5 49.6 221.2 39.9 210.6 32.7 C 200.1 25.5 191 19.2 180 14.1 C 169 9 160.6 6.5 149.5 4.3 C 138.4 2.1 129.3 1.4 118.3 1.9 C 107.3 2.4 98.7 3.9 88.4 7.2 C 78.2 10.4 70.2 14.3 61.3 20 C 52.4 25.8 45.9 31.4 38.8 38.9 C 31.8 46.5 27 52.3 22 61.9 Z",
+      "headstockContourSvgPath": "M 748.4 124.9 L 748.4 166.5 C 753.1 168.4 762.3 171.5 767.3 174.1 C 772.3 176.8 776.5 181.3 779.8 183.2 C 782.5 184.7 784.5 185.9 787.6 185.7 C 794 185.2 807.6 182.1 820 180.3 C 835.8 178 871 173.6 886.3 171.3 C 897.6 169.7 910.7 168.1 915.9 166.2 C 918.5 165.3 918.7 162.5 919.1 159.8 C 919.6 156.5 919 150.5 919.2 145.5 C 919.3 140.5 919.9 132.8 920.2 128.5 C 912.5 126.8 901.3 123.8 889.6 121.8 C 873.9 119.2 838.8 114.9 822.2 112.3 C 808.2 110.1 794.1 104.7 785.4 105.6 C 777.5 106.4 774 114.5 768.1 117.6 C 762.2 120.7 753.3 123.1 748.4 124.9 Z",
+      "tuners": [
+        {
+          "xMm": 792.4,
+          "yMm": 119.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 830.4,
+          "yMm": 124.9,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 868.4,
+          "yMm": 129.7,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 792.4,
+          "yMm": 172.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 830.4,
+          "yMm": 167.1,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 868.4,
+          "yMm": 162.3,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 254.8,
+          "yMm": 146,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 171.2,
+          "yMm": 146,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 146.4,
+          "yMm": 214,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 94.4,
+          "yMm": 252,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 166.4,
+          "yMm": 248,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 63.4,
+          "yMm": 250.8,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 120.4,
+        "yMm": 146,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://ariaguitarsglobal.com/product/212-mk2-bowery/",
+        "https://ariaguitarsglobal.com/wp-content/uploads/2021/09/212mk2_bk_2023_product_1800x1800.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-orangewood-austen-retro-live",
+    "brand": "Orangewood",
+    "model": "Austen Retro Live",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.92,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1017,
+        "bodyLength": 503,
+        "bodyWidth": 387,
+        "bodyThickness": 116,
+        "scaleLength": 648,
+        "nutXMm": 862.5,
+        "nutWidth": 44,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 27 65.7 C 21.5 75.9 18 84.8 14.7 97.2 C 11.3 110 9.4 121.8 8.1 137.1 C 6.6 155.1 5.9 174.1 6.4 196.7 C 7 219.7 8.4 244.8 11 264.9 C 13.3 281.6 16.8 295.8 21.4 308.1 C 25.3 318.6 30.1 325.2 36.6 333.5 C 43.1 341.8 48.7 347.5 57.4 354.1 C 66.2 360.7 73.8 365.9 85.2 370.1 C 97 374.6 108.6 378 123.5 379 C 139.1 380.1 153.8 379.6 171.9 376.1 C 190.6 372.6 206.8 366.6 227.2 359.4 C 247.5 352.2 267.5 342.3 285 336.1 C 299.7 330.9 311 326.8 324.5 324.9 C 337.8 323 346.5 324.5 359.9 325.5 C 375 326.5 392.5 330.1 407.9 330.7 C 422.2 331.3 433.9 331.6 445.7 328.8 C 457.1 326.1 465.2 321.3 473.5 315.3 C 481.7 309.3 486.8 302.7 491.4 295.5 C 495.8 288.5 497.8 283.3 499 275.2 C 500.9 262.7 501.7 245 501.6 226.4 C 501.6 201.6 501.2 162.6 498.8 137.2 C 496.9 117.2 492.9 97.8 488.5 85.3 C 485.8 77.3 480.2 72.7 474.8 67.8 C 469.4 63 464.9 60.9 458.5 58.3 C 452 55.6 446.6 53.8 439 53.1 C 430 52.2 419.9 52.8 408.2 53.6 C 393.6 54.5 374.6 57.5 358.3 58.2 C 342.9 58.8 332.6 59.8 317.7 57.2 C 302.7 54.6 291 49.6 275.1 43.7 C 255.7 36.7 230.6 25.1 210.2 17.9 C 191.9 11.4 175.7 6.4 161.2 3.4 C 149.5 1 140.8 0.8 129.6 1.4 C 118.5 2 109.9 3.4 99.1 6.8 C 88.2 10.2 79.2 14.4 69.5 20.4 C 59.8 26.5 52.7 32.3 45.1 40.4 C 37.4 48.6 32.5 55.5 27 65.7 Z",
+      "headstockContourSvgPath": "M 1013.8 179.5 C 1012.9 173.1 1010.2 167.3 1008.9 163.3 C 1001.9 162.2 991.6 158.9 980.8 158.8 C 965.6 158.6 930.7 160.4 914 162.1 C 899.4 163.5 884.3 167.8 876.1 169.3 C 871 170.2 865.9 170.9 862.5 171.5 L 862.5 215.2 C 866.2 216.4 871.5 218.6 877.1 219.9 C 885.6 221.9 900.6 226.3 915.3 227.7 C 935.8 229.6 982.7 230.8 1005.2 231.9 C 1006.6 229.3 1009.4 225.9 1010.8 221.8 C 1012.3 217.2 1014.2 210.1 1014.7 203.3 C 1015.1 196.5 1014.7 185.9 1013.8 179.5 Z",
+      "tuners": [
+        {
+          "xMm": 906.5,
+          "yMm": 170.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 944.5,
+          "yMm": 170,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 982.5,
+          "yMm": 169.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 906.5,
+          "yMm": 218.7,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 944.5,
+          "yMm": 219.4,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 982.5,
+          "yMm": 220,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 313,
+          "yMm": 193.5,
+          "widthMm": 98,
+          "heightMm": 98,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "jack",
+          "xMm": 12.7,
+          "yMm": 193.5,
+          "diameterMm": 12
+        }
+      ],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 214.5,
+        "yMm": 193.5,
+        "widthMm": 35,
+        "heightMm": 150
+      },
+      "sourceUrls": [
+        "https://orangewoodguitars.com/products/austen-retro-acoustic-electric-guitar",
+        "https://cdn.shopify.com/s/files/1/0550/6737/files/OW-AUSTEN-S-AN-RETRO-L-FRONT-FULL_c95ca06c-2308-4dee-9358-1b1915e5c067.jpg?v=1790796813"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-lowden-35-series-ancient-bog-oak",
+    "brand": "Lowden",
+    "model": "35 Series Ancient Bog Oak",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.92,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1004,
+        "bodyLength": 492,
+        "bodyWidth": 404,
+        "bodyThickness": 116,
+        "scaleLength": 648,
+        "nutXMm": 851.8,
+        "nutWidth": 44,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 30.2 73.2 C 22.9 87.2 16.2 103.5 11.1 118.6 C 6.4 132.8 3.9 142.5 2.2 157 C 0.5 171.6 0.8 184.5 1.6 199.4 C 2.5 214.3 3.7 226.5 7 239.8 C 10.3 253 13.5 261.2 20 273.1 C 26.6 285.2 34.6 296.5 43.5 306.7 C 52.1 316.7 58.9 323.2 69.4 330 C 79.8 336.8 88.7 340.8 101.5 344.6 C 115.6 348.8 130.7 352.2 147.7 353.1 C 164.8 354.1 179.8 353.5 196.4 350 C 212.9 346.5 225.1 340.6 239.8 333.5 C 254.4 326.5 266.4 317 277.7 310.8 C 286.7 305.7 292.6 300.7 302 298.8 C 311.4 296.8 319.3 298.6 329.8 299.8 C 343.3 301.3 360.8 306 377.3 307 C 393.9 308 408.2 307.7 421.7 305.2 C 434 303 443.7 298.2 452.4 293.2 C 460.1 288.7 464.6 284.3 469.8 277.5 C 475.1 270.8 478.5 264.5 481.7 255.6 C 485.3 245.5 488.1 234 490.2 221.4 C 492.2 208.8 492.2 194.4 493.2 185.7 C 493.8 180.7 496.2 177.6 495.7 172.6 C 494.5 161.7 490.2 138.8 486.7 125.1 C 483.9 113.8 481.2 104.8 476.4 96.3 C 471.8 88.1 467.4 83.7 460.1 77.7 C 452.4 71.2 443 65.1 433.3 60.6 C 423.6 56.1 416.9 53.6 406.2 52.5 C 394.9 51.4 383.9 53.1 370.3 54.4 C 355.1 55.8 336.7 60.9 321.4 60.6 C 307.5 60.3 298.4 58.2 285.5 52.9 C 272.6 47.6 263 38.3 249.9 31.1 C 236.7 23.9 226.3 18.1 212.6 13 C 198.9 7.8 187.1 4.6 173.6 2.7 C 160.1 0.7 150.5 0.7 137.5 2.1 C 124.5 3.4 112.9 6.3 101.4 9.9 C 90.4 13.5 82.6 16.9 73.6 22.5 C 64.7 28 58.8 32.5 51.8 40.7 C 44 49.9 37.1 60.1 30.2 73.2 Z",
+      "headstockContourSvgPath": "M 1001.7 176.2 C 1001.1 173.2 999.9 171 998.1 169.1 C 996.4 167.1 993.2 166.1 991 164.1 C 988.7 162.1 987.6 157.9 983.9 156.7 C 980.2 155.6 971.8 157.2 967.9 156.9 C 964.7 156.6 962.5 154.6 959.6 154.9 C 956.8 155.1 953.8 157.5 950.1 158.4 C 946.4 159.3 940.6 160 936.5 160.4 C 932.3 160.8 927.8 160.5 924.1 161 C 920.5 161.5 917.1 162.9 913.5 163.6 C 909.8 164.3 905.3 164.9 901.5 165.3 C 897.7 165.6 893.2 165.2 889.5 165.6 C 885.8 166.1 882 167.2 878.4 168.3 C 874.7 169.3 870 170.7 866.7 172.2 C 863.4 173.6 860.2 176.2 857.8 177.3 C 855.6 178.3 853.3 178.7 851.8 179.1 L 851.8 223 C 853.8 222.9 857.8 222.9 859.7 222.6 C 861.2 222.3 861.9 221 863.4 221.1 C 865.9 221.3 872.2 223.2 875.1 223.9 L 876.1 233.3 C 878.5 233.8 882.6 235.3 885.6 235.3 C 888.7 235.3 892.8 233.8 895.1 233.3 L 897.3 223.9 C 898.5 223.6 900.3 222.8 902.2 222.5 C 904 222.2 907.2 222.2 908.9 222.1 C 909.6 223.9 910.4 227.7 911.9 229.4 C 913.5 231.1 915.8 232.4 918.5 232.8 C 921.2 233.1 926.3 231.7 929 231.4 L 933.2 220.2 L 943.8 220.2 C 944.2 222 944.3 225.7 945.5 227.4 C 946.7 229.1 948.7 230.2 951.1 230.8 C 953.9 231.4 959.9 231.2 962.8 231.4 C 964.1 228.4 965.2 221.7 968.1 219.3 C 971 216.8 977.5 217.5 981 216 C 984.5 214.4 987.4 211.9 990.1 209.6 C 992.9 207.3 996.2 205 998.1 201.8 C 1000 198.5 1001.5 193.6 1002 189.5 C 1002.6 185.4 1002.3 179.5 1001.7 176.2 Z",
+      "tuners": [
+        {
+          "xMm": 895.8,
+          "yMm": 177.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 933.8,
+          "yMm": 172.9,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 971.8,
+          "yMm": 168.2,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 895.8,
+          "yMm": 219.3,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 933.8,
+          "yMm": 214,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 971.8,
+          "yMm": 214,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 342.9,
+          "yMm": 202,
+          "widthMm": 98,
+          "heightMm": 98,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 203.8,
+        "yMm": 202,
+        "widthMm": 35,
+        "heightMm": 150
+      },
+      "sourceUrls": [
+        "https://lowdenguitars.com/products/35-ancient-bog-oak",
+        "https://lowdenguitars.com/cdn/shop/files/F35_BO_SRW_Front.png?v=1779799189&width=400"
+      ]
+    }
+  },
+  {
+    "guitarId": "exp-harley-benton-cld-65ae-nt",
+    "brand": "Harley Benton",
+    "model": "CLD-65AE NT",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.88,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 1003,
+        "bodyLength": 493,
+        "bodyWidth": 396,
+        "bodyThickness": 116,
+        "scaleLength": 648,
+        "nutXMm": 852.5,
+        "nutWidth": 44,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 24.5 110.5 C 18.9 122.6 15.2 135.9 11.5 152 C 7.8 168 6.1 187.9 4.1 199.6 C 2.9 206.4 0 210.4 0 217.2 C 2.6 235.9 10.2 278.4 18.5 303.5 C 25.7 325.2 36.9 343.3 46.1 356.8 C 53 367 61.3 373 69.6 378.8 C 77.4 384.2 83.2 386.6 92.3 389.1 C 102.1 391.9 111.8 394.1 124 394 C 139.1 394 156.8 392.8 176.4 388.8 C 197 384.6 218.2 377.5 238.3 370.9 C 257.7 364.5 271.6 356.7 288.5 352 C 304.6 347.4 315.3 345.4 332 344.6 C 349.4 343.7 368.3 346.5 384.9 347.1 C 399.8 347.7 413.2 348.7 424.1 348.1 C 432.4 347.6 438 346.6 445.6 343.5 C 453.1 340.3 459.7 337.1 466.2 330.5 C 473 323.7 478.6 316.2 482.9 305.7 C 487.5 295 489.5 282.6 491.3 270.7 C 493.1 258.9 491.9 245.5 493.1 239.4 C 493.6 237.2 496.9 237.2 498.2 236.4 L 498.2 226.1 C 496.9 225.3 493.4 225.3 493.1 223.1 C 491.8 211.3 492.1 177.7 490.7 160.6 C 489.8 148.3 488.2 137.2 485.7 128.4 C 483.8 121.4 481 116.9 477 111.5 C 472.9 106 469.6 101.8 463.3 98.2 C 456 94.1 447.4 90.5 436.9 88.8 C 424.3 86.7 408.4 86.3 392.8 86.5 C 377.2 86.7 365.1 89.4 350.5 89.7 C 335.9 89.9 326.3 90.2 311.7 87.9 C 296.2 85.3 282 81 264.2 75.7 C 246.1 70.4 228.6 63.1 211.1 58.2 C 194.7 53.7 182.3 50.5 167.4 48.6 C 152.6 46.7 141.3 46.6 128.3 47.4 C 115.6 48.3 106.4 50 95.3 53.3 C 84.2 56.7 76.1 60.4 66.7 66 C 57.2 71.6 50.5 76.4 42.9 84.4 C 35.3 92.4 29.6 99.5 24.5 110.5 Z",
+      "headstockContourSvgPath": "M 852.5 175.8 L 852.5 218.7 C 855.1 219.8 859.4 221.3 862.6 222.9 C 865.7 224.6 868.9 227.6 872.2 229.2 C 875.5 230.8 878.9 232 883.2 232.8 C 887.9 233.6 895.4 233.7 901.6 234.4 C 907.8 235.1 917.4 236.5 921.9 237.2 C 924.8 237.8 927.6 238.8 929.4 239.4 C 926.5 241.2 919.6 245.1 917.7 246.8 C 916.9 247.5 917.7 249 917.7 249.7 C 919.7 250.6 923.1 252.6 925.4 253.2 C 927.6 253.7 929.6 253.7 931.9 253.2 C 934.1 252.6 937.6 250.6 939.5 249.7 C 938.5 248.4 937 245.9 935.4 244.5 C 933.8 243 930.9 241.8 929.4 240.9 L 931.1 237.9 C 936.9 238.3 948.7 239.1 954.4 239.7 C 959 240.1 962.7 241 966.4 241.4 C 970 241.7 973.7 241.7 977.2 241.8 C 980.7 241.9 984.7 242.5 988.3 241.9 C 991.9 241.2 996.8 238.9 999.7 237.9 C 999.7 230.3 1000.5 215.3 999.9 207.5 C 999.3 200.4 997.8 193.1 995.9 189.1 C 994.3 185.6 991.1 184 988.2 182.7 C 985.2 181.4 980.7 181.7 977.7 181.1 C 974.8 180.5 971.1 178.9 969.6 178.8 C 968.7 178.7 968.3 179.9 967.9 180.3 C 967.2 179.2 966.6 177 965.1 175.8 C 963.6 174.7 960.9 173.2 958.4 173 C 956 172.8 951.9 173.8 949.7 174.7 C 947.4 175.6 946.9 178.2 944.5 178.8 C 941.8 179.4 935.7 178.8 932.8 178.8 C 932.2 177.5 931.6 174.8 930.4 173.5 C 929.2 172.2 927.4 170.9 925.4 170.6 C 923.3 170.3 920.4 170.7 917.7 171.6 C 915.1 172.4 911.9 174.8 908.7 175.7 C 905.4 176.6 900.4 176.9 897.7 177.3 C 897.1 175.7 896.6 172.4 895.3 170.9 C 893.9 169.4 891.7 168.3 889.2 167.9 C 886.3 167.6 880.2 167.4 877.6 168.4 C 875 169.5 875 172.5 872.8 174.4 C 870.7 176.2 866.4 178.8 864.3 180.3 L 860.9 178.8 L 860.9 175.8 L 852.5 175.8 Z",
+      "tuners": [
+        {
+          "xMm": 896.5,
+          "yMm": 186,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 934.5,
+          "yMm": 186,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 972.5,
+          "yMm": 186,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 896.5,
+          "yMm": 222,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 934.5,
+          "yMm": 241.1,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 972.5,
+          "yMm": 229.4,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 343.6,
+          "yMm": 198,
+          "widthMm": 98,
+          "heightMm": 98,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "jack",
+          "xMm": 8,
+          "yMm": 198,
+          "diameterMm": 12
+        }
+      ],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 204.5,
+        "yMm": 198,
+        "widthMm": 35,
+        "heightMm": 150
+      },
+      "sourceUrls": [
+        "https://harleybenton.com/product/cld-65ae-nt/",
+        "https://cdn.harleybenton.com/app/uploads/products/thumbnail_20811751_800.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-charvel-charvel-pro-mod-dk24-hh-2pt-eb",
+    "brand": "Charvel",
+    "model": "Charvel Pro Mod Dk24 Hh 2Pt Eb",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.91,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 938,
+        "bodyLength": 441,
+        "bodyWidth": 289,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 759.4,
+        "nutWidth": 42,
+        "neckWidth12f": 51.6,
+        "frets": 24,
+        "neckJointFret": 19
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 27.8 51 C 21.9 62.5 17.2 75.1 13.7 90.8 C 9.9 107.2 8.7 129.4 7 142.2 L 0 142.2 L 0 151.4 L 7 152.1 C 8.2 167.5 8.9 196.1 11.7 213.7 C 13.9 227.8 17.2 239.4 22.3 249.8 C 27 259.2 33.2 265 40.1 271 C 47 277 53 280 61 283.1 C 69 286.1 75.3 287.2 84.4 287.8 C 93.8 288.5 102.7 288.5 113.7 286.6 C 127 284.1 141.7 279.7 158.6 274.4 C 177.3 268.6 199.8 258.6 217.3 254.4 C 231.7 250.9 242.6 249.8 256.1 251.1 C 269.6 252.4 280 258.5 292.3 261.6 C 304.3 264.6 314.4 267.2 324.4 268.2 C 333.3 269.1 340.8 268.4 347.9 267.2 C 354.4 266.1 359.9 263.7 364.1 261.3 C 367.5 259.3 370 256.4 371.2 253.7 C 372.3 251.1 370.7 248.1 370.6 246.3 C 367.6 244.8 363.5 242 358.7 240.3 C 352.2 238.1 342.2 236.6 334.5 233.8 C 327 231 321.3 228.8 315.8 224.5 C 310.3 220.1 306.7 215.3 304 209.6 C 301.2 203.8 299.8 198 300.6 192.5 C 301.3 187 304.1 183.2 308.1 179.1 C 312.1 175.1 321.3 176.2 322.8 169.7 C 325.4 158.5 322.8 130.2 322.8 117 L 340.7 113.9 C 341.1 109.5 340.1 102.2 342.1 96.3 C 344.2 90.4 346.7 85.5 352.1 81.2 C 358.9 75.9 368.7 71 379.7 66.7 C 390.7 62.5 403.9 60.3 413.4 57.5 C 420.8 55.3 427.9 52.8 432.7 51.2 C 431.1 48.3 429.6 43.2 426 39.6 C 422.3 35.9 418.2 32.8 412.4 30.8 C 404.7 28.2 394.4 25 383 24.9 C 369.4 24.7 354 26.6 336.6 29.8 C 317.9 33.2 298.5 41.5 279 43.7 C 260 45.9 247.4 45.6 228.6 41.9 C 208.3 37.8 186.2 27.4 166.1 21.4 C 147.6 15.8 131 10.6 117 8 C 106.3 6.1 97.2 6.2 88.3 7.1 C 79.9 8 74.6 9.8 67.1 13.3 C 59.7 16.9 53.4 20.5 46.7 26.9 C 39.6 33.7 33.1 40.7 27.8 51 Z",
+      "headstockContourSvgPath": "M 759.4 123.9 L 759.4 164.4 C 763.3 164.5 770.8 164.3 775 165.1 C 779.1 165.7 782.1 166.9 785.3 168.8 C 788.4 170.7 791.8 174 794.6 176.9 C 797.5 179.9 798.1 186.3 803.1 187.3 C 808.8 188.4 820 185.7 830.3 184 C 842.8 181.9 870.5 173.5 881.1 174.3 C 889.1 174.9 892 185.6 896.4 188.9 C 900.5 191.9 905 193.9 908.5 194.9 C 912 195.8 915.1 195.6 918.2 194.7 C 921.4 193.9 925.4 192.1 928.1 189.6 C 930.9 187.1 934 182.7 935.3 179.2 C 936.7 175.7 937.2 171 936.7 167.8 C 936.2 164.5 934.9 161.7 932.3 159 C 929.6 156.3 924.2 152.5 920 150.3 C 915.8 148.1 909.5 146.5 906 145.3 C 903.1 144.3 900.9 143.6 898.3 142.9 C 895.7 142.1 893 141.6 889.8 140.7 C 886.3 139.7 880.6 137.8 876.6 136.7 C 872.5 135.5 868.3 134.5 864.5 133.4 C 860.7 132.3 856.4 130.8 852.8 129.8 C 849.2 128.8 845.6 128.1 842.1 127.1 C 838.6 126.1 834.9 124.8 830.7 123.7 C 826.5 122.5 821.5 121.4 815.9 120 C 809.8 118.5 798.5 115.1 792.5 114.3 C 787.1 113.6 782 114 778.3 115.2 C 774.5 116.3 772 120.1 769 121.5 C 766 122.9 761.8 123.3 759.4 123.9 Z",
+      "tuners": [
+        {
+          "xMm": 795.4,
+          "yMm": 126.7,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 816.6,
+          "yMm": 132.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 837.8,
+          "yMm": 138.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 859,
+          "yMm": 144.6,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 880.2,
+          "yMm": 150.5,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 901.4,
+          "yMm": 156.5,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 245.4,
+          "yMm": 144.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 162.1,
+          "yMm": 144.5,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 137.4,
+          "yMm": 212.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 85.4,
+          "yMm": 250.5,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 157.4,
+          "yMm": 246.5,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 56.9,
+          "yMm": 249.2,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 111.4,
+        "yMm": 144.5,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://www.charvel.com/gear/shape/dk/pro-mod-dk24-hh-2pt-eb/2962411303",
+        "https://www.fmicassets.com/Damroot/FacebookJpg/10019/2962411303_cha_ins_frt_1_rr.jpg"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-esp-e-ii-eclipse",
+    "brand": "ESP",
+    "model": "E-II ECLIPSE",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.95,
+      "coordinateSpace": "mm_top_down_v2",
+      "dimensionsMm": {
+        "totalLength": 913,
+        "bodyLength": 440,
+        "bodyWidth": 328,
+        "bodyThickness": 50.8,
+        "scaleLength": 629,
+        "nutXMm": 787.5,
+        "nutWidth": 42.0,
+        "neckWidth12f": 51.6,
+        "frets": 22,
+        "neckJointFret": 16
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 35 62.3 C 27.5 75.1 22.5 89.2 17.7 103.1 C 13 116.6 11.3 130.4 8.1 139.5 C 6 145.4 1.1 149.6 0 153.8 C 0 157.1 1.1 159.3 2.1 162.5 C 3.4 166.9 6.1 172.1 7.6 178.2 C 9.5 186.4 10.6 197 13.1 207.9 C 15.6 218.9 16.8 227.6 21.5 238.9 C 26.2 250.3 30.5 260.1 39.1 271 C 48.5 282.7 58.7 294.9 73.3 304.1 C 87.9 313.3 104.1 318.7 120.3 322.1 C 136.5 325.5 149.4 324.8 163.7 323.2 C 177.6 321.7 186.9 318.7 199.3 313.5 C 211.8 308.3 220.7 302.2 232.9 294.2 C 245 286.2 256.7 275.6 266.9 269 C 275 263.8 280.6 259.1 289.5 257.5 C 298.4 256 306.2 258.3 316.2 260.3 C 327.5 262.6 341.1 267.7 352.1 270.1 C 361.7 272.1 371.2 272.5 377.6 273.3 C 377.3 270.4 377.5 266.2 376.7 261.9 C 375.6 255.6 372 247.2 371.6 238.4 C 371.1 229.7 371.5 220.8 374.3 213.5 C 377.2 206.4 381.4 202.1 387.5 198.1 C 393.6 194.1 402.9 192.9 408.1 191.2 L 408.1 132.2 L 437.4 129.9 C 437.2 126.3 436.2 120.8 436.4 115.7 C 436.7 110.6 440.8 106.5 438.9 101.8 C 437 97.1 430.5 94.6 426 89.6 C 420.5 83.7 415.2 75.2 408.9 68.8 C 402.6 62.5 397.3 57.7 390.8 54.1 C 384.6 50.6 380 48.9 373 48.7 C 365.2 48.5 357.1 50.3 347.7 52.8 C 336.4 55.9 323.6 64.4 310.3 65.7 C 297 67.1 286.8 65.6 273.8 60.2 C 257.4 53.3 238.4 37.2 218.9 27.3 C 199.3 17.5 182.3 9.6 165.2 5.3 C 149.8 1.4 137.3 1.9 123.7 3.3 C 110.1 4.6 100.6 7.6 89.1 12.8 C 77.6 18 69.4 23.1 59.6 32.1 C 49.9 41 42.6 49.6 35 62.3 Z",
+      "headstockContourSvgPath": "M 881.7 108.4 C 880 107.2 877.2 106.9 875.2 107 C 873.2 107.1 870.5 108.6 869 109.1 C 869.2 112.6 869.8 120 869.7 123.3 C 869.6 125.7 868.6 127.9 868.2 129.5 L 860.5 128 C 860.5 125.1 861 119.5 860.6 116.5 C 860.1 113.5 858.5 110.9 857.8 109.1 L 846.2 108.3 C 845.8 110.4 844.6 113.6 844.4 116.6 C 844.3 119.7 844.9 124.8 845.1 127.6 C 844.3 128 843.2 129.1 842.1 129.4 C 840.9 129.7 839.1 129.7 838 129.4 C 836.9 129.1 835.8 128 835 127.6 C 835.2 124.9 836 119.9 835.6 116.9 C 835.2 113.8 833.4 110.4 832.7 108.3 C 830.2 108.4 825 107.7 822.9 108.5 C 820.7 109.3 819.6 111.1 819.1 113.4 C 818.5 116.3 819.2 123.4 819.2 126.8 C 815.8 127.9 810.6 128.7 805.8 131.1 C 800.8 133.5 790.5 134.6 787.9 142.2 C 787.5 150.9 787.6 174.6 787.5 185.4 C 791.9 187.8 800.5 192.7 805.1 194.8 C 809.3 196.8 813.7 197.9 816.5 198.9 C 816.8 201.6 816.8 207 817.6 209.7 C 818.3 212.3 819.7 214.6 821.4 215.8 C 823 216.9 825.9 217.2 828 217 C 830.2 216.7 833 215 834.6 214.3 C 834.7 211.2 834.4 204.8 834.9 201.8 C 835.3 199.3 837 197.3 837.7 195.8 L 844.7 197.7 C 844.6 200.5 844 206.1 844.3 208.9 C 844.6 211.5 845.8 213.9 846.9 215.2 C 848 216.5 849.8 216.8 851.4 216.8 C 853 216.8 855.7 216.5 857.2 215.3 C 858.6 214.2 859.9 212.1 860.3 209.7 C 860.8 206.9 860.2 200.7 860.1 197.7 C 860.9 197.3 862.2 196.3 863.4 196.1 C 864.6 195.9 866.4 196.4 867.5 196.5 C 867.9 197.7 869.3 199.3 869.4 201.3 C 869.6 204 868.8 210.5 868.6 213.5 C 870.5 214.8 873.6 218.4 876.3 218.5 C 879 218.7 883.3 215.4 885.6 214.3 L 886.7 198.5 C 890.9 198.6 899.6 199.1 903.4 198.8 C 906.3 198.5 908.9 197 910.7 196.4 C 910.9 194.2 911.4 191 911.3 187.7 C 911.2 183.5 910.1 175.9 909.8 170.3 C 909.6 164.7 910.3 157.9 909.6 152.4 C 909 146.9 907.4 140.2 905.9 136 C 904.5 132 902 128.5 900.6 126 L 886 126 C 885.8 123.2 886.1 117.5 885.4 114.6 C 884.8 111.9 883.3 109.6 881.7 108.4 Z",
+      "tuners": [
+        {
+          "xMm": 831.5,
+          "yMm": 119.8,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 862.1,
+          "yMm": 141.0,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 892.6,
+          "yMm": 137.9,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 831.5,
+          "yMm": 205.5,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 862.1,
+          "yMm": 184.3,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 892.6,
+          "yMm": 186.6,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 293.6,
+          "yMm": 164.0,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 211.0,
+          "yMm": 164.0,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "switch",
+          "xMm": 63.5,
+          "yMm": 232.0,
+          "diameterMm": 16
+        },
+        {
+          "type": "volume",
+          "xMm": 142.5,
+          "yMm": 236.0,
+          "diameterMm": 22
+        },
+        {
+          "type": "volume",
+          "xMm": 102.5,
+          "yMm": 220.0,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 110.5,
+          "yMm": 276.0,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 70.5,
+          "yMm": 260.0,
+          "diameterMm": 22
+        },
+        {
+          "type": "jack",
+          "xMm": 60.3,
+          "yMm": 260.9,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "tune-o-matic",
+        "xMm": 158.5,
+        "yMm": 164.0,
+        "widthMm": 46,
+        "heightMm": 84
+      },
+      "sourceUrls": [
+        "https://www.espguitars.com/products/17188-e-ii-eclipse-blks",
+        "https://cdn.connectsites.net/user_files/esp/product_images/000/038/350/original.png?1768572138"
       ]
     }
   }
