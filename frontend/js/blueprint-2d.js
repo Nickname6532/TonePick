@@ -13,6 +13,11 @@
 
   const INLAY_FRETS = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
   const DOUBLE_INLAY_FRETS = new Set([12, 24]);
+  const VALID_HEADSTOCK_STYLES = new Set([
+    '6-in-line-stepped',
+    '3+3-angled',
+    '6-in-line-angled'
+  ]);
 
   const ACCURACY_META = {
     official_exact: {
@@ -54,8 +59,7 @@
 
   function safeSvgPath(d) {
     if (typeof d !== 'string') return '';
-    const cleaned = d.replace(/[^0-9eE.+\-,\sMmLlHhVvCcSsQqTtAaZz]/g, '').trim();
-    return cleaned;
+    return d.replace(/[^0-9eE.+\-,\sMmLlHhVvCcSsQqTtAaZz]/g, '').trim();
   }
 
   function num(v, fallback) {
@@ -67,6 +71,15 @@
     const n = Number(v);
     if (!Number.isFinite(n)) return '0';
     return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1);
+  }
+
+  function isAcousticSpec(spec, guitar) {
+    if (guitar && guitar.guitarType === 'acoustic') return true;
+    if (spec && Array.isArray(spec.pickups) && spec.pickups.some((p) => String(p.type || '').toLowerCase() === 'soundhole')) {
+      return true;
+    }
+    const thick = spec && spec.dimensionsMm ? num(spec.dimensionsMm.bodyThickness, 44.5) : 44.5;
+    return thick >= 80;
   }
 
   function hasValidSpec(guitar) {
@@ -82,7 +95,15 @@
       num(dim.scaleLength, 0) > 200;
   }
 
-  function getDimensions(spec) {
+  /**
+   * 12th-root equal temperament fret distance from nut:
+   * d_n = L - L / 2^(n / 12)
+   */
+  function fretDistanceMm(scaleLength, fretNumber) {
+    return scaleLength - scaleLength / Math.pow(2, fretNumber / 12);
+  }
+
+  function getDimensions(spec, guitar) {
     const d = (spec && spec.dimensionsMm) || {};
     const totalLength = num(d.totalLength, 984);
     const bodyWidth = num(d.bodyWidth, 325);
@@ -94,6 +115,14 @@
     const neckWidth12f = num(d.neckWidth12f, nutWidth + 9.6);
     const frets = Math.max(12, Math.min(30, Math.round(num(d.frets, 22))));
     const bridgeSaddleX = nutXMm + scaleLength;
+    const acoustic = isAcousticSpec(spec, guitar);
+    const rawJoint = num(d.neckJointFret, 0);
+    const defaultJoint = acoustic ? 14 : (frets >= 24 || bodyThickness <= 38 ? 19 : 16);
+    const neckJointFret = rawJoint >= 10 && rawJoint <= frets
+      ? Math.round(rawJoint)
+      : Math.min(frets, defaultJoint);
+    const neckJointXMm = nutXMm + fretDistanceMm(scaleLength, neckJointFret);
+
     return {
       totalLength,
       bodyLength,
@@ -104,23 +133,399 @@
       nutWidth,
       neckWidth12f,
       frets,
+      neckJointFret,
+      neckJointXMm,
       bridgeSaddleX,
       centerY: bodyWidth / 2
     };
-  }
-
-  /**
-   * 12th-root equal temperament fret distance from nut:
-   * d_n = L - L / 2^(n / 12)
-   */
-  function fretDistanceMm(scaleLength, fretNumber) {
-    return scaleLength - scaleLength / Math.pow(2, fretNumber / 12);
   }
 
   function neckWidthAtDist(dim, distFromNut) {
     const halfScale = dim.scaleLength / 2;
     const slope = (dim.neckWidth12f - dim.nutWidth) / (halfScale || 324);
     return Math.max(20, dim.nutWidth + slope * distFromNut);
+  }
+
+  /* ---- Lightweight SVG Path Sampler (mm_top_down_v1) ---- */
+  function parseSvgPathTokens(d) {
+    const tokens = [];
+    const re = /([MmLlHhVvCcSsQqTtAaZz])|([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/g;
+    let m;
+    while ((m = re.exec(d)) !== null) {
+      if (m[1]) tokens.push({ type: 'cmd', value: m[1] });
+      else tokens.push({ type: 'num', value: parseFloat(m[2]) });
+    }
+    return tokens;
+  }
+
+  function sampleSvgPathPoints(pathStr, samplesPerCurve) {
+    if (typeof pathStr !== 'string' || !pathStr.trim()) return [];
+    const steps = Math.max(4, samplesPerCurve || 12);
+    const tokens = parseSvgPathTokens(pathStr);
+    const pts = [];
+    let i = 0;
+    let cmd = '';
+    let prevCmd = '';
+    let cx = 0;
+    let cy = 0;
+    let startX = 0;
+    let startY = 0;
+    let lastCtrlX = 0;
+    let lastCtrlY = 0;
+
+    function readNum() {
+      return i < tokens.length && tokens[i].type === 'num' ? tokens[i++].value : NaN;
+    }
+    function hasNum() {
+      return i < tokens.length && tokens[i].type === 'num';
+    }
+
+    while (i < tokens.length) {
+      if (tokens[i].type === 'cmd') {
+        cmd = tokens[i++].value;
+      } else if (!cmd) {
+        i++;
+        continue;
+      }
+
+      if (cmd === 'Z' || cmd === 'z') {
+        if (pts.length && (Math.abs(cx - startX) > 1e-4 || Math.abs(cy - startY) > 1e-4)) {
+          pts.push([startX, startY]);
+        }
+        cx = startX;
+        cy = startY;
+        prevCmd = cmd;
+        cmd = '';
+        continue;
+      }
+
+      if (cmd === 'M' || cmd === 'm') {
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(x) || !Number.isFinite(y)) break;
+        const nx = cmd === 'm' ? cx + x : x;
+        const ny = cmd === 'm' ? cy + y : y;
+        pts.push([nx, ny]);
+        cx = startX = nx;
+        cy = startY = ny;
+        prevCmd = cmd;
+        cmd = cmd === 'm' ? 'l' : 'L';
+        continue;
+      }
+
+      if (cmd === 'L' || cmd === 'l') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const nx = cmd === 'l' ? cx + x : x;
+        const ny = cmd === 'l' ? cy + y : y;
+        pts.push([nx, ny]);
+        cx = nx;
+        cy = ny;
+        prevCmd = cmd;
+      } else if (cmd === 'H' || cmd === 'h') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x = readNum();
+        if (!Number.isFinite(x)) break;
+        const nx = cmd === 'h' ? cx + x : x;
+        pts.push([nx, cy]);
+        cx = nx;
+        prevCmd = cmd;
+      } else if (cmd === 'V' || cmd === 'v') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const ny = cmd === 'v' ? cy + y : y;
+        pts.push([cx, ny]);
+        cy = ny;
+        prevCmd = cmd;
+      } else if (cmd === 'C' || cmd === 'c' || cmd === 'S' || cmd === 's') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const rel = cmd === 'c' || cmd === 's';
+        let ax1, ay1;
+        if (cmd === 'C' || cmd === 'c') {
+          const x1 = readNum();
+          const y1 = readNum();
+          ax1 = rel ? cx + x1 : x1;
+          ay1 = rel ? cy + y1 : y1;
+        } else {
+          const isCubicPrev = 'CcSs'.includes(prevCmd);
+          ax1 = isCubicPrev ? 2 * cx - lastCtrlX : cx;
+          ay1 = isCubicPrev ? 2 * cy - lastCtrlY : cy;
+        }
+        const x2 = readNum();
+        const y2 = readNum();
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const ax2 = rel ? cx + x2 : x2;
+        const ay2 = rel ? cy + y2 : y2;
+        const ax = rel ? cx + x : x;
+        const ay = rel ? cy + y : y;
+        for (let k = 1; k <= steps; k++) {
+          const t = k / steps;
+          const u = 1 - t;
+          const px = u * u * u * cx + 3 * u * u * t * ax1 + 3 * u * t * t * ax2 + t * t * t * ax;
+          const py = u * u * u * cy + 3 * u * u * t * ay1 + 3 * u * t * t * ay2 + t * t * t * ay;
+          pts.push([px, py]);
+        }
+        lastCtrlX = ax2;
+        lastCtrlY = ay2;
+        cx = ax;
+        cy = ay;
+        prevCmd = cmd;
+      } else if (cmd === 'Q' || cmd === 'q' || cmd === 'T' || cmd === 't') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const rel = cmd === 'q' || cmd === 't';
+        let ax1, ay1;
+        if (cmd === 'Q' || cmd === 'q') {
+          const x1 = readNum();
+          const y1 = readNum();
+          ax1 = rel ? cx + x1 : x1;
+          ay1 = rel ? cy + y1 : y1;
+        } else {
+          const isQuadPrev = 'QqTt'.includes(prevCmd);
+          ax1 = isQuadPrev ? 2 * cx - lastCtrlX : cx;
+          ay1 = isQuadPrev ? 2 * cy - lastCtrlY : cy;
+        }
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const ax = rel ? cx + x : x;
+        const ay = rel ? cy + y : y;
+        for (let k = 1; k <= steps; k++) {
+          const t = k / steps;
+          const u = 1 - t;
+          const px = u * u * cx + 2 * u * t * ax1 + t * t * ax;
+          const py = u * u * cy + 2 * u * t * ay1 + t * t * ay;
+          pts.push([px, py]);
+        }
+        lastCtrlX = ax1;
+        lastCtrlY = ay1;
+        cx = ax;
+        cy = ay;
+        prevCmd = cmd;
+      } else if (cmd === 'A' || cmd === 'a') {
+        if (!hasNum()) { cmd = ''; continue; }
+        readNum(); readNum(); readNum(); readNum(); readNum();
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const ax = cmd === 'a' ? cx + x : x;
+        const ay = cmd === 'a' ? cy + y : y;
+        pts.push([ax, ay]);
+        cx = ax;
+        cy = ay;
+        prevCmd = cmd;
+      } else {
+        cmd = '';
+      }
+    }
+    return pts;
+  }
+
+  function getContourYBoundsAtX(pts, targetX) {
+    if (!pts || pts.length < 2) return null;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % pts.length];
+      const x1 = p1[0];
+      const x2 = p2[0];
+      if ((x1 <= targetX && x2 >= targetX) || (x2 <= targetX && x1 >= targetX)) {
+        const dx = x2 - x1;
+        if (Math.abs(dx) < 1e-6) {
+          minY = Math.min(minY, p1[1], p2[1]);
+          maxY = Math.max(maxY, p1[1], p2[1]);
+        } else {
+          const t = (targetX - x1) / dx;
+          if (t >= -1e-4 && t <= 1 + 1e-4) {
+            const iy = p1[1] + t * (p2[1] - p1[1]);
+            if (iy < minY) minY = iy;
+            if (iy > maxY) maxY = iy;
+          }
+        }
+      }
+    }
+    if (!Number.isFinite(minY) || !Number.isFinite(maxY)) return null;
+    return { minY, maxY };
+  }
+
+  function getPointsBBox(pts) {
+    if (!pts || !pts.length) return null;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const x = pts[i][0];
+      const y = pts[i][1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    return { minX, maxX, minY, maxY };
+  }
+
+  function inferHeadstockStyle(spec, guitar) {
+    const raw = spec && typeof spec.headstockStyle === 'string' ? spec.headstockStyle.trim() : '';
+    if (VALID_HEADSTOCK_STYLES.has(raw)) return raw;
+
+    const dim = getDimensions(spec, guitar);
+    if (isAcousticSpec(spec, guitar)) return '3+3-angled';
+
+    const brandModel = `${(guitar && guitar.brand) || ''} ${(guitar && guitar.model) || ''}`;
+    if (/(gibson|epiphone|prs|paul reed|martin|taylor|cort|gretsch|rickenbacker|guild|takamine)/i.test(brandModel)) {
+      return '3+3-angled';
+    }
+    if (/(ibanez|jackson|esp|ltd|schecter|charvel|suhr|kiesel|solar)/i.test(brandModel)) {
+      return '6-in-line-angled';
+    }
+    if (/(fender|squier|g&l)/i.test(brandModel)) {
+      return '6-in-line-stepped';
+    }
+
+    const headPts = sampleSvgPathPoints(spec && spec.headstockContourSvgPath, 8);
+    if (headPts.length >= 6) {
+      const midX = dim.nutXMm * 0.45;
+      const bounds = getContourYBoundsAtX(headPts, midX);
+      if (bounds) {
+        const topExt = dim.centerY - bounds.minY;
+        const botExt = bounds.maxY - dim.centerY;
+        if (Math.abs(topExt - botExt) < 9 && topExt > 18 && botExt > 18) {
+          return '3+3-angled';
+        }
+      }
+    }
+    return '6-in-line-stepped';
+  }
+
+  /**
+   * Resolves 6 tuners in mm_top_down_v1 coordinates.
+   * Uses explicit spec.tuners[] first; otherwise derives anatomically accurate
+   * positions inside headstockContourSvgPath based on headstockStyle.
+   */
+  function resolveTuners(spec, dim, guitar) {
+    const style = inferHeadstockStyle(spec, guitar);
+    const headPts = sampleSvgPathPoints(spec && spec.headstockContourSvgPath, 12);
+    const bbox = getPointsBBox(headPts);
+    const cy = dim.centerY;
+
+    function attachEdge(t) {
+      const bounds = getContourYBoundsAtX(headPts, t.xMm);
+      const fallbackEdge = t.side === 'bottom' ? t.yMm + 13 : t.yMm - 13;
+      const edgeY = bounds
+        ? (t.side === 'bottom' ? bounds.maxY : bounds.minY)
+        : fallbackEdge;
+      return {
+        xMm: t.xMm,
+        yMm: t.yMm,
+        side: t.side,
+        diameterMm: t.diameterMm,
+        edgeY
+      };
+    }
+
+    if (spec && Array.isArray(spec.tuners) && spec.tuners.length > 0) {
+      return spec.tuners
+        .filter((t) => t && Number.isFinite(Number(t.xMm)) && Number.isFinite(Number(t.yMm)))
+        .map((t) => {
+          const xMm = Number(t.xMm);
+          const yMm = Number(t.yMm);
+          const rawSide = String(t.side || '').toLowerCase();
+          const side = rawSide === 'top' || rawSide === 'bottom'
+            ? rawSide
+            : (yMm <= cy ? 'top' : 'bottom');
+          const diameterMm = Math.max(8, Math.min(20, num(t.diameterMm, 14)));
+          return attachEdge({ xMm, yMm, side, diameterMm });
+        });
+    }
+
+    const minX = bbox ? bbox.minX : 0;
+    const tuners = [];
+
+    if (style === '3+3-angled') {
+      const xStart = dim.nutXMm - 44;
+      const xEnd = Math.max(minX + 26, dim.nutXMm - 126);
+      const xs = [xStart, (xStart + xEnd) / 2, xEnd];
+      for (let i = 0; i < xs.length; i++) {
+        const x = xs[i];
+        const b = getContourYBoundsAtX(headPts, x);
+        const topEdge = b ? b.minY : cy - 38;
+        const botEdge = b ? b.maxY : cy + 38;
+        const topY = Math.min(cy - 13, topEdge + 13.5);
+        const botY = Math.max(cy + 13, botEdge - 13.5);
+        tuners.push(attachEdge({ xMm: x, yMm: topY, side: 'top', diameterMm: 14 }));
+        tuners.push(attachEdge({ xMm: x, yMm: botY, side: 'bottom', diameterMm: 14 }));
+      }
+      return tuners;
+    }
+
+    // 6-in-line (stepped or angled): 6 posts along a clean straight line near upper edge
+    const xStart = dim.nutXMm - 34;
+    const xEnd = Math.max(minX + 24, dim.nutXMm - 144);
+    const bStart = getContourYBoundsAtX(headPts, xStart);
+    const bEnd = getContourYBoundsAtX(headPts, xEnd);
+    const yStart = (bStart ? bStart.minY : cy - 35) + 12.5;
+    const yEnd = (bEnd ? bEnd.minY : cy - 41) + 12.5;
+
+    for (let k = 0; k < 6; k++) {
+      const t = k / 5;
+      const x = xStart + (xEnd - xStart) * t;
+      let y = yStart + (yEnd - yStart) * t;
+      const bk = getContourYBoundsAtX(headPts, x);
+      if (bk) {
+        y = Math.max(bk.minY + 10.5, Math.min(bk.maxY - 12, y));
+      }
+      tuners.push(attachEdge({ xMm: x, yMm: y, side: 'top', diameterMm: 14 }));
+    }
+    return tuners;
+  }
+
+  /**
+   * Maps string indices 0 (Low E, top) .. 5 (High E, bottom) to their
+   * corresponding tuning post without string crossing.
+   */
+  function mapStringsToTuners(tuners, style) {
+    if (!Array.isArray(tuners) || !tuners.length) return [];
+    const tops = tuners.filter((t) => t.side === 'top').slice();
+    const bots = tuners.filter((t) => t.side === 'bottom').slice();
+
+    if (tops.length === 3 && bots.length === 3) {
+      // 3+3: Low E (0) -> nearest top, D (2) -> furthest top;
+      //      G (3) -> furthest bottom, High E (5) -> nearest bottom.
+      tops.sort((a, b) => b.xMm - a.xMm);
+      bots.sort((a, b) => a.xMm - b.xMm);
+      return tops.concat(bots);
+    }
+
+    if (tuners.length === 6) {
+      const sorted = tuners.slice();
+      if (bots.length > tops.length) {
+        // Reverse 6-in-line
+        sorted.sort((a, b) => a.xMm - b.xMm);
+      } else {
+        // Standard 6-in-line: Low E (0) -> closest to nut (largest xMm)
+        sorted.sort((a, b) => b.xMm - a.xMm);
+      }
+      return sorted;
+    }
+
+    // Generic fallback for non-6-tuner arrays
+    const ordered = tuners.slice().sort((a, b) => {
+      if (style === '3+3-angled' && a.side !== b.side) {
+        return a.side === 'top' ? -1 : 1;
+      }
+      return b.xMm - a.xMm;
+    });
+    const out = [];
+    for (let s = 0; s < 6; s++) {
+      out.push(ordered[Math.min(ordered.length - 1, Math.floor((s * ordered.length) / 6))]);
+    }
+    return out;
   }
 
   function getAccuracyInfo(spec) {
@@ -139,7 +544,7 @@
 
   function getAnchorXMm(guitar, alignMode) {
     if (hasValidSpec(guitar)) {
-      const dim = getDimensions(guitar.blueprintSpec);
+      const dim = getDimensions(guitar.blueprintSpec, guitar);
       if (alignMode === 'nut') return dim.nutXMm;
       if (alignMode === 'bridge') return dim.bridgeSaddleX;
       return dim.totalLength / 2;
@@ -152,7 +557,7 @@
 
   function getCanvasDimsMm(guitar) {
     if (hasValidSpec(guitar)) {
-      const dim = getDimensions(guitar.blueprintSpec);
+      const dim = getDimensions(guitar.blueprintSpec, guitar);
       return {
         lengthMm: dim.totalLength,
         widthMm: dim.bodyWidth,
@@ -191,21 +596,23 @@
       return `
         <g class="tp-svg-pickup tp-svg-soundhole" data-slot="${escapeHtml(p.slot || 'soundhole')}"${transform}>
           <ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}"
-            fill="${palette.holeFill}" stroke="${palette.stroke}" stroke-width="1.6" />
-          <ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${(rx + 6).toFixed(2)}" ry="${(ry + 6).toFixed(2)}"
-            fill="none" stroke="${palette.mutedStroke}" stroke-width="1.0" stroke-dasharray="3 2" />
+            fill="${palette.holeFill}" stroke="${palette.stroke}" stroke-width="1.65" />
+          <ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${(rx + 4.2).toFixed(2)}" ry="${(ry + 4.2).toFixed(2)}"
+            fill="none" stroke="${palette.mutedStroke}" stroke-width="0.95" />
+          <ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${(rx + 7.2).toFixed(2)}" ry="${(ry + 7.2).toFixed(2)}"
+            fill="none" stroke="${palette.accentStroke}" stroke-width="1.05" stroke-dasharray="3 2" />
           <ellipse cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" rx="${(rx + 10.5).toFixed(2)}" ry="${(ry + 10.5).toFixed(2)}"
-            fill="none" stroke="${palette.subtleStroke}" stroke-width="0.8" />
-          <line x1="${(x - rOuter - 12).toFixed(2)}" y1="${y.toFixed(2)}" x2="${(x + rOuter + 12).toFixed(2)}" y2="${y.toFixed(2)}"
-            stroke="${palette.subtleStroke}" stroke-width="0.6" stroke-dasharray="4 3" />
-          <line x1="${x.toFixed(2)}" y1="${(y - rOuter - 12).toFixed(2)}" x2="${x.toFixed(2)}" y2="${(y + rOuter + 12).toFixed(2)}"
-            stroke="${palette.subtleStroke}" stroke-width="0.6" stroke-dasharray="4 3" />
+            fill="none" stroke="${palette.subtleStroke}" stroke-width="0.85" />
+          <line x1="${(x - rOuter - 13).toFixed(2)}" y1="${y.toFixed(2)}" x2="${(x + rOuter + 13).toFixed(2)}" y2="${y.toFixed(2)}"
+            stroke="${palette.subtleStroke}" stroke-width="0.55" stroke-dasharray="4 3" />
+          <line x1="${x.toFixed(2)}" y1="${(y - rOuter - 13).toFixed(2)}" x2="${x.toFixed(2)}" y2="${(y + rOuter + 13).toFixed(2)}"
+            stroke="${palette.subtleStroke}" stroke-width="0.55" stroke-dasharray="4 3" />
         </g>`;
     }
 
     const left = x - w / 2;
     const top = y - h / 2;
-    const rxCorner = type === 'single' ? Math.min(w / 2, 7) : (type === 'p90' ? 5 : 3.5);
+    const rxCorner = type === 'single' ? Math.min(w / 2, 7.5) : (type === 'p90' ? 5 : 3.5);
     const poleSpan = Math.min(h * 0.66, 52);
     const poleCols = type === 'humbucker' ? [x - w * 0.22, x + w * 0.22] : [x];
     const poleRadius = type === 'humbucker' ? 1.85 : 2.0;
@@ -218,12 +625,16 @@
       }
     }
 
+    const bezel = type === 'humbucker'
+      ? `<rect x="${(left - 3.5).toFixed(2)}" y="${(top - 4.5).toFixed(2)}" width="${(w + 7).toFixed(2)}" height="${(h + 9).toFixed(2)}" rx="2.5" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.95" />`
+      : '';
     const midDivider = type === 'humbucker'
       ? `<line x1="${x.toFixed(2)}" y1="${(top + 2).toFixed(2)}" x2="${x.toFixed(2)}" y2="${(top + h - 2).toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.9" />`
       : '';
 
     return `
       <g class="tp-svg-pickup" data-slot="${escapeHtml(p.slot || '')}" data-type="${escapeHtml(type)}"${transform}>
+        ${bezel}
         <rect x="${left.toFixed(2)}" y="${top.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${rxCorner.toFixed(2)}"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.35" />
         ${midDivider}
@@ -287,7 +698,7 @@
       const tomW = Math.min(14, w * 0.34);
       const tailW = Math.min(16, w * 0.38);
       const tomX = saddleX - tomW / 2;
-      const tailX = saddleX + Math.max(20, w * 0.58) - tailW / 2;
+      const tailX = saddleX + Math.max(22, w * 0.62) - tailW / 2;
       details = `
         <rect x="${tomX.toFixed(2)}" y="${top.toFixed(2)}" width="${tomW.toFixed(2)}" height="${h.toFixed(2)}" rx="2.5"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.35" />
@@ -304,17 +715,16 @@
       let pins = '';
       for (let i = 0; i < 6; i++) {
         const py = y - stringSpread / 2 + (stringSpread * i) / 5;
-        pins += `<circle cx="${(saddleBarX + Math.min(11, w * 0.3)).toFixed(2)}" cy="${py.toFixed(2)}" r="2.2" fill="none" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+        pins += `<circle cx="${(saddleBarX + Math.min(11, w * 0.3)).toFixed(2)}" cy="${py.toFixed(2)}" r="2.4" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
       }
       details = `
-        <path d="M ${left.toFixed(2)} ${(y - wingH * 0.32).toFixed(2)}
-                 L ${(left + w * 0.25).toFixed(2)} ${(top).toFixed(2)}
-                 L ${(left + w * 0.85).toFixed(2)} ${(top + wingH * 0.08).toFixed(2)}
-                 L ${(left + w).toFixed(2)} ${(y - wingH * 0.36).toFixed(2)}
-                 L ${(left + w).toFixed(2)} ${(y + wingH * 0.36).toFixed(2)}
-                 L ${(left + w * 0.85).toFixed(2)} ${(top + wingH * 0.92).toFixed(2)}
-                 L ${(left + w * 0.25).toFixed(2)} ${(top + wingH).toFixed(2)}
-                 L ${left.toFixed(2)} ${(y + wingH * 0.32).toFixed(2)} Z"
+        <path d="M ${left.toFixed(2)} ${(y - wingH * 0.34).toFixed(2)}
+                 C ${(left + w * 0.14).toFixed(2)} ${(top + wingH * 0.04).toFixed(2)} ${(left + w * 0.24).toFixed(2)} ${top.toFixed(2)} ${(left + w * 0.34).toFixed(2)} ${top.toFixed(2)}
+                 L ${(left + w * 0.84).toFixed(2)} ${(top + wingH * 0.07).toFixed(2)}
+                 Q ${(left + w).toFixed(2)} ${(y - wingH * 0.38).toFixed(2)} ${(left + w).toFixed(2)} ${y.toFixed(2)}
+                 Q ${(left + w).toFixed(2)} ${(y + wingH * 0.38).toFixed(2)} ${(left + w * 0.84).toFixed(2)} ${(top + wingH * 0.93).toFixed(2)}
+                 L ${(left + w * 0.34).toFixed(2)} ${(top + wingH).toFixed(2)}
+                 C ${(left + w * 0.24).toFixed(2)} ${(top + wingH).toFixed(2)} ${(left + w * 0.14).toFixed(2)} ${(top + wingH * 0.96).toFixed(2)} ${left.toFixed(2)} ${(y + wingH * 0.34).toFixed(2)} Z"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.4" />
         <line x1="${(saddleBarX - 1.2).toFixed(2)}" y1="${(y - stringSpread * 0.56).toFixed(2)}"
               x2="${(saddleBarX + 1.8).toFixed(2)}" y2="${(y + stringSpread * 0.56).toFixed(2)}"
@@ -348,11 +758,54 @@
       </g>`;
   }
 
+  function buildTunersSvg(tuners, style, palette) {
+    if (!Array.isArray(tuners) || !tuners.length) return '';
+    const isVintage = style === '3+3-angled';
+
+    return `<g class="tp-svg-tuners" data-style="${escapeHtml(style)}">` + tuners.map((t) => {
+      const dir = t.side === 'bottom' ? 1 : -1;
+      const rOuter = Math.max(4.5, (t.diameterMm || 14) * 0.42);
+      const rPost = Math.max(2.3, rOuter * 0.48);
+      // Place peg button cleanly outside headstock silhouette edge
+      const distToEdge = Math.max(8, Math.abs(t.edgeY - t.yMm));
+      const stemEndY = t.yMm + dir * (distToEdge + 8.5);
+      const btnCenterY = t.yMm + dir * (distToEdge + 13.5);
+      const btnW = isVintage ? 15.5 : 14.5;
+      const btnH = isVintage ? 10.5 : 9.2;
+
+      const pegBtn = isVintage
+        ? `<path d="M ${(t.xMm - btnW * 0.42).toFixed(2)} ${(btnCenterY - dir * btnH * 0.48).toFixed(2)}
+                    L ${(t.xMm + btnW * 0.42).toFixed(2)} ${(btnCenterY - dir * btnH * 0.48).toFixed(2)}
+                    L ${(t.xMm + btnW * 0.54).toFixed(2)} ${(btnCenterY + dir * btnH * 0.5).toFixed(2)}
+                    L ${(t.xMm - btnW * 0.54).toFixed(2)} ${(btnCenterY + dir * btnH * 0.5).toFixed(2)} Z"
+             fill="${palette.tunerFill}" stroke="${palette.tunerStroke}" stroke-width="1.1" stroke-linejoin="round" />`
+        : `<rect x="${(t.xMm - btnW / 2).toFixed(2)}" y="${(btnCenterY - btnH / 2).toFixed(2)}" width="${btnW.toFixed(2)}" height="${btnH.toFixed(2)}" rx="${(btnH * 0.46).toFixed(2)}"
+             fill="${palette.tunerFill}" stroke="${palette.tunerStroke}" stroke-width="1.1" />`;
+
+      return `
+        <g class="tp-svg-tuner" data-side="${escapeHtml(t.side)}">
+          <line x1="${t.xMm.toFixed(2)}" y1="${(t.yMm + dir * rOuter).toFixed(2)}" x2="${t.xMm.toFixed(2)}" y2="${stemEndY.toFixed(2)}"
+            stroke="${palette.tunerStroke}" stroke-width="2.1" stroke-linecap="round" />
+          ${pegBtn}
+          <circle cx="${t.xMm.toFixed(2)}" cy="${t.yMm.toFixed(2)}" r="${rOuter.toFixed(2)}"
+            fill="${palette.partFill}" stroke="${palette.tunerStroke}" stroke-width="1.15" />
+          <circle cx="${t.xMm.toFixed(2)}" cy="${t.yMm.toFixed(2)}" r="${rPost.toFixed(2)}"
+            fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.95" />
+        </g>`;
+    }).join('') + '</g>';
+  }
+
   function buildGuitarGeometrySvg(spec, palette, opts) {
     opts = opts || {};
-    const dim = getDimensions(spec);
+    const guitar = opts.guitar || null;
+    const dim = getDimensions(spec, guitar);
     const bodyPath = safeSvgPath(spec.bodyContourSvgPath);
     const headPath = safeSvgPath(spec.headstockContourSvgPath);
+    const pickguardPath = safeSvgPath(spec.pickguardSvgPath);
+    const headStyle = inferHeadstockStyle(spec, guitar);
+    const acoustic = isAcousticSpec(spec, guitar);
+    const tuners = resolveTuners(spec, dim, guitar);
+    const mappedTuners = mapStringsToTuners(tuners, headStyle);
     const cy = dim.centerY;
 
     // Fret positions using 12th-root formula
@@ -382,14 +835,33 @@
       fretsSvg += `<line x1="${fx.toFixed(2)}" y1="${(cy - halfW).toFixed(2)}" x2="${fx.toFixed(2)}" y2="${(cy + halfW).toFixed(2)}" stroke="${palette.fretStroke}" stroke-width="${sw}" />`;
     }
 
-    // Subtle drafting inlays
+    // Neck-body joint subtle drafting tick (visual reference for neck pocket)
+    const jointHalfW = neckWidthAtDist(dim, dim.neckJointXMm - dim.nutXMm) / 2;
+    const jointMarkerSvg = `<line x1="${dim.neckJointXMm.toFixed(2)}" y1="${(cy - jointHalfW - 3).toFixed(2)}" x2="${dim.neckJointXMm.toFixed(2)}" y2="${(cy + jointHalfW + 3).toFixed(2)}" stroke="${palette.subtleStroke}" stroke-width="0.7" stroke-dasharray="2 2" />`;
+
+    // Drafting inlays (trapezoids for electric 3+3, dots otherwise)
+    const useTrapezoidInlays = !acoustic && headStyle === '3+3-angled';
     let inlaysSvg = '';
     for (let i = 0; i < INLAY_FRETS.length; i++) {
       const f = INLAY_FRETS[i];
       if (f > dim.frets) continue;
-      const midX = (fretXs[f - 1] + fretXs[f]) / 2;
+      const prevX = fretXs[f - 1];
+      const nextX = fretXs[f];
+      const midX = (prevX + nextX) / 2;
+      const slotW = Math.max(4, (nextX - prevX) * 0.42);
       const midW = neckWidthAtDist(dim, midX - dim.nutXMm);
-      if (DOUBLE_INLAY_FRETS.has(f)) {
+
+      if (useTrapezoidInlays) {
+        const hHalf = Math.min(midW * 0.34, 16);
+        const taper = slotW * 0.14;
+        const ptsTrap = [
+          `${(midX - slotW / 2 + taper).toFixed(2)},${(cy - hHalf).toFixed(2)}`,
+          `${(midX + slotW / 2 - taper).toFixed(2)},${(cy - hHalf * 0.9).toFixed(2)}`,
+          `${(midX + slotW / 2 - taper).toFixed(2)},${(cy + hHalf * 0.9).toFixed(2)}`,
+          `${(midX - slotW / 2 + taper).toFixed(2)},${(cy + hHalf).toFixed(2)}`
+        ].join(' ');
+        inlaysSvg += `<polygon points="${ptsTrap}" fill="${palette.inlayFill}" stroke="${palette.fretStroke}" stroke-width="0.6" />`;
+      } else if (DOUBLE_INLAY_FRETS.has(f)) {
         const off = midW * 0.24;
         inlaysSvg += `<circle cx="${midX.toFixed(2)}" cy="${(cy - off).toFixed(2)}" r="2.2" fill="${palette.inlayFill}" stroke="${palette.fretStroke}" stroke-width="0.65" />`;
         inlaysSvg += `<circle cx="${midX.toFixed(2)}" cy="${(cy + off).toFixed(2)}" r="2.2" fill="${palette.inlayFill}" stroke="${palette.fretStroke}" stroke-width="0.65" />`;
@@ -398,15 +870,42 @@
       }
     }
 
-    // 6 string guide lines from nut to bridge saddle
+    // Subtle headstock hardware detail (truss-rod cover for 3+3, string tree for 6-in-line-stepped)
+    let headDetailSvg = '';
+    if (headStyle === '3+3-angled') {
+      const trX = dim.nutXMm - 14;
+      headDetailSvg = `<path d="M ${(dim.nutXMm - 3).toFixed(2)} ${(cy - 7).toFixed(2)}
+                              Q ${(trX - 5).toFixed(2)} ${(cy - 8).toFixed(2)} ${(trX - 11).toFixed(2)} ${cy.toFixed(2)}
+                              Q ${(trX - 5).toFixed(2)} ${(cy + 8).toFixed(2)} ${(dim.nutXMm - 3).toFixed(2)} ${(cy + 7).toFixed(2)} Z"
+                         fill="${palette.partFill}" stroke="${palette.mutedStroke}" stroke-width="0.8" />`;
+    } else if (headStyle === '6-in-line-stepped') {
+      headDetailSvg = `<circle cx="${(dim.nutXMm - 72).toFixed(2)}" cy="${(cy + 4.5).toFixed(2)}" r="2.3" fill="${palette.tunerFill}" stroke="${palette.tunerStroke}" stroke-width="0.8" />`;
+    }
+
+    // 6 Strings: Bridge Saddle (+ Tailpiece for TOM) -> Nut -> Mapped Tuner Posts
     const nutSpread = wNut * 0.80;
     const bridgeH = spec.bridge && num(spec.bridge.heightMm, 74) ? num(spec.bridge.heightMm, 74) : 74;
     const bridgeSpread = Math.min(bridgeH * 0.72, 54);
+    const isTom = spec.bridge && String(spec.bridge.type || '').toLowerCase() === 'tune-o-matic';
+    const tomTailX = isTom ? dim.bridgeSaddleX + Math.max(22, num(spec.bridge.widthMm, 46) * 0.62) : dim.bridgeSaddleX;
+
     let stringsSvg = '';
     for (let s = 0; s < 6; s++) {
-      const y1 = cy - nutSpread / 2 + (nutSpread * s) / 5;
-      const y2 = cy - bridgeSpread / 2 + (bridgeSpread * s) / 5;
-      stringsSvg += `<line x1="${dim.nutXMm.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${(0.45 + (5 - s) * 0.08).toFixed(2)}" />`;
+      const yNut = cy - nutSpread / 2 + (nutSpread * s) / 5;
+      const yBridge = cy - bridgeSpread / 2 + (bridgeSpread * s) / 5;
+      const sw = (0.45 + (5 - s) * 0.08).toFixed(2);
+      const targetTuner = mappedTuners[s];
+
+      // Headstock extension (nut -> tuning post)
+      if (targetTuner) {
+        stringsSvg += `<line x1="${dim.nutXMm.toFixed(2)}" y1="${yNut.toFixed(2)}" x2="${targetTuner.xMm.toFixed(2)}" y2="${targetTuner.yMm.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" />`;
+      }
+      // Main speaking scale (nut -> bridge saddle)
+      stringsSvg += `<line x1="${dim.nutXMm.toFixed(2)}" y1="${yNut.toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" />`;
+      // Tune-o-matic tailpiece extension
+      if (isTom) {
+        stringsSvg += `<line x1="${dim.bridgeSaddleX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${tomTailX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" stroke-opacity="0.7" />`;
+      }
     }
 
     const allPickups = Array.isArray(spec.pickups) ? spec.pickups : [];
@@ -422,23 +921,42 @@
       ? spec.controls.map((c) => buildControlSvg(c, palette, !!opts.showControlLabels)).join('')
       : '';
     const bridgeSvg = buildBridgeSvg(spec.bridge, dim, palette);
+    const tunersSvg = buildTunersSvg(tuners, headStyle, palette);
 
+    // Body inner binding detail for acoustic / carved-top bodies
+    const bodyBindingSvg = (bodyPath && (acoustic || dim.bodyThickness >= 49))
+      ? `<path class="tp-svg-body-binding" d="${bodyPath}" fill="none" stroke="${palette.subtleStroke}" stroke-width="4.2" stroke-linejoin="round" stroke-opacity="0.45" />`
+      : '';
+
+    const pickguardSvg = pickguardPath
+      ? `<path class="tp-svg-pickguard" d="${pickguardPath}" fill="${palette.pickguardFill}" stroke="${palette.pickguardStroke}" stroke-width="1.25" stroke-linejoin="round" />`
+      : '';
+
+    // Clean rendering layer order:
+    // 1. Centerline -> 2. Body/Binding -> 3. Soundhole -> 4. Pickguard
+    // -> 5. Headstock & Neck -> 6. Fretboard/Inlays/Frets/Nut
+    // -> 7. Pickups/Bridge/Controls -> 8. Tuners -> 9. Strings
     return `
       <g class="tp-svg-guitar-root">
         <line x1="0" y1="${cy.toFixed(2)}" x2="${dim.totalLength.toFixed(2)}" y2="${cy.toFixed(2)}"
           stroke="${palette.centerline}" stroke-width="0.7" stroke-dasharray="10 5 2 5" />
-        ${bodyPath ? `<path class="tp-svg-body" d="${bodyPath}" fill="${palette.bodyFill}" stroke="${palette.stroke}" stroke-width="2.2" stroke-linejoin="round" />` : ''}
+        ${bodyBindingSvg}
+        ${bodyPath ? `<path class="tp-svg-body" d="${bodyPath}" fill="${palette.bodyFill}" stroke="${palette.stroke}" stroke-width="2.1" stroke-linejoin="round" />` : ''}
         ${soundholesSvg}
-        ${headPath ? `<path class="tp-svg-headstock" d="${headPath}" fill="${palette.headFill}" stroke="${palette.stroke}" stroke-width="1.9" stroke-linejoin="round" />` : ''}
-        <polygon class="tp-svg-neck" points="${neckPoints}" fill="${palette.neckFill}" stroke="${palette.stroke}" stroke-width="1.5" />
-        <line class="tp-svg-nut" x1="${dim.nutXMm.toFixed(2)}" y1="${(cy - wNut / 2 - 2).toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${(cy + wNut / 2 + 2).toFixed(2)}"
-          stroke="${palette.accentStroke}" stroke-width="2.6" stroke-linecap="round" />
+        ${pickguardSvg}
+        ${headPath ? `<path class="tp-svg-headstock" d="${headPath}" fill="${palette.headFill}" stroke="${palette.stroke}" stroke-width="1.8" stroke-linejoin="round" />` : ''}
+        ${headDetailSvg}
+        <polygon class="tp-svg-neck" points="${neckPoints}" fill="${palette.neckFill}" stroke="${palette.stroke}" stroke-width="1.45" stroke-linejoin="round" />
+        ${jointMarkerSvg}
         ${inlaysSvg}
         ${fretsSvg}
+        <line class="tp-svg-nut" x1="${dim.nutXMm.toFixed(2)}" y1="${(cy - wNut / 2 - 1.5).toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${(cy + wNut / 2 + 1.5).toFixed(2)}"
+          stroke="${palette.accentStroke}" stroke-width="2.8" stroke-linecap="round" />
         ${pickupsSvg}
-        ${controlsSvg}
         ${bridgeSvg}
-        ${stringsSvg}
+        ${controlsSvg}
+        ${tunersSvg}
+        <g class="tp-svg-strings">${stringsSvg}</g>
       </g>`;
   }
 
@@ -492,16 +1010,20 @@
     detail: {
       stroke: '#93C5FD',
       accentStroke: '#38BDF8',
-      mutedStroke: 'rgba(147, 197, 253, 0.52)',
-      subtleStroke: 'rgba(148, 163, 184, 0.34)',
+      mutedStroke: 'rgba(147, 197, 253, 0.54)',
+      subtleStroke: 'rgba(148, 163, 184, 0.36)',
       bodyFill: 'rgba(59, 130, 246, 0.12)',
-      headFill: 'rgba(59, 130, 246, 0.14)',
-      neckFill: 'rgba(148, 163, 184, 0.15)',
-      partFill: 'rgba(15, 23, 42, 0.72)',
-      holeFill: 'rgba(2, 6, 23, 0.88)',
-      fretStroke: 'rgba(226, 232, 240, 0.72)',
-      inlayFill: 'rgba(226, 232, 240, 0.22)',
-      stringStroke: 'rgba(226, 232, 240, 0.34)',
+      headFill: 'rgba(59, 130, 246, 0.15)',
+      neckFill: 'rgba(148, 163, 184, 0.18)',
+      pickguardFill: 'rgba(226, 232, 240, 0.10)',
+      pickguardStroke: 'rgba(186, 230, 253, 0.72)',
+      tunerFill: 'rgba(30, 41, 59, 0.78)',
+      tunerStroke: '#93C5FD',
+      partFill: 'rgba(15, 23, 42, 0.76)',
+      holeFill: 'rgba(2, 6, 23, 0.90)',
+      fretStroke: 'rgba(226, 232, 240, 0.75)',
+      inlayFill: 'rgba(226, 232, 240, 0.26)',
+      stringStroke: 'rgba(226, 232, 240, 0.42)',
       centerline: 'rgba(148, 163, 184, 0.36)',
       dimLine: 'rgba(148, 163, 184, 0.72)',
       dimText: '#E2E8F0'
@@ -513,12 +1035,16 @@
       subtleStroke: 'rgba(96, 165, 250, 0.32)',
       bodyFill: 'rgba(59, 130, 246, 0.14)',
       headFill: 'rgba(59, 130, 246, 0.16)',
-      neckFill: 'rgba(59, 130, 246, 0.18)',
-      partFill: 'rgba(30, 58, 138, 0.36)',
+      neckFill: 'rgba(59, 130, 246, 0.19)',
+      pickguardFill: 'rgba(147, 197, 253, 0.10)',
+      pickguardStroke: 'rgba(147, 197, 253, 0.72)',
+      tunerFill: 'rgba(30, 58, 138, 0.45)',
+      tunerStroke: '#93C5FD',
+      partFill: 'rgba(30, 58, 138, 0.38)',
       holeFill: 'rgba(15, 23, 42, 0.65)',
       fretStroke: 'rgba(147, 197, 253, 0.75)',
       inlayFill: 'rgba(147, 197, 253, 0.25)',
-      stringStroke: 'rgba(191, 219, 254, 0.32)',
+      stringStroke: 'rgba(191, 219, 254, 0.36)',
       centerline: 'rgba(96, 165, 250, 0.4)',
       dimLine: 'rgba(147, 197, 253, 0.75)',
       dimText: '#BFDBFE'
@@ -530,12 +1056,16 @@
       subtleStroke: 'rgba(251, 113, 133, 0.32)',
       bodyFill: 'rgba(244, 63, 94, 0.13)',
       headFill: 'rgba(244, 63, 94, 0.15)',
-      neckFill: 'rgba(244, 63, 94, 0.17)',
-      partFill: 'rgba(136, 19, 55, 0.34)',
+      neckFill: 'rgba(244, 63, 94, 0.18)',
+      pickguardFill: 'rgba(253, 164, 175, 0.10)',
+      pickguardStroke: 'rgba(253, 164, 175, 0.72)',
+      tunerFill: 'rgba(136, 19, 55, 0.45)',
+      tunerStroke: '#FDA4AF',
+      partFill: 'rgba(136, 19, 55, 0.36)',
       holeFill: 'rgba(15, 23, 42, 0.65)',
       fretStroke: 'rgba(253, 164, 175, 0.75)',
       inlayFill: 'rgba(253, 164, 175, 0.25)',
-      stringStroke: 'rgba(254, 205, 211, 0.32)',
+      stringStroke: 'rgba(254, 205, 211, 0.36)',
       centerline: 'rgba(251, 113, 133, 0.4)',
       dimLine: 'rgba(253, 164, 175, 0.75)',
       dimText: '#FECDD3'
@@ -547,12 +1077,16 @@
       subtleStroke: 'rgba(226, 232, 240, 0.3)',
       bodyFill: 'rgba(226, 232, 240, 0.10)',
       headFill: 'rgba(226, 232, 240, 0.12)',
-      neckFill: 'rgba(226, 232, 240, 0.15)',
-      partFill: 'rgba(30, 41, 59, 0.45)',
+      neckFill: 'rgba(226, 232, 240, 0.16)',
+      pickguardFill: 'rgba(248, 250, 252, 0.08)',
+      pickguardStroke: 'rgba(226, 232, 240, 0.68)',
+      tunerFill: 'rgba(30, 41, 59, 0.55)',
+      tunerStroke: '#E2E8F0',
+      partFill: 'rgba(30, 41, 59, 0.48)',
       holeFill: 'rgba(2, 6, 23, 0.7)',
       fretStroke: 'rgba(241, 245, 249, 0.72)',
       inlayFill: 'rgba(241, 245, 249, 0.22)',
-      stringStroke: 'rgba(241, 245, 249, 0.28)',
+      stringStroke: 'rgba(241, 245, 249, 0.34)',
       centerline: 'rgba(226, 232, 240, 0.36)',
       dimLine: 'rgba(226, 232, 240, 0.72)',
       dimText: '#F1F5F9'
@@ -564,12 +1098,16 @@
       subtleStroke: 'rgba(253, 230, 138, 0.3)',
       bodyFill: 'rgba(251, 191, 36, 0.10)',
       headFill: 'rgba(251, 191, 36, 0.12)',
-      neckFill: 'rgba(251, 191, 36, 0.14)',
-      partFill: 'rgba(69, 26, 3, 0.38)',
+      neckFill: 'rgba(251, 191, 36, 0.15)',
+      pickguardFill: 'rgba(254, 243, 199, 0.08)',
+      pickguardStroke: 'rgba(253, 230, 138, 0.68)',
+      tunerFill: 'rgba(69, 26, 3, 0.45)',
+      tunerStroke: '#FDE68A',
+      partFill: 'rgba(69, 26, 3, 0.40)',
       holeFill: 'rgba(2, 6, 23, 0.7)',
       fretStroke: 'rgba(254, 243, 199, 0.72)',
       inlayFill: 'rgba(254, 243, 199, 0.22)',
-      stringStroke: 'rgba(254, 243, 199, 0.28)',
+      stringStroke: 'rgba(254, 243, 199, 0.34)',
       centerline: 'rgba(253, 230, 138, 0.36)',
       dimLine: 'rgba(253, 230, 138, 0.72)',
       dimText: '#FEF3C7'
@@ -579,13 +1117,13 @@
   function renderDetailBlueprintHtml(guitar) {
     if (!hasValidSpec(guitar)) return '';
     const spec = guitar.blueprintSpec;
-    const dim = getDimensions(spec);
+    const dim = getDimensions(spec, guitar);
     const acc = getAccuracyInfo(spec);
     const palette = PALETTES.detail;
 
-    const padLeft = 24;
+    const padLeft = 28;
     const padRight = 64;
-    const padTop = 64;
+    const padTop = 66;
     const padBottom = 46;
     const vbX = -padLeft;
     const vbY = -padTop;
@@ -628,7 +1166,7 @@
         <div class="tp-bp2d-stage">
           <svg class="tp-bp2d-svg" viewBox="${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}" role="img" aria-label="${escapeHtml(ariaLabel)}" focusable="false" preserveAspectRatio="xMidYMid meet">
             <title>${escapeHtml(ariaLabel)}</title>
-            ${buildGuitarGeometrySvg(spec, palette, { showControlLabels: true })}
+            ${buildGuitarGeometrySvg(spec, palette, { showControlLabels: true, guitar })}
             ${buildDimensionAnnotationsSvg(dim, palette)}
           </svg>
         </div>
@@ -645,7 +1183,7 @@
   function renderCompareLayerSvg(guitar, slot, useTint) {
     if (!hasValidSpec(guitar)) return '';
     const spec = guitar.blueprintSpec;
-    const dim = getDimensions(spec);
+    const dim = getDimensions(spec, guitar);
     const isA = slot === 'A';
     const palette = useTint
       ? (isA ? PALETTES.compareA : PALETTES.compareB)
@@ -654,7 +1192,7 @@
 
     return `
       <svg class="tp-bp-svg-layer" data-slot="${isA ? 'A' : 'B'}" viewBox="0 0 ${dim.totalLength.toFixed(2)} ${dim.bodyWidth.toFixed(2)}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-label="${escapeHtml(title)} 2D 도면 레이어" focusable="false">
-        ${buildGuitarGeometrySvg(spec, palette, { showControlLabels: false })}
+        ${buildGuitarGeometrySvg(spec, palette, { showControlLabels: false, guitar })}
       </svg>`;
   }
 
@@ -666,6 +1204,11 @@
     getCanvasDimsMm,
     fretDistanceMm,
     neckWidthAtDist,
+    sampleSvgPathPoints,
+    getContourYBoundsAtX,
+    inferHeadstockStyle,
+    resolveTuners,
+    mapStringsToTuners,
     renderDetailBlueprintHtml,
     renderCompareLayerSvg
   };
