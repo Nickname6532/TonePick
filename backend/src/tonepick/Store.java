@@ -22,6 +22,7 @@ import java.util.Set;
  *  - guitars.catalog.json  : 미검증 색인(JSON 배열)
  *  - guitars.official.*.json : 제조사별 공식 확인 라인업(JSON 배열)
  *  - reviews.*.json        : 분리된 모델별 구조화 리뷰/평가 데이터(JSON 배열)
+ *  - blueprints.official.json : 분리된 모델별 정밀 도면·3D 명세(JSON 배열)
  *  - manufacturers.json    : 읽기 전용 제조사 목록(JSON 배열)
  *  - guitars.user.jsonl    : 어드민이 추가한 기타(한 줄 = 한 레코드)
  *  - requests.jsonl        : 기타 추가 요청(한 줄 = 한 레코드)
@@ -142,6 +143,7 @@ final class Store {
         all.addAll(lines("guitars.user.jsonl"));
         all = dedupe(all);
         all = mergeReviews(all);
+        all = mergeBlueprints(all);
         if (brandFilter == null || brandFilter.isBlank()) return all;
         String b = brandFilter.trim().toLowerCase(Locale.ROOT);
         List<Object> out = new ArrayList<>();
@@ -218,6 +220,107 @@ final class Store {
             out.add(g);
         }
         return out;
+    }
+
+    /**
+     * dir 내 blueprints.official(.<suffix>).json 파일을 이름순으로 읽어 기타 레코드에 blueprintSpec을 병합한다.
+     *  - 1순위: guitarId 일치
+     *  - 2순위: norm(brand) + "|" + norm(model) 일치
+     */
+    @SuppressWarnings("unchecked")
+    private List<Object> mergeBlueprints(List<Object> guitars) throws IOException {
+        List<Map<String, Object>> blueprintEntries = loadBlueprintEntries();
+        if (blueprintEntries.isEmpty()) {
+            return guitars;
+        }
+        Map<String, Map<String, Object>> byId = new LinkedHashMap<>();
+        Map<String, Map<String, Object>> byBrandModel = new LinkedHashMap<>();
+
+        for (Map<String, Object> entry : blueprintEntries) {
+            Map<String, Object> spec = (Map<String, Object>) entry.get("blueprintSpec");
+            String gid = str(entry.get("guitarId")).trim();
+            if (!gid.isEmpty()) {
+                byId.put(gid, spec);
+            }
+            String bn = norm(str(entry.get("brand")));
+            String mn = norm(str(entry.get("model")));
+            if (!bn.isEmpty() && !mn.isEmpty()) {
+                byBrandModel.put(bn + "|" + mn, spec);
+            }
+        }
+
+        List<Object> out = new ArrayList<>(guitars.size());
+        for (Object o : guitars) {
+            if (!(o instanceof Map)) {
+                out.add(o);
+                continue;
+            }
+            Map<String, Object> g = deepCopyMap((Map<String, Object>) o);
+            String gid = str(g.get("id")).trim();
+            Map<String, Object> matchedSpec = gid.isEmpty() ? null : byId.get(gid);
+            if (matchedSpec == null) {
+                String bn = norm(str(g.get("brand")));
+                String mn = norm(str(g.get("model")));
+                if (!bn.isEmpty() && !mn.isEmpty()) {
+                    matchedSpec = byBrandModel.get(bn + "|" + mn);
+                }
+            }
+            if (matchedSpec != null) {
+                g.put("blueprintSpec", deepCopy(matchedSpec));
+            }
+            out.add(g);
+        }
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> loadBlueprintEntries() throws IOException {
+        List<Map<String, Object>> entries = new ArrayList<>();
+        List<Path> files;
+        try (var stream = Files.list(dir)) {
+            files = stream
+                    .filter(Files::isRegularFile)
+                    .filter(p -> p.getFileName().toString().matches("blueprints\\.official(?:\\..*)?\\.json"))
+                    .sorted(Comparator.comparing(p -> p.getFileName().toString()))
+                    .toList();
+        }
+        for (Path f : files) {
+            String content = Files.readString(f, StandardCharsets.UTF_8);
+            if (content.isBlank()) continue;
+            List<Object> arr;
+            try {
+                arr = Json.parseArray(content);
+            } catch (IllegalArgumentException e) {
+                System.err.println("skip malformed blueprint file " + f.getFileName() + ": " + e.getMessage());
+                continue;
+            }
+            int idx = 0;
+            for (Object item : arr) {
+                if (!(item instanceof Map)) {
+                    System.err.println("skip invalid blueprint entry #" + idx + " in " + f.getFileName() + ": not an object");
+                    idx++;
+                    continue;
+                }
+                Map<String, Object> entry = (Map<String, Object>) item;
+                String gid = str(entry.get("guitarId")).trim();
+                String bn = norm(str(entry.get("brand")));
+                String mn = norm(str(entry.get("model")));
+                if (gid.isEmpty() && (bn.isEmpty() || mn.isEmpty())) {
+                    System.err.println("skip invalid blueprint entry #" + idx + " in " + f.getFileName() + ": missing guitarId and brand/model");
+                    idx++;
+                    continue;
+                }
+                Object rawSpec = entry.get("blueprintSpec");
+                if (!(rawSpec instanceof Map<?, ?> specMap) || specMap.isEmpty()) {
+                    System.err.println("skip invalid blueprint entry #" + idx + " in " + f.getFileName() + ": missing or empty blueprintSpec");
+                    idx++;
+                    continue;
+                }
+                entries.add(entry);
+                idx++;
+            }
+        }
+        return entries;
     }
 
     @SuppressWarnings("unchecked")
