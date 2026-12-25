@@ -248,43 +248,43 @@ TonePick/
     "blueprintSpec": {
       "accuracySource": "official_exact | image_estimated | template_fallback",
       "confidence": 0.98,
-      "coordinateSpace": "mm_top_down_v1",
+      "coordinateSpace": "mm_top_down_v2",
       "dimensionsMm": {
         "totalLength": 984,
         "bodyLength": 455,
         "bodyWidth": 325,
         "bodyThickness": 44.5,
         "scaleLength": 648,
-        "nutXMm": 175,
+        "nutXMm": 809,
         "nutWidth": 42.8,
         "neckWidth12f": 52.4,
         "frets": 22,
-        "neckJointFret": 16
+        "neckJointFret": 17
       },
       "headstockStyle": "6-in-line-stepped | 3+3-angled | 6-in-line-angled",
-      "bodyContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
-      "headstockContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
+      "bodyContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계, 바디 왼쪽)",
+      "headstockContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계, 헤드 오른쪽)",
       "pickguardSvgPath": "M ... Z (선택, 전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
       "tuners": [
-        { "xMm": 124, "yMm": 134, "side": "top | bottom", "diameterMm": 14 }
+        { "xMm": 860, "yMm": 134, "side": "top | bottom", "diameterMm": 14 }
       ],
       "pickups": [
         {
           "slot": "neck | middle | bridge | soundhole",
           "type": "single | humbucker | p90 | soundhole",
-          "xMm": 655,
+          "xMm": 329,
           "yMm": 162.5,
           "widthMm": 18,
           "heightMm": 84,
-          "tiltDeg": 0
+          "tiltDeg": 10
         }
       ],
       "controls": [
-        { "type": "volume | tone | switch | jack", "xMm": 755, "yMm": 235, "diameterMm": 18 }
+        { "type": "volume | tone | switch | jack", "xMm": 229, "yMm": 235, "diameterMm": 18 }
       ],
       "bridge": {
         "type": "2-point-tremolo | vintage-tremolo | tune-o-matic | tele-ashtray | jazzmaster-tremolo | acoustic-saddle",
-        "xMm": 823,
+        "xMm": 161,
         "yMm": 162.5,
         "widthMm": 42,
         "heightMm": 74
@@ -298,7 +298,7 @@ TonePick/
   1. `Store.java`와 `export_static_bundle.js`는 `guitarId` 일치 시 `blueprintSpec`을 병합하고, 없으면 `norm(brand) + "|" + norm(model)` 일치 시 병합한다.
   2. `blueprintSpec`이 없는 모델은 기존 `blueprintUrl` / `imageUrl` 기반 도면 오버레이 폴백을 100% 유지한다.
   3. `accuracySource`는 반드시 `'official_exact' | 'image_estimated' | 'template_fallback'` 중 하나여야 하며, UI에는 출처/정밀도 배지를 정직하게 표기한다.
-  4. **통일 좌표계 (`mm_top_down_v1`)**: 모든 Path와 좌표(`xMm`, `yMm`) 및 치수(`widthMm` = X축[헤드→테일, 현 방향], `heightMm` = Y축[상→하, 현 수직 폭])는 단일 mm 캔버스(`X: 0[헤드 끝] .. totalLength[바디 끝]`, `Y: 0 .. bodyWidth`, 센터라인 `Y = bodyWidth / 2`)를 사용한다. `pickups`와 `bridge` 모두 동일하게 `widthMm`=X축 길이, `heightMm`=Y축 폭으로 표기하며, 브릿지 새들 기준선은 `nutXMm + scaleLength`와 정합되어야 하고, 2D SVG 렌더러와 Three.js 3D 뷰어가 동일 좌표를 그대로 사용한다.
+  4. **정방향 오른손잡이 통일 좌표계 (`mm_top_down_v2`)**: 모든 Path와 좌표(`xMm`, `yMm`) 및 치수(`widthMm` = X축[바디↔헤드 현 방향], `heightMm` = Y축[상↔하 현 수직 폭])는 평균 기타 가로 사진 및 `rotate(90deg)` 세로 사진과 동일한 **정방향 오른손잡이 단일 mm 캔버스(`X: 0[바디 끝] .. totalLength[헤드 끝]`, `Y: 0[위/베이스 6번현·어퍼 혼·6-in-line 튜너] .. bodyWidth[아래/트레블 1번현·컷어웨이·노브]`, 센터라인 `Y = bodyWidth / 2`)** 를 사용한다. 프렛은 `nutXMm - fretDistanceMm(scaleLength, n)` 로 전개되며, 브릿지 새들 기준선은 `nutXMm - scaleLength` 와 정합되어야 한다. `pickups`와 `bridge` 모두 `widthMm`=X축 길이, `heightMm`=Y축 폭으로 표기하며, 2D SVG 렌더러와 Three.js 3D 뷰어가 동일 좌표를 사용한다.
 
 ---
 
