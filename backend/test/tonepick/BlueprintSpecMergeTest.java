@@ -83,25 +83,31 @@ public final class BlueprintSpecMergeTest {
               "blueprintSpec": {
                 "accuracySource": "official_exact",
                 "confidence": 0.98,
-                "coordinateSpace": "mm_top_down_v1",
+                "coordinateSpace": "mm_top_down_v2",
                 "dimensionsMm": {
                   "totalLength": 984,
                   "bodyLength": 455,
                   "bodyWidth": 325,
                   "bodyThickness": 44.5,
                   "scaleLength": 648,
-                  "nutXMm": 175,
+                  "nutXMm": 809,
                   "nutWidth": 42.8,
                   "neckWidth12f": 52.4,
-                  "frets": 22
+                  "frets": 22,
+                  "neckJointFret": 17
                 },
-                "bodyContourSvgPath": "M 529 162.5 L 984 162.5 Z",
-                "headstockContourSvgPath": "M 0 140 L 175 140 Z",
+                "headstockStyle": "6-in-line-stepped",
+                "bodyContourSvgPath": "M 0 162.5 L 455 162.5 Z",
+                "headstockContourSvgPath": "M 809 140 L 984 140 Z",
+                "pickguardSvgPath": "M 120 135 L 330 135 L 330 190 Z",
+                "tuners": [
+                  { "xMm": 860, "yMm": 134, "side": "top", "diameterMm": 14 }
+                ],
                 "pickups": [
                   {
                     "slot": "neck",
                     "type": "single",
-                    "xMm": 655,
+                    "xMm": 329,
                     "yMm": 162.5,
                     "widthMm": 18,
                     "heightMm": 84,
@@ -110,20 +116,20 @@ public final class BlueprintSpecMergeTest {
                   {
                     "slot": "bridge",
                     "type": "single",
-                    "xMm": 785,
+                    "xMm": 199,
                     "yMm": 162.5,
                     "widthMm": 18,
                     "heightMm": 84,
-                    "tiltDeg": -8
+                    "tiltDeg": 10
                   }
                 ],
                 "controls": [
-                  { "type": "volume", "xMm": 755, "yMm": 235, "diameterMm": 18 },
-                  { "type": "switch", "xMm": 730, "yMm": 260, "diameterMm": 12 }
+                  { "type": "volume", "xMm": 229, "yMm": 235, "diameterMm": 18 },
+                  { "type": "switch", "xMm": 254, "yMm": 260, "diameterMm": 12 }
                 ],
                 "bridge": {
                   "type": "2-point-tremolo",
-                  "xMm": 823,
+                  "xMm": 161,
                   "yMm": 162.5,
                   "widthMm": 42,
                   "heightMm": 74
@@ -175,31 +181,43 @@ public final class BlueprintSpecMergeTest {
             assertTrue(spec != null, "blueprintSpec merged by guitarId");
             assertEquals("official_exact", spec.get("accuracySource"), "accuracySource preserved");
             assertEquals(0.98, spec.get("confidence"), "confidence preserved");
-            assertEquals("mm_top_down_v1", spec.get("coordinateSpace"), "coordinateSpace preserved");
-            assertEquals("M 529 162.5 L 984 162.5 Z", spec.get("bodyContourSvgPath"), "bodyContourSvgPath preserved");
-            assertEquals("M 0 140 L 175 140 Z", spec.get("headstockContourSvgPath"), "headstockContourSvgPath preserved");
+            assertEquals("mm_top_down_v2", spec.get("coordinateSpace"), "coordinateSpace preserved");
+            assertEquals("6-in-line-stepped", spec.get("headstockStyle"), "headstockStyle preserved");
+            assertEquals("M 0 162.5 L 455 162.5 Z", spec.get("bodyContourSvgPath"), "bodyContourSvgPath preserved (body left X=0)");
+            assertEquals("M 809 140 L 984 140 Z", spec.get("headstockContourSvgPath"), "headstockContourSvgPath preserved (headstock right X=totalLength)");
+            assertEquals("M 120 135 L 330 135 L 330 190 Z", spec.get("pickguardSvgPath"), "pickguardSvgPath preserved");
 
             Map<String, Object> dims = asMap(spec.get("dimensionsMm"));
             assertTrue(dims != null, "dimensionsMm preserved");
             assertEquals(984L, dims.get("totalLength"), "dimensionsMm.totalLength");
             assertEquals(44.5, dims.get("bodyThickness"), "dimensionsMm.bodyThickness");
+            assertEquals(809L, dims.get("nutXMm"), "dimensionsMm.nutXMm");
             assertEquals(42.8, dims.get("nutWidth"), "dimensionsMm.nutWidth");
             assertEquals(52.4, dims.get("neckWidth12f"), "dimensionsMm.neckWidth12f");
             assertEquals(22L, dims.get("frets"), "dimensionsMm.frets");
+            assertEquals(17L, dims.get("neckJointFret"), "dimensionsMm.neckJointFret");
+
+            List<Object> tuners = asList(spec.get("tuners"));
+            assertTrue(tuners != null && tuners.size() == 1, "tuners array preserved");
+            assertEquals(860L, asMap(tuners.get(0)).get("xMm"), "tuners[0].xMm");
+            assertEquals("top", asMap(tuners.get(0)).get("side"), "tuners[0].side");
 
             List<Object> pickups = asList(spec.get("pickups"));
             assertTrue(pickups != null && pickups.size() == 2, "pickups array preserved");
             assertEquals("neck", asMap(pickups.get(0)).get("slot"), "pickups[0].slot");
-            assertEquals(-8L, asMap(pickups.get(1)).get("tiltDeg"), "pickups[1].tiltDeg");
+            assertEquals(329L, asMap(pickups.get(0)).get("xMm"), "pickups[0].xMm");
+            assertEquals(199L, asMap(pickups.get(1)).get("xMm"), "pickups[1].xMm");
+            assertEquals(10L, asMap(pickups.get(1)).get("tiltDeg"), "pickups[1].tiltDeg");
 
             List<Object> controls = asList(spec.get("controls"));
             assertTrue(controls != null && controls.size() == 2, "controls array preserved");
             assertEquals("volume", asMap(controls.get(0)).get("type"), "controls[0].type");
+            assertEquals(229L, asMap(controls.get(0)).get("xMm"), "controls[0].xMm");
 
             Map<String, Object> bridge = asMap(spec.get("bridge"));
             assertTrue(bridge != null, "bridge object preserved");
             assertEquals("2-point-tremolo", bridge.get("type"), "bridge.type");
-            assertEquals(823L, bridge.get("xMm"), "bridge.xMm");
+            assertEquals(161L, bridge.get("xMm"), "bridge.xMm");
             assertEquals(42L, bridge.get("widthMm"), "bridge.widthMm (X-axis along strings)");
             assertEquals(74L, bridge.get("heightMm"), "bridge.heightMm (Y-axis across strings)");
 
@@ -227,7 +245,7 @@ public final class BlueprintSpecMergeTest {
                         "blueprintSpec": {
                           "accuracySource": "image_estimated",
                           "confidence": 0.85,
-                          "coordinateSpace": "mm_top_down_v1",
+                          "coordinateSpace": "mm_top_down_v2",
                           "dimensionsMm": { "totalLength": 1005, "scaleLength": 628.65 }
                         }
                       }
@@ -241,6 +259,7 @@ public final class BlueprintSpecMergeTest {
             assertTrue(spec != null, "blueprintSpec merged via norm(brand)|norm(model) fallback");
             assertEquals("image_estimated", spec.get("accuracySource"), "fallback accuracySource");
             assertEquals(0.85, spec.get("confidence"), "fallback confidence");
+            assertEquals("mm_top_down_v2", spec.get("coordinateSpace"), "fallback coordinateSpace");
             assertEquals(628.65, asMap(spec.get("dimensionsMm")).get("scaleLength"), "fallback scaleLength");
             assertEquals("local-lp-50s", lp.get("id"), "original guitar id preserved");
         }
@@ -260,7 +279,7 @@ public final class BlueprintSpecMergeTest {
                         "blueprintSpec": {
                           "accuracySource": "official_exact",
                           "confidence": 0.99,
-                          "coordinateSpace": "mm_top_down_v1"
+                          "coordinateSpace": "mm_top_down_v2"
                         }
                       },
                       {
@@ -270,7 +289,7 @@ public final class BlueprintSpecMergeTest {
                         "blueprintSpec": {
                           "accuracySource": "template_fallback",
                           "confidence": 0.40,
-                          "coordinateSpace": "mm_top_down_v1"
+                          "coordinateSpace": "mm_top_down_v2"
                         }
                       }
                     ]
@@ -344,7 +363,7 @@ public final class BlueprintSpecMergeTest {
                         "blueprintSpec": {
                           "accuracySource": "template_fallback",
                           "confidence": 0.72,
-                          "coordinateSpace": "mm_top_down_v1"
+                          "coordinateSpace": "mm_top_down_v2"
                         }
                       }
                     ]
@@ -372,6 +391,8 @@ public final class BlueprintSpecMergeTest {
             firstSpec.put("accuracySource", "MUTATED_SOURCE");
             firstSpec.put("confidence", 0.01);
             asMap(firstSpec.get("dimensionsMm")).put("totalLength", -999L);
+            asMap(asList(firstSpec.get("tuners")).get(0)).put("xMm", -1L);
+            asList(firstSpec.get("tuners")).clear();
             asMap(asList(firstSpec.get("pickups")).get(0)).put("slot", "MUTATED_SLOT");
             asList(firstSpec.get("pickups")).clear();
             asMap(firstSpec.get("bridge")).put("type", "MUTATED_BRIDGE");
@@ -384,6 +405,8 @@ public final class BlueprintSpecMergeTest {
             assertEquals("official_exact", secondSpec.get("accuracySource"), "re-fetched accuracySource unaffected");
             assertEquals(0.98, secondSpec.get("confidence"), "re-fetched confidence unaffected");
             assertEquals(984L, asMap(secondSpec.get("dimensionsMm")).get("totalLength"), "re-fetched dimensionsMm unaffected");
+            assertEquals(1, asList(secondSpec.get("tuners")).size(), "re-fetched tuners size unaffected");
+            assertEquals(860L, asMap(asList(secondSpec.get("tuners")).get(0)).get("xMm"), "re-fetched tuners[0].xMm unaffected");
             assertEquals(2, asList(secondSpec.get("pickups")).size(), "re-fetched pickups size unaffected");
             assertEquals("neck", asMap(asList(secondSpec.get("pickups")).get(0)).get("slot"), "re-fetched pickups[0].slot unaffected");
             assertEquals("2-point-tremolo", asMap(secondSpec.get("bridge")).get("type"), "re-fetched bridge.type unaffected");
@@ -424,8 +447,12 @@ public final class BlueprintSpecMergeTest {
                 Map<String, Object> httpStrat = findById(allGuitars, "fender-ampro2-strat");
                 assertTrue(httpStrat != null && asMap(httpStrat.get("blueprintSpec")) != null,
                         "GET /api/guitars serializes blueprintSpec");
-                assertEquals("mm_top_down_v1", asMap(httpStrat.get("blueprintSpec")).get("coordinateSpace"),
+                assertEquals("mm_top_down_v2", asMap(httpStrat.get("blueprintSpec")).get("coordinateSpace"),
                         "HTTP blueprintSpec.coordinateSpace");
+                assertEquals(809L, asMap(asMap(httpStrat.get("blueprintSpec")).get("dimensionsMm")).get("nutXMm"),
+                        "HTTP blueprintSpec.dimensionsMm.nutXMm");
+                assertEquals(161L, asMap(asMap(httpStrat.get("blueprintSpec")).get("bridge")).get("xMm"),
+                        "HTTP blueprintSpec.bridge.xMm");
 
                 HttpResponse<String> brandResp = client.send(
                         HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/api/guitars?brand=Fender")).GET().build(),
