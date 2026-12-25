@@ -49,6 +49,7 @@ TonePick/
 │       ├── guitars.json             수동 검증 대표 모델
 │       ├── guitars.catalog.json     미검증 색인 (공식 데이터 없을 때 폴백)
 │       ├── guitars.official.*.json  제조사별 공식/공개 검증 라인업
+│       ├── blueprints.official.json 모델 ID별 정밀 도면·3D 스펙 (blueprintSpec, 신규)
 │       ├── reviews.official.json    모델 ID별 구조화 리뷰·평가 데이터 (신규)
 │       ├── used_market.json         중고 시세 집계
 │       ├── requests.jsonl           사용자 추가 요청
@@ -67,6 +68,7 @@ TonePick/
     ├── js/api.js                    REST + 정적 번들 폴백 클라이언트
     ├── js/app.js                    상태, 제조사 커버리지, 평점/리뷰 UI, 도면 비교
     ├── js/i18n.js, i18n-dict.js     4개 언어(ko/en/ja/zh) 번역 및 한영 자판 변환
+    ├── vendor/three/                버전 고정 Three.js ESM 로컬 번들 (3D 뷰어 전용, 오너 승인)
     └── data/                        (export_static_bundle.js 생성물, .gitignore 대상 또는 배포용)
 ```
 
@@ -233,6 +235,65 @@ TonePick/
   - `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`
   - 인덱스: `idx_user_sessions_user_id(user_id)`, `idx_user_sessions_expires_at(expires_at)`
 
+### 3.5 정밀 도면·3D 명세 계약 (`blueprintSpec` 및 `backend/data/blueprints.official.json`)
+`Store.java`와 `scripts/export_static_bundle.js`가 `reviews.official.json`과 동일한 `guitarId` 기반 우선순위로 읽어 각 `GuitarRecord`에 `blueprintSpec` 필드로 병합하는 파일입니다.
+
+- **루트 형식 (배열)**:
+```json
+[
+  {
+    "guitarId": "fender-ampro2-strat",
+    "brand": "Fender",
+    "model": "American Professional II Stratocaster",
+    "blueprintSpec": {
+      "accuracySource": "official_exact | image_estimated | template_fallback",
+      "confidence": 0.98,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 984,
+        "bodyLength": 455,
+        "bodyWidth": 325,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 175,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22
+      },
+      "bodyContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
+      "headstockContourSvgPath": "M ... Z (전체 0..totalLength x 0..bodyWidth mm 절대 좌표계)",
+      "pickups": [
+        {
+          "slot": "neck | middle | bridge | soundhole",
+          "type": "single | humbucker | p90 | soundhole",
+          "xMm": 655,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        { "type": "volume | tone | switch | jack", "xMm": 755, "yMm": 235, "diameterMm": 18 }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo | vintage-tremolo | tune-o-matic | tele-ashtray | jazzmaster-tremolo | acoustic-saddle",
+        "xMm": 823,
+        "yMm": 162.5,
+        "widthMm": 74,
+        "heightMm": 42
+      },
+      "sourceUrls": ["https://..."]
+    }
+  }
+]
+```
+- **병합 및 폴백 규칙**:
+  1. `Store.java`와 `export_static_bundle.js`는 `guitarId` 일치 시 `blueprintSpec`을 병합하고, 없으면 `norm(brand) + "|" + norm(model)` 일치 시 병합한다.
+  2. `blueprintSpec`이 없는 모델은 기존 `blueprintUrl` / `imageUrl` 기반 도면 오버레이 폴백을 100% 유지한다.
+  3. `accuracySource`는 반드시 `'official_exact' | 'image_estimated' | 'template_fallback'` 중 하나여야 하며, UI에는 출처/정밀도 배지를 정직하게 표기한다.
+  4. **통일 좌표계 (`mm_top_down_v1`)**: 모든 Path와 좌표(`xMm`, `yMm`)는 단일 mm 캔버스(`X: 0[헤드 끝] .. totalLength[바디 끝]`, `Y: 0 .. bodyWidth`, 센터라인 `Y = bodyWidth / 2`)를 사용한다. 브릿지 새들 기준선은 `nutXMm + scaleLength`와 정합되어야 하며, 2D SVG 렌더러와 Three.js 3D 뷰어가 동일 좌표를 그대로 사용한다.
+
 ---
 
 ## 4. 백엔드 REST API & 정적 폴백 계약
@@ -294,6 +355,7 @@ TonePick/
 ## 5. 절대 준수 원칙 (위반 시 즉시 반려)
 1. **번들러/프레임워크 도입 금지**: 정적 HTML/CSS/Vanilla JS + Java 무의존성 백엔드 구조 유지.
    - **승인된 외부 JAR 예외 (1건)**: PostgreSQL 연동 및 Argon2id 보안 해싱에 한해 `backend/lib/postgresql-42.7.15.jar`와 `backend/lib/bcprov-jdk18on-1.87.jar` 2개 JAR만 허용하며, 공식 체크섬 대조 및 `backend/lib/SHA256SUMS` 검증을 유지한다.
+   - **승인된 정적 벤더 예외 (1건, 2026-12-25 오너 승인)**: 3D 파라메트릭 뷰어에 한해 버전이 고정된 `Three.js` ESM 모듈을 `frontend/vendor/three/`에 로컬 내장하는 것을 허용한다(외부 동적 CDN 의존·빌드 스텝 도입 금지, 체크섬/버전 기록 유지).
 2. **가짜 데이터·임의 추정 금지**: 공식/공개 출처 없는 가짜 가격·리뷰·도면 생성 금지, 임의 환율 환산 금지, 봇 차단/CAPTCHA 우회 금지.
 3. **오프라인 안전 CSS 유지**: Tailwind CDN 실패 시에도 `.tp-*` 클래스로 레이아웃이 완전히 유지되어야 함.
 4. **다국어 무결성**: UI 문구 추가/변경 시 `frontend/js/i18n-dict.js` 4개 언어(`ko`/`en`/`ja`/`zh`) 동기화 필수.
