@@ -1,0 +1,21 @@
+Package: three (Three.js)
+Version: 0.180.0
+License: MIT (see LICENSE in this directory)
+Upstream Repository: https://github.com/mrdoob/three.js
+Source URLs:
+  - https://unpkg.com/three@0.180.0/build/three.module.min.js
+  - https://unpkg.com/three@0.180.0/build/three.core.min.js
+  - https://unpkg.com/three@0.180.0/examples/jsm/controls/OrbitControls.js
+  - https://unpkg.com/three@0.180.0/LICENSE
+
+Local Modifications (Zero-Build Browser ESM Compatibility):
+  - three.module.min.js: Unmodified upstream build (natively imports "./three.core.min.js").
+  - three.core.min.js: Unmodified upstream build.
+  - OrbitControls.js: Line 12 bare module specifier `from 'three';` changed to relative path `from './three.module.min.js';` so browsers can load it directly without an importmap or bundler.
+  - LICENSE: Unmodified upstream MIT license.
+
+SHA-256 Checksums (shasum -a 256):
+e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6  three.module.min.js
+61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de  three.core.min.js
+6c860c6b342200f8aef65493319c12bfb2d652107355b1d25eb2154371128391  OrbitControls.js
+bfe119ea4fd413f75f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601  LICENSE

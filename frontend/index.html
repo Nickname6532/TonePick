@@ -494,8 +494,19 @@
           </div>
         </div>
 
-        <!-- Single Unified Real Blueprint / Official Photo Comparison Stage -->
-        <div id="blueprintCanvasWrap" class="tp-bp-stage" role="img" aria-label="실측 비율 기반 듀얼 도면 비교 스테이지"></div>
+        <!-- Optional 2D / 3D Switcher (shown when compared guitars have blueprintSpec) -->
+        <div id="compareViewTabWrap" class="tp-tablist tp-bp-compare-tablist tp-hidden" role="tablist" aria-label="도면 비교 보기 방식">
+          <button id="compareTab2d" type="button" role="tab" aria-selected="true" tabindex="0" class="tp-tab-btn compare-bp-tab-btn" data-bptab="2d">2D 도면</button>
+          <button id="compareTab3d" type="button" role="tab" aria-selected="false" tabindex="-1" class="tp-tab-btn compare-bp-tab-btn" data-bptab="3d">3D 모델</button>
+        </div>
+
+        <!-- Single Unified Real Blueprint / Parametric 2D SVG Comparison Stage -->
+        <div id="comparePanel2d" role="tabpanel" aria-labelledby="compareTab2d">
+          <div id="blueprintCanvasWrap" class="tp-bp-stage" role="img" aria-label="실측 비율 기반 듀얼 도면 비교 스테이지"></div>
+        </div>
+        <div id="comparePanel3d" class="tp-hidden" role="tabpanel" aria-labelledby="compareTab3d" hidden>
+          <div id="blueprint3dCompareWrap"></div>
+        </div>
 
         <!-- Instant Size & Feature Delta Strip -->
         <div id="compareQuickDelta" class="tp-grid-2 mt-4"></div>
@@ -827,6 +838,8 @@
   <script src="js/api.js"></script>
   <script src="js/guitar-type.js"></script>
   <script src="js/recommend.js"></script>
+  <script src="js/blueprint-2d.js"></script>
+  <script src="js/blueprint-3d.js"></script>
   <script src="js/tp-svelte.js"></script>
   <script src="js/app.js"></script>
 </body>
