@@ -1,8 +1,13 @@
 /* =====================================================================
-   TonePick Parametric 2D SVG Blueprint Renderer (mm_top_down_v1)
+   TonePick Parametric 2D SVG Blueprint Renderer (mm_top_down_v2)
    - Implements docs/CONTRACT.md Section 3.5 (blueprintSpec)
-   - Coordinate system: X = 0 (headstock tip) .. totalLength (body tail),
-     Y = 0 .. bodyWidth, centerline Y = bodyWidth / 2
+   - Coordinate system (right-handed standard orientation):
+     X = 0 (body tail, left) .. totalLength (headstock tip, right)
+     Y = 0 (top / bass Low-E / upper horn / 6-in-line tuners) ..
+         bodyWidth (bottom / treble High-E / cutaway / knobs)
+     Centerline Y = bodyWidth / 2
+   - Backward-compatible: transparently normalizes legacy mm_top_down_v1
+     specs via X' = totalLength - X so both v1 and v2 render cleanly.
    - Axis convention (confirmed CONTRACT 3.5):
      pickups[] & bridge: widthMm = X-axis (string direction),
                          heightMm = Y-axis (perpendicular to strings)
@@ -82,12 +87,178 @@
     return thick >= 80;
   }
 
+  const VALID_COORD_SPACES = new Set(['mm_top_down_v2', 'mm_top_down_v1']);
+  const v2SpecCache = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+
+  function fmtCoord(v) {
+    if (!Number.isFinite(v)) return '0';
+    const r = Math.round(v * 100) / 100;
+    return Object.is(r, -0) ? '0' : String(r);
+  }
+
+  /**
+   * Mirrors an SVG path horizontally across X' = totalLength - X.
+   * Used exclusively to normalize legacy mm_top_down_v1 specs into mm_top_down_v2.
+   */
+  function mirrorSvgPathX(pathStr, totalLength) {
+    if (typeof pathStr !== 'string' || !pathStr.trim()) return '';
+    const tokens = parseSvgPathTokens(pathStr);
+    const out = [];
+    let i = 0;
+    let cmd = '';
+    let firstMove = true;
+
+    function readNum() {
+      return i < tokens.length && tokens[i].type === 'num' ? tokens[i++].value : NaN;
+    }
+    function hasNum() {
+      return i < tokens.length && tokens[i].type === 'num';
+    }
+
+    while (i < tokens.length) {
+      if (tokens[i].type === 'cmd') {
+        cmd = tokens[i++].value;
+        if (cmd === 'Z' || cmd === 'z') {
+          out.push(cmd);
+          cmd = '';
+          continue;
+        }
+        out.push(cmd);
+      } else if (!cmd) {
+        i++;
+        continue;
+      }
+
+      if (cmd === 'M' || cmd === 'm') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const nx = (cmd === 'M' || firstMove) ? (totalLength - x) : -x;
+        firstMove = false;
+        out.push(fmtCoord(nx), fmtCoord(y));
+        cmd = cmd === 'm' ? 'l' : 'L';
+      } else if (cmd === 'L' || cmd === 'l' || cmd === 'T' || cmd === 't') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x = readNum();
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        const rel = cmd === 'l' || cmd === 't';
+        out.push(fmtCoord(rel ? -x : totalLength - x), fmtCoord(y));
+      } else if (cmd === 'H' || cmd === 'h') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x = readNum();
+        if (!Number.isFinite(x)) break;
+        out.push(fmtCoord(cmd === 'h' ? -x : totalLength - x));
+      } else if (cmd === 'V' || cmd === 'v') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const y = readNum();
+        if (!Number.isFinite(y)) break;
+        out.push(fmtCoord(y));
+      } else if (cmd === 'C' || cmd === 'c') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x1 = readNum(), y1 = readNum(), x2 = readNum(), y2 = readNum(), x = readNum(), y = readNum();
+        if (!Number.isFinite(y)) break;
+        const rel = cmd === 'c';
+        out.push(
+          fmtCoord(rel ? -x1 : totalLength - x1), fmtCoord(y1),
+          fmtCoord(rel ? -x2 : totalLength - x2), fmtCoord(y2),
+          fmtCoord(rel ? -x : totalLength - x), fmtCoord(y)
+        );
+      } else if (cmd === 'S' || cmd === 's' || cmd === 'Q' || cmd === 'q') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const x1 = readNum(), y1 = readNum(), x = readNum(), y = readNum();
+        if (!Number.isFinite(y)) break;
+        const rel = cmd === 's' || cmd === 'q';
+        out.push(
+          fmtCoord(rel ? -x1 : totalLength - x1), fmtCoord(y1),
+          fmtCoord(rel ? -x : totalLength - x), fmtCoord(y)
+        );
+      } else if (cmd === 'A' || cmd === 'a') {
+        if (!hasNum()) { cmd = ''; continue; }
+        const rx = readNum(), ry = readNum(), rot = readNum(), largeArc = readNum(), sweep = readNum(), x = readNum(), y = readNum();
+        if (!Number.isFinite(y)) break;
+        const rel = cmd === 'a';
+        out.push(
+          fmtCoord(rx), fmtCoord(ry), fmtCoord(-rot),
+          largeArc ? '1' : '0', sweep ? '0' : '1',
+          fmtCoord(rel ? -x : totalLength - x), fmtCoord(y)
+        );
+      } else {
+        cmd = '';
+      }
+    }
+    return out.join(' ');
+  }
+
+  /**
+   * Ensures any supported blueprintSpec (mm_top_down_v2 or legacy mm_top_down_v1)
+   * is normalized into the right-handed mm_top_down_v2 coordinate space
+   * (body left X=0, headstock right X=totalLength).
+   */
+  function normalizeSpecToV2(spec) {
+    if (!spec || typeof spec !== 'object') return spec;
+    const space = spec.coordinateSpace || spec.coordinateSystem || 'mm_top_down_v2';
+    if (space === 'mm_top_down_v2') return spec;
+    if (space !== 'mm_top_down_v1') return spec;
+    if (v2SpecCache && v2SpecCache.has(spec)) return v2SpecCache.get(spec);
+
+    const d = spec.dimensionsMm || {};
+    const L = num(d.totalLength, 984);
+    const bodyLength = num(d.bodyLength, Math.round(L * 0.46));
+    const scaleLength = num(d.scaleLength, 648);
+    const oldNutX = num(d.nutXMm, Math.max(120, Math.round(L - bodyLength - scaleLength * 0.72)));
+
+    const normalized = {
+      ...spec,
+      coordinateSpace: 'mm_top_down_v2',
+      _sourceCoordinateSpace: 'mm_top_down_v1',
+      dimensionsMm: {
+        ...d,
+        nutXMm: Math.round((L - oldNutX) * 100) / 100
+      },
+      bodyContourSvgPath: mirrorSvgPathX(spec.bodyContourSvgPath, L),
+      headstockContourSvgPath: mirrorSvgPathX(spec.headstockContourSvgPath, L),
+      pickguardSvgPath: spec.pickguardSvgPath ? mirrorSvgPathX(spec.pickguardSvgPath, L) : spec.pickguardSvgPath,
+      tuners: Array.isArray(spec.tuners)
+        ? spec.tuners.map((t) => (t && Number.isFinite(Number(t.xMm))
+          ? { ...t, xMm: Math.round((L - Number(t.xMm)) * 100) / 100 }
+          : t))
+        : spec.tuners,
+      pickups: Array.isArray(spec.pickups)
+        ? spec.pickups.map((p) => (p && typeof p === 'object'
+          ? {
+              ...p,
+              xMm: Number.isFinite(Number(p.xMm)) ? Math.round((L - Number(p.xMm)) * 100) / 100 : p.xMm,
+              tiltDeg: Number.isFinite(Number(p.tiltDeg)) ? -Number(p.tiltDeg) : p.tiltDeg
+            }
+          : p))
+        : spec.pickups,
+      controls: Array.isArray(spec.controls)
+        ? spec.controls.map((c) => (c && Number.isFinite(Number(c.xMm))
+          ? { ...c, xMm: Math.round((L - Number(c.xMm)) * 100) / 100 }
+          : c))
+        : spec.controls,
+      bridge: spec.bridge && typeof spec.bridge === 'object'
+        ? {
+            ...spec.bridge,
+            xMm: Number.isFinite(Number(spec.bridge.xMm))
+              ? Math.round((L - Number(spec.bridge.xMm)) * 100) / 100
+              : spec.bridge.xMm
+          }
+        : spec.bridge
+    };
+
+    if (v2SpecCache) v2SpecCache.set(spec, normalized);
+    return normalized;
+  }
+
   function hasValidSpec(guitar) {
     if (!guitar || typeof guitar !== 'object') return false;
     const spec = guitar.blueprintSpec;
     if (!spec || typeof spec !== 'object') return false;
-    const space = spec.coordinateSpace || spec.coordinateSystem || 'mm_top_down_v1';
-    if (space !== 'mm_top_down_v1') return false;
+    const space = spec.coordinateSpace || spec.coordinateSystem || 'mm_top_down_v2';
+    if (!VALID_COORD_SPACES.has(space)) return false;
     const dim = spec.dimensionsMm;
     if (!dim || typeof dim !== 'object') return false;
     return num(dim.totalLength, 0) > 100 &&
@@ -103,25 +274,27 @@
     return scaleLength - scaleLength / Math.pow(2, fretNumber / 12);
   }
 
-  function getDimensions(spec, guitar) {
+  function getDimensions(rawSpec, guitar) {
+    const spec = normalizeSpecToV2(rawSpec);
     const d = (spec && spec.dimensionsMm) || {};
     const totalLength = num(d.totalLength, 984);
     const bodyWidth = num(d.bodyWidth, 325);
     const bodyLength = num(d.bodyLength, Math.round(totalLength * 0.46));
     const bodyThickness = num(d.bodyThickness, 44.5);
     const scaleLength = num(d.scaleLength, 648);
-    const nutXMm = num(d.nutXMm, Math.max(120, Math.round(totalLength - bodyLength - scaleLength * 0.72)));
+    // mm_top_down_v2: body on left (X=0), headstock on right (X=totalLength)
+    const nutXMm = num(d.nutXMm, Math.max(scaleLength + 40, totalLength - 175));
     const nutWidth = num(d.nutWidth, 42.8);
     const neckWidth12f = num(d.neckWidth12f, nutWidth + 9.6);
     const frets = Math.max(12, Math.min(30, Math.round(num(d.frets, 22))));
-    const bridgeSaddleX = nutXMm + scaleLength;
+    const bridgeSaddleX = nutXMm - scaleLength;
     const acoustic = isAcousticSpec(spec, guitar);
     const rawJoint = num(d.neckJointFret, 0);
     const defaultJoint = acoustic ? 14 : (frets >= 24 || bodyThickness <= 38 ? 19 : 16);
     const neckJointFret = rawJoint >= 10 && rawJoint <= frets
       ? Math.round(rawJoint)
       : Math.min(frets, defaultJoint);
-    const neckJointXMm = nutXMm + fretDistanceMm(scaleLength, neckJointFret);
+    const neckJointXMm = nutXMm - fretDistanceMm(scaleLength, neckJointFret);
 
     return {
       totalLength,
@@ -370,7 +543,8 @@
     return { minX, maxX, minY, maxY };
   }
 
-  function inferHeadstockStyle(spec, guitar) {
+  function inferHeadstockStyle(rawSpec, guitar) {
+    const spec = normalizeSpecToV2(rawSpec);
     const raw = spec && typeof spec.headstockStyle === 'string' ? spec.headstockStyle.trim() : '';
     if (VALID_HEADSTOCK_STYLES.has(raw)) return raw;
 
@@ -390,7 +564,7 @@
 
     const headPts = sampleSvgPathPoints(spec && spec.headstockContourSvgPath, 8);
     if (headPts.length >= 6) {
-      const midX = dim.nutXMm * 0.45;
+      const midX = dim.nutXMm + (dim.totalLength - dim.nutXMm) * 0.45;
       const bounds = getContourYBoundsAtX(headPts, midX);
       if (bounds) {
         const topExt = dim.centerY - bounds.minY;
@@ -404,11 +578,12 @@
   }
 
   /**
-   * Resolves 6 tuners in mm_top_down_v1 coordinates.
+   * Resolves 6 tuners in mm_top_down_v2 coordinates (headstock on right, +X).
    * Uses explicit spec.tuners[] first; otherwise derives anatomically accurate
    * positions inside headstockContourSvgPath based on headstockStyle.
    */
-  function resolveTuners(spec, dim, guitar) {
+  function resolveTuners(rawSpec, dim, guitar) {
+    const spec = normalizeSpecToV2(rawSpec);
     const style = inferHeadstockStyle(spec, guitar);
     const headPts = sampleSvgPathPoints(spec && spec.headstockContourSvgPath, 12);
     const bbox = getPointsBBox(headPts);
@@ -444,12 +619,12 @@
         });
     }
 
-    const minX = bbox ? bbox.minX : 0;
+    const maxX = bbox ? bbox.maxX : dim.totalLength;
     const tuners = [];
 
     if (style === '3+3-angled') {
-      const xStart = dim.nutXMm - 44;
-      const xEnd = Math.max(minX + 26, dim.nutXMm - 126);
+      const xStart = dim.nutXMm + 44;
+      const xEnd = Math.min(maxX - 26, dim.nutXMm + 126);
       const xs = [xStart, (xStart + xEnd) / 2, xEnd];
       for (let i = 0; i < xs.length; i++) {
         const x = xs[i];
@@ -464,9 +639,9 @@
       return tuners;
     }
 
-    // 6-in-line (stepped or angled): 6 posts along a clean straight line near upper edge
-    const xStart = dim.nutXMm - 34;
-    const xEnd = Math.max(minX + 24, dim.nutXMm - 144);
+    // 6-in-line (stepped or angled): 6 posts along a clean straight line near upper edge (+X)
+    const xStart = dim.nutXMm + 34;
+    const xEnd = Math.min(maxX - 24, dim.nutXMm + 144);
     const bStart = getContourYBoundsAtX(headPts, xStart);
     const bEnd = getContourYBoundsAtX(headPts, xEnd);
     const yStart = (bStart ? bStart.minY : cy - 35) + 12.5;
@@ -487,7 +662,8 @@
 
   /**
    * Maps string indices 0 (Low E, top) .. 5 (High E, bottom) to their
-   * corresponding tuning post without string crossing.
+   * corresponding tuning post without string crossing in mm_top_down_v2
+   * (smallest xMm is closest to nut, largest xMm is furthest toward headstock tip).
    */
   function mapStringsToTuners(tuners, style) {
     if (!Array.isArray(tuners) || !tuners.length) return [];
@@ -495,21 +671,21 @@
     const bots = tuners.filter((t) => t.side === 'bottom').slice();
 
     if (tops.length === 3 && bots.length === 3) {
-      // 3+3: Low E (0) -> nearest top, D (2) -> furthest top;
-      //      G (3) -> furthest bottom, High E (5) -> nearest bottom.
-      tops.sort((a, b) => b.xMm - a.xMm);
-      bots.sort((a, b) => a.xMm - b.xMm);
+      // 3+3 (v2): Low E (0) -> nearest top (smallest xMm), D (2) -> furthest top (largest xMm);
+      //           G (3) -> furthest bottom (largest xMm), High E (5) -> nearest bottom (smallest xMm).
+      tops.sort((a, b) => a.xMm - b.xMm);
+      bots.sort((a, b) => b.xMm - a.xMm);
       return tops.concat(bots);
     }
 
     if (tuners.length === 6) {
       const sorted = tuners.slice();
       if (bots.length > tops.length) {
-        // Reverse 6-in-line
-        sorted.sort((a, b) => a.xMm - b.xMm);
-      } else {
-        // Standard 6-in-line: Low E (0) -> closest to nut (largest xMm)
+        // Reverse 6-in-line (bottom edge): Low E -> furthest, High E -> nearest
         sorted.sort((a, b) => b.xMm - a.xMm);
+      } else {
+        // Standard 6-in-line (top edge): Low E (0) -> closest to nut (smallest xMm)
+        sorted.sort((a, b) => a.xMm - b.xMm);
       }
       return sorted;
     }
@@ -519,7 +695,7 @@
       if (style === '3+3-angled' && a.side !== b.side) {
         return a.side === 'top' ? -1 : 1;
       }
-      return b.xMm - a.xMm;
+      return a.xMm - b.xMm;
     });
     const out = [];
     for (let s = 0; s < 6; s++) {
@@ -549,9 +725,10 @@
       if (alignMode === 'bridge') return dim.bridgeSaddleX;
       return dim.totalLength / 2;
     }
+    // Non-spec fallback aligned to mm_top_down_v2 (body left, headstock right)
     const len = num(guitar && guitar.lengthMm, 984);
-    if (alignMode === 'nut') return 175;
-    if (alignMode === 'bridge') return len - 145;
+    if (alignMode === 'nut') return len - 175;
+    if (alignMode === 'bridge') return 145;
     return len / 2;
   }
 
@@ -573,8 +750,8 @@
       lengthMm: len,
       widthMm: wid,
       scaleMm: scale,
-      nutXMm: 175,
-      bridgeXMm: len - 145
+      nutXMm: len - 175,
+      bridgeXMm: 145
     };
   }
 
@@ -695,10 +872,11 @@
 
     let details = '';
     if (type === 'tune-o-matic') {
+      // mm_top_down_v2: stopbar tailpiece is toward body tail (-X, left of saddle)
       const tomW = Math.min(14, w * 0.34);
       const tailW = Math.min(16, w * 0.38);
       const tomX = saddleX - tomW / 2;
-      const tailX = saddleX + Math.max(22, w * 0.62) - tailW / 2;
+      const tailX = saddleX - Math.max(22, w * 0.62) - tailW / 2;
       details = `
         <rect x="${tomX.toFixed(2)}" y="${top.toFixed(2)}" width="${tomW.toFixed(2)}" height="${h.toFixed(2)}" rx="2.5"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.35" />
@@ -710,24 +888,26 @@
         <circle cx="${(tailX + tailW / 2).toFixed(2)}" cy="${(top + h - 7).toFixed(2)}" r="3.4" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
       `;
     } else if (type === 'acoustic-saddle') {
+      // mm_top_down_v2: flat front edge toward neck (+X, right), belly + 6 bridge pins toward tail (-X, left)
       const wingH = h;
+      const right = left + w;
       const saddleBarX = saddleX;
       let pins = '';
       for (let i = 0; i < 6; i++) {
         const py = y - stringSpread / 2 + (stringSpread * i) / 5;
-        pins += `<circle cx="${(saddleBarX + Math.min(11, w * 0.3)).toFixed(2)}" cy="${py.toFixed(2)}" r="2.4" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+        pins += `<circle cx="${(saddleBarX - Math.min(11, w * 0.3)).toFixed(2)}" cy="${py.toFixed(2)}" r="2.4" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
       }
       details = `
-        <path d="M ${left.toFixed(2)} ${(y - wingH * 0.34).toFixed(2)}
-                 C ${(left + w * 0.14).toFixed(2)} ${(top + wingH * 0.04).toFixed(2)} ${(left + w * 0.24).toFixed(2)} ${top.toFixed(2)} ${(left + w * 0.34).toFixed(2)} ${top.toFixed(2)}
-                 L ${(left + w * 0.84).toFixed(2)} ${(top + wingH * 0.07).toFixed(2)}
-                 Q ${(left + w).toFixed(2)} ${(y - wingH * 0.38).toFixed(2)} ${(left + w).toFixed(2)} ${y.toFixed(2)}
-                 Q ${(left + w).toFixed(2)} ${(y + wingH * 0.38).toFixed(2)} ${(left + w * 0.84).toFixed(2)} ${(top + wingH * 0.93).toFixed(2)}
-                 L ${(left + w * 0.34).toFixed(2)} ${(top + wingH).toFixed(2)}
-                 C ${(left + w * 0.24).toFixed(2)} ${(top + wingH).toFixed(2)} ${(left + w * 0.14).toFixed(2)} ${(top + wingH * 0.96).toFixed(2)} ${left.toFixed(2)} ${(y + wingH * 0.34).toFixed(2)} Z"
+        <path d="M ${right.toFixed(2)} ${(y - wingH * 0.34).toFixed(2)}
+                 C ${(right - w * 0.14).toFixed(2)} ${(top + wingH * 0.04).toFixed(2)} ${(right - w * 0.24).toFixed(2)} ${top.toFixed(2)} ${(right - w * 0.34).toFixed(2)} ${top.toFixed(2)}
+                 L ${(right - w * 0.84).toFixed(2)} ${(top + wingH * 0.07).toFixed(2)}
+                 Q ${left.toFixed(2)} ${(y - wingH * 0.38).toFixed(2)} ${left.toFixed(2)} ${y.toFixed(2)}
+                 Q ${left.toFixed(2)} ${(y + wingH * 0.38).toFixed(2)} ${(right - w * 0.84).toFixed(2)} ${(top + wingH * 0.93).toFixed(2)}
+                 L ${(right - w * 0.34).toFixed(2)} ${(top + wingH).toFixed(2)}
+                 C ${(right - w * 0.24).toFixed(2)} ${(top + wingH).toFixed(2)} ${(right - w * 0.14).toFixed(2)} ${(top + wingH * 0.96).toFixed(2)} ${right.toFixed(2)} ${(y + wingH * 0.34).toFixed(2)} Z"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.4" />
-        <line x1="${(saddleBarX - 1.2).toFixed(2)}" y1="${(y - stringSpread * 0.56).toFixed(2)}"
-              x2="${(saddleBarX + 1.8).toFixed(2)}" y2="${(y + stringSpread * 0.56).toFixed(2)}"
+        <line x1="${(saddleBarX - 1.8).toFixed(2)}" y1="${(y - stringSpread * 0.56).toFixed(2)}"
+              x2="${(saddleBarX + 1.2).toFixed(2)}" y2="${(y + stringSpread * 0.56).toFixed(2)}"
           stroke="${palette.accentStroke}" stroke-width="2.4" stroke-linecap="round" />
         ${pins}
       `;
@@ -737,10 +917,10 @@
       const saddleBoxH = (stringSpread / 6) * 0.82;
       for (let i = 0; i < 6; i++) {
         const py = y - stringSpread / 2 + (stringSpread * i) / 5;
-        saddles += `<rect x="${(saddleX - saddleBoxW * 0.4).toFixed(2)}" y="${(py - saddleBoxH / 2).toFixed(2)}" width="${saddleBoxW.toFixed(2)}" height="${saddleBoxH.toFixed(2)}" rx="1.2" fill="none" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+        saddles += `<rect x="${(saddleX - saddleBoxW * 0.6).toFixed(2)}" y="${(py - saddleBoxH / 2).toFixed(2)}" width="${saddleBoxW.toFixed(2)}" height="${saddleBoxH.toFixed(2)}" rx="1.2" fill="none" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
       }
       const tremSocket = (type.includes('tremolo') || type.includes('vibrato'))
-        ? `<circle cx="${(left + w * 0.24).toFixed(2)}" cy="${(top + h - 8).toFixed(2)}" r="3.1" fill="none" stroke="${palette.accentStroke}" stroke-width="1.1" />`
+        ? `<circle cx="${(left + w * 0.72).toFixed(2)}" cy="${(top + h - 8).toFixed(2)}" r="3.1" fill="none" stroke="${palette.accentStroke}" stroke-width="1.1" />`
         : '';
       details = `
         <rect x="${left.toFixed(2)}" y="${top.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="3.5"
@@ -795,9 +975,10 @@
     }).join('') + '</g>';
   }
 
-  function buildGuitarGeometrySvg(spec, palette, opts) {
+  function buildGuitarGeometrySvg(rawSpec, palette, opts) {
     opts = opts || {};
     const guitar = opts.guitar || null;
+    const spec = normalizeSpecToV2(rawSpec);
     const dim = getDimensions(spec, guitar);
     const bodyPath = safeSvgPath(spec.bodyContourSvgPath);
     const headPath = safeSvgPath(spec.headstockContourSvgPath);
@@ -808,35 +989,35 @@
     const mappedTuners = mapStringsToTuners(tuners, headStyle);
     const cy = dim.centerY;
 
-    // Fret positions using 12th-root formula
+    // Fret positions using 12th-root formula extending from nutXMm toward body (-X)
     const fretXs = [dim.nutXMm];
     for (let n = 1; n <= dim.frets; n++) {
-      fretXs.push(dim.nutXMm + fretDistanceMm(dim.scaleLength, n));
+      fretXs.push(dim.nutXMm - fretDistanceMm(dim.scaleLength, n));
     }
     const lastFretDist = fretDistanceMm(dim.scaleLength, dim.frets);
-    const fretboardEndX = dim.nutXMm + lastFretDist + 6;
+    const fretboardEndX = dim.nutXMm - lastFretDist - 6;
     const wNut = dim.nutWidth;
     const wEnd = neckWidthAtDist(dim, lastFretDist + 6);
 
     const neckPoints = [
-      `${dim.nutXMm.toFixed(2)},${(cy - wNut / 2).toFixed(2)}`,
       `${fretboardEndX.toFixed(2)},${(cy - wEnd / 2).toFixed(2)}`,
-      `${fretboardEndX.toFixed(2)},${(cy + wEnd / 2).toFixed(2)}`,
-      `${dim.nutXMm.toFixed(2)},${(cy + wNut / 2).toFixed(2)}`
+      `${dim.nutXMm.toFixed(2)},${(cy - wNut / 2).toFixed(2)}`,
+      `${dim.nutXMm.toFixed(2)},${(cy + wNut / 2).toFixed(2)}`,
+      `${fretboardEndX.toFixed(2)},${(cy + wEnd / 2).toFixed(2)}`
     ].join(' ');
 
     // Fret lines
     let fretsSvg = '';
     for (let n = 1; n <= dim.frets; n++) {
       const dist = fretDistanceMm(dim.scaleLength, n);
-      const fx = dim.nutXMm + dist;
+      const fx = dim.nutXMm - dist;
       const halfW = neckWidthAtDist(dim, dist) / 2;
       const sw = n === 12 ? 1.25 : 0.8;
       fretsSvg += `<line x1="${fx.toFixed(2)}" y1="${(cy - halfW).toFixed(2)}" x2="${fx.toFixed(2)}" y2="${(cy + halfW).toFixed(2)}" stroke="${palette.fretStroke}" stroke-width="${sw}" />`;
     }
 
     // Neck-body joint subtle drafting tick (visual reference for neck pocket)
-    const jointHalfW = neckWidthAtDist(dim, dim.neckJointXMm - dim.nutXMm) / 2;
+    const jointHalfW = neckWidthAtDist(dim, Math.abs(dim.nutXMm - dim.neckJointXMm)) / 2;
     const jointMarkerSvg = `<line x1="${dim.neckJointXMm.toFixed(2)}" y1="${(cy - jointHalfW - 3).toFixed(2)}" x2="${dim.neckJointXMm.toFixed(2)}" y2="${(cy + jointHalfW + 3).toFixed(2)}" stroke="${palette.subtleStroke}" stroke-width="0.7" stroke-dasharray="2 2" />`;
 
     // Drafting inlays (trapezoids for electric 3+3, dots otherwise)
@@ -848,8 +1029,8 @@
       const prevX = fretXs[f - 1];
       const nextX = fretXs[f];
       const midX = (prevX + nextX) / 2;
-      const slotW = Math.max(4, (nextX - prevX) * 0.42);
-      const midW = neckWidthAtDist(dim, midX - dim.nutXMm);
+      const slotW = Math.max(4, Math.abs(prevX - nextX) * 0.42);
+      const midW = neckWidthAtDist(dim, Math.abs(dim.nutXMm - midX));
 
       if (useTrapezoidInlays) {
         const hHalf = Math.min(midW * 0.34, 16);
@@ -870,41 +1051,42 @@
       }
     }
 
-    // Subtle headstock hardware detail (truss-rod cover for 3+3, string tree for 6-in-line-stepped)
+    // Subtle headstock hardware detail (truss-rod cover for 3+3, string tree for 6-in-line-stepped) on +X headstock
     let headDetailSvg = '';
     if (headStyle === '3+3-angled') {
-      const trX = dim.nutXMm - 14;
-      headDetailSvg = `<path d="M ${(dim.nutXMm - 3).toFixed(2)} ${(cy - 7).toFixed(2)}
-                              Q ${(trX - 5).toFixed(2)} ${(cy - 8).toFixed(2)} ${(trX - 11).toFixed(2)} ${cy.toFixed(2)}
-                              Q ${(trX - 5).toFixed(2)} ${(cy + 8).toFixed(2)} ${(dim.nutXMm - 3).toFixed(2)} ${(cy + 7).toFixed(2)} Z"
+      const trX = dim.nutXMm + 14;
+      headDetailSvg = `<path d="M ${(dim.nutXMm + 3).toFixed(2)} ${(cy - 7).toFixed(2)}
+                              Q ${(trX + 5).toFixed(2)} ${(cy - 8).toFixed(2)} ${(trX + 11).toFixed(2)} ${cy.toFixed(2)}
+                              Q ${(trX + 5).toFixed(2)} ${(cy + 8).toFixed(2)} ${(dim.nutXMm + 3).toFixed(2)} ${(cy + 7).toFixed(2)} Z"
                          fill="${palette.partFill}" stroke="${palette.mutedStroke}" stroke-width="0.8" />`;
     } else if (headStyle === '6-in-line-stepped') {
-      headDetailSvg = `<circle cx="${(dim.nutXMm - 72).toFixed(2)}" cy="${(cy + 4.5).toFixed(2)}" r="2.3" fill="${palette.tunerFill}" stroke="${palette.tunerStroke}" stroke-width="0.8" />`;
+      headDetailSvg = `<circle cx="${(dim.nutXMm + 72).toFixed(2)}" cy="${(cy + 4.5).toFixed(2)}" r="2.3" fill="${palette.tunerFill}" stroke="${palette.tunerStroke}" stroke-width="0.8" />`;
     }
 
-    // 6 Strings: Bridge Saddle (+ Tailpiece for TOM) -> Nut -> Mapped Tuner Posts
+    // 6 Strings: Bridge Saddle (+ Tailpiece for TOM toward -X) -> Nut -> Mapped Tuner Posts (+X)
     const nutSpread = wNut * 0.80;
     const bridgeH = spec.bridge && num(spec.bridge.heightMm, 74) ? num(spec.bridge.heightMm, 74) : 74;
     const bridgeSpread = Math.min(bridgeH * 0.72, 54);
     const isTom = spec.bridge && String(spec.bridge.type || '').toLowerCase() === 'tune-o-matic';
-    const tomTailX = isTom ? dim.bridgeSaddleX + Math.max(22, num(spec.bridge.widthMm, 46) * 0.62) : dim.bridgeSaddleX;
+    const tomTailX = isTom ? dim.bridgeSaddleX - Math.max(22, num(spec.bridge.widthMm, 46) * 0.62) : dim.bridgeSaddleX;
 
     let stringsSvg = '';
     for (let s = 0; s < 6; s++) {
+      // s=0 is Low E (thickest, TOP, smallest Y); s=5 is High E (thinnest, BOTTOM, largest Y)
       const yNut = cy - nutSpread / 2 + (nutSpread * s) / 5;
       const yBridge = cy - bridgeSpread / 2 + (bridgeSpread * s) / 5;
       const sw = (0.45 + (5 - s) * 0.08).toFixed(2);
       const targetTuner = mappedTuners[s];
 
-      // Headstock extension (nut -> tuning post)
+      // Headstock extension (nut -> tuning post on +X)
       if (targetTuner) {
         stringsSvg += `<line x1="${dim.nutXMm.toFixed(2)}" y1="${yNut.toFixed(2)}" x2="${targetTuner.xMm.toFixed(2)}" y2="${targetTuner.yMm.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" />`;
       }
-      // Main speaking scale (nut -> bridge saddle)
-      stringsSvg += `<line x1="${dim.nutXMm.toFixed(2)}" y1="${yNut.toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" />`;
-      // Tune-o-matic tailpiece extension
+      // Main speaking scale (bridge saddle -> nut)
+      stringsSvg += `<line x1="${dim.bridgeSaddleX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${yNut.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" />`;
+      // Tune-o-matic tailpiece extension (-X toward body tail)
       if (isTom) {
-        stringsSvg += `<line x1="${dim.bridgeSaddleX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${tomTailX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" stroke-opacity="0.7" />`;
+        stringsSvg += `<line x1="${tomTailX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" stroke-opacity="0.7" />`;
       }
     }
 
@@ -963,9 +1145,11 @@
   function buildDimensionAnnotationsSvg(dim, palette) {
     const topTotalY = -44;
     const topScaleY = -20;
-    const rightWidthX = dim.totalLength + 28;
+    const leftWidthX = -26;
     const bottomBodyY = dim.bodyWidth + 24;
-    const bodyStartX = Math.max(0, dim.totalLength - dim.bodyLength);
+    // mm_top_down_v2: body sits on the left from X=0 to X=bodyLength
+    const bodyEndX = Math.min(dim.totalLength, dim.bodyLength);
+    const nutLabelX = Math.min(dim.totalLength - 46, Math.max(bodyEndX + 80, dim.nutXMm));
 
     return `
       <g class="tp-svg-dims" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
@@ -978,31 +1162,31 @@
         <rect x="${(dim.totalLength / 2 - 58).toFixed(2)}" y="${topTotalY - 11}" width="116" height="16" rx="4" fill="#0B1326" />
         <text x="${(dim.totalLength / 2).toFixed(2)}" y="${topTotalY + 1}" text-anchor="middle" fill="${palette.dimText}" font-size="11.5" font-weight="700">L ${fmtMm(dim.totalLength)} mm</text>
 
-        <!-- Scale Length (Nut -> Bridge Saddle) -->
-        <line x1="${dim.nutXMm.toFixed(2)}" y1="${(dim.centerY - dim.nutWidth / 2).toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${topScaleY - 4}" stroke="${palette.accentStroke}" stroke-width="0.75" stroke-dasharray="3 2" />
+        <!-- Scale Length (Bridge Saddle -> Nut) -->
         <line x1="${dim.bridgeSaddleX.toFixed(2)}" y1="${(dim.centerY - 40).toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${topScaleY - 4}" stroke="${palette.accentStroke}" stroke-width="0.75" stroke-dasharray="3 2" />
-        <line x1="${dim.nutXMm.toFixed(2)}" y1="${topScaleY}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${topScaleY}" stroke="${palette.accentStroke}" stroke-width="1.15" />
-        <circle cx="${dim.nutXMm.toFixed(2)}" cy="${topScaleY}" r="2.5" fill="${palette.accentStroke}" />
+        <line x1="${dim.nutXMm.toFixed(2)}" y1="${(dim.centerY - dim.nutWidth / 2).toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${topScaleY - 4}" stroke="${palette.accentStroke}" stroke-width="0.75" stroke-dasharray="3 2" />
+        <line x1="${dim.bridgeSaddleX.toFixed(2)}" y1="${topScaleY}" x2="${dim.nutXMm.toFixed(2)}" y2="${topScaleY}" stroke="${palette.accentStroke}" stroke-width="1.15" />
         <circle cx="${dim.bridgeSaddleX.toFixed(2)}" cy="${topScaleY}" r="2.5" fill="${palette.accentStroke}" />
-        <rect x="${((dim.nutXMm + dim.bridgeSaddleX) / 2 - 64).toFixed(2)}" y="${topScaleY - 10}" width="128" height="15" rx="4" fill="#0B1326" />
-        <text x="${((dim.nutXMm + dim.bridgeSaddleX) / 2).toFixed(2)}" y="${topScaleY + 1}" text-anchor="middle" fill="${palette.accentStroke}" font-size="11" font-weight="700">SCALE ${fmtMm(dim.scaleLength)} mm</text>
+        <circle cx="${dim.nutXMm.toFixed(2)}" cy="${topScaleY}" r="2.5" fill="${palette.accentStroke}" />
+        <rect x="${((dim.bridgeSaddleX + dim.nutXMm) / 2 - 64).toFixed(2)}" y="${topScaleY - 10}" width="128" height="15" rx="4" fill="#0B1326" />
+        <text x="${((dim.bridgeSaddleX + dim.nutXMm) / 2).toFixed(2)}" y="${topScaleY + 1}" text-anchor="middle" fill="${palette.accentStroke}" font-size="11" font-weight="700">SCALE ${fmtMm(dim.scaleLength)} mm</text>
 
-        <!-- Body Width -->
-        <line x1="${dim.totalLength.toFixed(2)}" y1="0" x2="${rightWidthX + 6}" y2="0" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
-        <line x1="${dim.totalLength.toFixed(2)}" y1="${dim.bodyWidth.toFixed(2)}" x2="${rightWidthX + 6}" y2="${dim.bodyWidth.toFixed(2)}" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
-        <line x1="${rightWidthX}" y1="0" x2="${rightWidthX}" y2="${dim.bodyWidth.toFixed(2)}" stroke="${palette.dimLine}" stroke-width="1.1" />
-        <line x1="${rightWidthX - 4}" y1="0" x2="${rightWidthX + 4}" y2="0" stroke="${palette.dimLine}" stroke-width="1.2" />
-        <line x1="${rightWidthX - 4}" y1="${dim.bodyWidth.toFixed(2)}" x2="${rightWidthX + 4}" y2="${dim.bodyWidth.toFixed(2)}" stroke="${palette.dimLine}" stroke-width="1.2" />
-        <text x="${(rightWidthX + 14).toFixed(2)}" y="${(dim.bodyWidth / 2).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="11.5" font-weight="700" transform="rotate(90 ${(rightWidthX + 14).toFixed(2)} ${(dim.bodyWidth / 2).toFixed(2)})">W ${fmtMm(dim.bodyWidth)} mm</text>
+        <!-- Body Width (left side beside body tail) -->
+        <line x1="0" y1="0" x2="${leftWidthX - 6}" y2="0" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
+        <line x1="0" y1="${dim.bodyWidth.toFixed(2)}" x2="${leftWidthX - 6}" y2="${dim.bodyWidth.toFixed(2)}" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
+        <line x1="${leftWidthX}" y1="0" x2="${leftWidthX}" y2="${dim.bodyWidth.toFixed(2)}" stroke="${palette.dimLine}" stroke-width="1.1" />
+        <line x1="${leftWidthX - 4}" y1="0" x2="${leftWidthX + 4}" y2="0" stroke="${palette.dimLine}" stroke-width="1.2" />
+        <line x1="${leftWidthX - 4}" y1="${dim.bodyWidth.toFixed(2)}" x2="${leftWidthX + 4}" y2="${dim.bodyWidth.toFixed(2)}" stroke="${palette.dimLine}" stroke-width="1.2" />
+        <text x="${(leftWidthX - 14).toFixed(2)}" y="${(dim.bodyWidth / 2).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="11.5" font-weight="700" transform="rotate(-90 ${(leftWidthX - 14).toFixed(2)} ${(dim.bodyWidth / 2).toFixed(2)})">W ${fmtMm(dim.bodyWidth)} mm</text>
 
-        <!-- Body Length + Nut Width -->
-        <line x1="${bodyStartX.toFixed(2)}" y1="${dim.bodyWidth.toFixed(2)}" x2="${bodyStartX.toFixed(2)}" y2="${bottomBodyY + 4}" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
-        <line x1="${dim.totalLength.toFixed(2)}" y1="${dim.bodyWidth.toFixed(2)}" x2="${dim.totalLength.toFixed(2)}" y2="${bottomBodyY + 4}" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
-        <line x1="${bodyStartX.toFixed(2)}" y1="${bottomBodyY}" x2="${dim.totalLength.toFixed(2)}" y2="${bottomBodyY}" stroke="${palette.dimLine}" stroke-width="1.0" />
-        <rect x="${((bodyStartX + dim.totalLength) / 2 - 58).toFixed(2)}" y="${bottomBodyY - 9}" width="116" height="15" rx="4" fill="#0B1326" />
-        <text x="${((bodyStartX + dim.totalLength) / 2).toFixed(2)}" y="${bottomBodyY + 2}" text-anchor="middle" fill="${palette.dimText}" font-size="10.5" font-weight="600">BODY ${fmtMm(dim.bodyLength)} mm</text>
+        <!-- Body Length (left 0..bodyLength) + Nut Width (right) -->
+        <line x1="0" y1="${dim.bodyWidth.toFixed(2)}" x2="0" y2="${bottomBodyY + 4}" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
+        <line x1="${bodyEndX.toFixed(2)}" y1="${dim.bodyWidth.toFixed(2)}" x2="${bodyEndX.toFixed(2)}" y2="${bottomBodyY + 4}" stroke="${palette.dimLine}" stroke-width="0.75" stroke-dasharray="2 2" />
+        <line x1="0" y1="${bottomBodyY}" x2="${bodyEndX.toFixed(2)}" y2="${bottomBodyY}" stroke="${palette.dimLine}" stroke-width="1.0" />
+        <rect x="${(bodyEndX / 2 - 58).toFixed(2)}" y="${bottomBodyY - 9}" width="116" height="15" rx="4" fill="#0B1326" />
+        <text x="${(bodyEndX / 2).toFixed(2)}" y="${bottomBodyY + 2}" text-anchor="middle" fill="${palette.dimText}" font-size="10.5" font-weight="600">BODY ${fmtMm(dim.bodyLength)} mm</text>
 
-        <text x="${dim.nutXMm.toFixed(2)}" y="${(bottomBodyY + 2).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="10.5" font-weight="600">NUT ${fmtMm(dim.nutWidth)}mm · ${dim.frets}F</text>
+        <text x="${nutLabelX.toFixed(2)}" y="${(bottomBodyY + 2).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="10.5" font-weight="600">NUT ${fmtMm(dim.nutWidth)}mm · ${dim.frets}F</text>
       </g>`;
   }
 
@@ -1121,8 +1305,8 @@
     const acc = getAccuracyInfo(spec);
     const palette = PALETTES.detail;
 
-    const padLeft = 28;
-    const padRight = 64;
+    const padLeft = 60;
+    const padRight = 32;
     const padTop = 66;
     const padBottom = 46;
     const vbX = -padLeft;
@@ -1149,7 +1333,7 @@
         <div class="tp-bp2d-header">
           <div class="tp-bp2d-badges">
             <span class="tp-pill tp-bp-acc-badge ${acc.badgeClass}">${escapeHtml(acc.label)}${escapeHtml(confText)}</span>
-            <span class="tp-bp2d-coord-tag tp-tabular">mm_top_down_v1</span>
+            <span class="tp-bp2d-coord-tag tp-tabular">mm_top_down_v2</span>
           </div>
           <div class="tp-bp2d-specs tp-tabular">
             <span>전장 ${fmtMm(dim.totalLength)}mm</span>
@@ -1198,6 +1382,8 @@
 
   window.TPBlueprint2D = {
     hasValidSpec,
+    normalizeSpecToV2,
+    mirrorSvgPathX,
     getDimensions,
     getAccuracyInfo,
     getAnchorXMm,

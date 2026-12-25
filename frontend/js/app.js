@@ -1892,8 +1892,8 @@
 
     const w = wrap.clientWidth || 720;
     const h = wrap.clientHeight || 440;
-    const dimA = BP2D ? BP2D.getCanvasDimsMm(gA) : { lengthMm: gA.lengthMm, widthMm: gA.widthMm, scaleMm: gA.scaleMm, nutXMm: 175, bridgeXMm: gA.lengthMm - 145 };
-    const dimB = BP2D ? BP2D.getCanvasDimsMm(gB) : { lengthMm: gB.lengthMm, widthMm: gB.widthMm, scaleMm: gB.scaleMm, nutXMm: 175, bridgeXMm: gB.lengthMm - 145 };
+    const dimA = BP2D ? BP2D.getCanvasDimsMm(gA) : { lengthMm: gA.lengthMm, widthMm: gA.widthMm, scaleMm: gA.scaleMm, nutXMm: gA.lengthMm - 175, bridgeXMm: 145 };
+    const dimB = BP2D ? BP2D.getCanvasDimsMm(gB) : { lengthMm: gB.lengthMm, widthMm: gB.widthMm, scaleMm: gB.scaleMm, nutXMm: gB.lengthMm - 175, bridgeXMm: 145 };
 
     const customA = state.customBlueprints && state.customBlueprints[gA.id];
     const customB = state.customBlueprints && state.customBlueprints[gB.id];

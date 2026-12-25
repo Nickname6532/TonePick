@@ -725,6 +725,7 @@ window.TP_I18N_DICT = [
   '3D 카메라 시점 제어 || 3D camera view controls || 3Dカメラ視点操作 || 3D 视角控制',
   '등각 || Isometric || 等角 || 等轴',
   '정면 || Front || 正面 || 正面',
+  '세로 || Vertical || 縦表示 || 竖屏',
   '측면 || Side || 側面 || 侧面',
   '뷰 리셋 || Reset view || 視点リセット || 重置视角',
   '3D 모델 불러오는 중... || Loading 3D model... || 3Dモデルを読み込み中... || 正在加载 3D 模型...',
