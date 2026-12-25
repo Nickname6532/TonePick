@@ -2,7 +2,7 @@
 /**
  * Cloudflare Pages 정적 배포용 JSON 번들 생성기.
  * backend/src/tonepick/Store.java 와 동일한 중복 제거(dedupe), 리뷰 병합(mergeReviews),
- * 제조사 커버리지 통계(stats) 집계 로직으로 아래 3개 파일을 생성한다:
+ * 정밀 도면 병합(mergeBlueprints), 제조사 커버리지 통계(stats) 집계 로직으로 아래 3개 파일을 생성한다:
  *   - <outDir>/guitars.json
  *   - <outDir>/manufacturers.json
  *   - <outDir>/used-market.json
@@ -275,6 +275,81 @@ function mergeReviews(guitars) {
   });
 }
 
+function loadBlueprintEntries() {
+  const entries = [];
+  const files = fs
+    .readdirSync(DATA_DIR)
+    .filter((f) => {
+      const full = path.join(DATA_DIR, f);
+      return fs.statSync(full).isFile() && /^blueprints.*\.json$/.test(f);
+    })
+    .sort(cmpCodeUnit);
+
+  for (const f of files) {
+    const content = fs.readFileSync(path.join(DATA_DIR, f), "utf8");
+    if (!content.trim()) continue;
+    let arr;
+    try {
+      arr = JSON.parse(content);
+      if (!Array.isArray(arr)) throw new Error("expected array");
+    } catch (e) {
+      console.error(`skip malformed blueprint file ${f}: ${e.message}`);
+      continue;
+    }
+    arr.forEach((item, idx) => {
+      if (!isPlainObject(item)) {
+        console.error(`skip invalid blueprint entry #${idx} in ${f}: not an object`);
+        return;
+      }
+      const gid = str(item.guitarId).trim();
+      const bn = norm(item.brand);
+      const mn = norm(item.model);
+      if (!gid && (!bn || !mn)) {
+        console.error(`skip invalid blueprint entry #${idx} in ${f}: missing guitarId and brand/model`);
+        return;
+      }
+      if (!isPlainObject(item.blueprintSpec)) {
+        console.error(`skip invalid blueprint entry #${idx} in ${f}: missing blueprintSpec object`);
+        return;
+      }
+      entries.push(item);
+    });
+  }
+  return entries;
+}
+
+function mergeBlueprints(guitars) {
+  const blueprintEntries = loadBlueprintEntries();
+  if (!blueprintEntries.length) return guitars;
+
+  const byId = new Map();
+  const byBrandModel = new Map();
+
+  for (const entry of blueprintEntries) {
+    const gid = str(entry.guitarId).trim();
+    if (gid) byId.set(gid, entry);
+    const bn = norm(entry.brand);
+    const mn = norm(entry.model);
+    if (bn && mn) byBrandModel.set(`${bn}|${mn}`, entry);
+  }
+
+  return guitars.map((o) => {
+    if (!isPlainObject(o)) return o;
+    const g = deepCopy(o);
+    const gid = str(g.id).trim();
+    let matched = gid ? byId.get(gid) : null;
+    if (!matched) {
+      const bn = norm(g.brand);
+      const mn = norm(g.model);
+      if (bn && mn) matched = byBrandModel.get(`${bn}|${mn}`);
+    }
+    if (matched && isPlainObject(matched.blueprintSpec)) {
+      g.blueprintSpec = deepCopy(matched.blueprintSpec);
+    }
+    return g;
+  });
+}
+
 function isOfficial(g) {
   const st = str(g.dataStatus).trim();
   return st === "" || st === "official";
@@ -332,7 +407,7 @@ function loadGuitars() {
   }
   all.push(...readJsonl("guitars.user.jsonl"));
 
-  return mergeReviews(dedupe(all));
+  return mergeBlueprints(mergeReviews(dedupe(all)));
 }
 
 function loadManufacturersRaw() {
@@ -430,13 +505,20 @@ function main() {
   const mfrWithModels = manufacturers.filter((m) => m?.stats?.modelCount > 0).length;
   const guitarsPriced = guitars.filter(hasPrice).length;
   const guitarsReviewed = guitars.filter(hasReview).length;
+  const guitarsWithBlueprintSpec = guitars.filter((g) => isPlainObject(g?.blueprintSpec)).length;
 
   console.log(
     JSON.stringify(
       {
         outDir,
         files: {
-          guitars: { path: guitarsOut, count: guitars.length, priced: guitarsPriced, reviewed: guitarsReviewed },
+          guitars: {
+            path: guitarsOut,
+            count: guitars.length,
+            priced: guitarsPriced,
+            reviewed: guitarsReviewed,
+            withBlueprintSpec: guitarsWithBlueprintSpec,
+          },
           manufacturers: { path: manufacturersOut, count: manufacturers.length, withModels: mfrWithModels },
           usedMarket: {
             path: usedMarketOut,

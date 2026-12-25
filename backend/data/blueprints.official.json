@@ -1,0 +1,979 @@
+[
+  {
+    "guitarId": "fender-ampro2-strat",
+    "brand": "Fender",
+    "model": "American Professional II Stratocaster",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 984,
+        "bodyLength": 460,
+        "bodyWidth": 325,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 190,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 17
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 596 135 C 593 106 588 76 566 68 C 548 62 524 66 524 51 C 524 31 552 21 584 21.5 C 626 22 666 46 710 49 C 754 51 800 11 862 2 C 918 0 968 38 981 118 C 984 144 984 184 981 210 C 968 288 920 325 866 325 C 806 325 764 278 724 277.5 C 686 277 664 301.5 628 301.5 C 602 301.5 586 292 586 277 C 586 263 606 262 624 252 C 644 240 648 214 640 194 C 636 189 622 190 596 190 Z",
+      "headstockContourSvgPath": "M 190 141.1 C 178 141.1 172 128 160 127 L 30 166 C 12 171 0 181 0 194 C 0 209 14 219 30 219 C 45 219 52 200 66 198 C 88 196 116 210 138 210 C 150 210 156 192 172 185 C 180 183.9 185 183.9 190 183.9 Z",
+      "pickguardSvgPath": "M 656 135 L 656 190 C 656 218 650 246 626 262 C 610 272 598 272 598 280 C 598 288 618 292 640 288 C 672 282 694 268 728 268 C 766 268 806 296 846 310 C 864 316 874 312 872 300 C 868 280 850 254 836 228 C 828 212 822 204 820 196 L 820 124 C 822 104 810 92 790 92 C 758 92 726 116 692 118 C 668 119 644 110 626 110 C 618 110 618 118 626 128 C 634 136 644 135 656 135 Z",
+      "tuners": [
+        {
+          "xMm": 152,
+          "yMm": 143,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 128,
+          "yMm": 150,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 103,
+          "yMm": 157,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 79,
+          "yMm": 164,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 54,
+          "yMm": 171,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 30,
+          "yMm": 178,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 678,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "middle",
+          "type": "single",
+          "xMm": 737,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "single",
+          "xMm": 794,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 84,
+          "tiltDeg": -10
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 802,
+          "yMm": 217,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 822,
+          "yMm": 258,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 852,
+          "yMm": 291,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 778,
+          "yMm": 261,
+          "diameterMm": 14
+        },
+        {
+          "type": "jack",
+          "xMm": 896,
+          "yMm": 262,
+          "diameterMm": 18
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 838,
+        "yMm": 162.5,
+        "widthMm": 42,
+        "heightMm": 83
+      },
+      "sourceUrls": [
+        "https://uk.fender.com/products/american-professional-ii-stratocaster",
+        "https://www.fmicassets.com/Damroot/eCommPNG/10001/0113902700_fen_ins_frt_1_rr.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "fender-ampro2-tele",
+    "brand": "Fender",
+    "model": "American Professional II Telecaster",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 980,
+        "bodyLength": 406,
+        "bodyWidth": 325,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 186,
+        "nutWidth": 42.8,
+        "neckWidth12f": 52.4,
+        "frets": 22,
+        "neckJointFret": 16
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 588 135 C 580 114 574 96 574 72 C 574 36 594 23 626 23 C 662 23 688 48 720 48.5 C 758 48.5 804 10 866 1.5 C 922 0 968 24 977 88 C 980 128 980 198 977 238 C 968 300 924 325 870 325 C 810 325 764 278 722 277.5 C 686 277.5 660 302.5 624 302.5 C 596 302.5 578 292 578 274 C 578 256 604 256 626 242 C 644 230 648 210 638 194 C 632 189 612 190 588 190 Z",
+      "headstockContourSvgPath": "M 186 141.1 C 175 141.1 168 128 156 127 L 26 164 C 10 169 0 177 0 187 C 0 200 12 208 26 208 C 40 208 46 196 58 196 C 74 196 86 204.5 100 204.5 C 120 204.5 138 188 164 185 C 174 183.9 180 183.9 186 183.9 Z",
+      "pickguardSvgPath": "M 652 135 L 652 190 C 656 212 652 238 626 254 C 604 266 590 266 590 276 C 590 289 612 294 636 292 C 668 288 688 268 720 268 C 738 268 756 274 768 280 L 768 242 L 768 206 L 768 85 C 744 76 708 78 674 90 C 644 100 618 116 610 135 Z",
+      "tuners": [
+        {
+          "xMm": 149,
+          "yMm": 142,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 125,
+          "yMm": 149,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 100,
+          "yMm": 156,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 76,
+          "yMm": 163,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 51,
+          "yMm": 170,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 27,
+          "yMm": 177,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 672,
+          "yMm": 162.5,
+          "widthMm": 16,
+          "heightMm": 66,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "single",
+          "xMm": 786,
+          "yMm": 162.5,
+          "widthMm": 18,
+          "heightMm": 72,
+          "tiltDeg": -12
+        }
+      ],
+      "controls": [
+        {
+          "type": "switch",
+          "xMm": 792,
+          "yMm": 261,
+          "diameterMm": 14
+        },
+        {
+          "type": "volume",
+          "xMm": 834,
+          "yMm": 261,
+          "diameterMm": 19
+        },
+        {
+          "type": "tone",
+          "xMm": 896,
+          "yMm": 262,
+          "diameterMm": 19
+        },
+        {
+          "type": "jack",
+          "xMm": 938,
+          "yMm": 292,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "tele-ashtray",
+        "xMm": 834,
+        "yMm": 162.5,
+        "widthMm": 52,
+        "heightMm": 76
+      },
+      "sourceUrls": [
+        "https://uk.fender.com/products/american-professional-ii-telecaster",
+        "https://www.fmicassets.com/Damroot/eCommPNG/10001/0113942750_fen_ins_frt_1_rr.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "gibson-lp-std-60s",
+    "brand": "Gibson",
+    "model": "Les Paul Standard '60s",
+    "blueprintSpec": {
+      "accuracySource": "template_fallback",
+      "confidence": 0.84,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 1005,
+        "bodyLength": 446,
+        "bodyWidth": 330,
+        "bodyThickness": 50.8,
+        "scaleLength": 628,
+        "nutXMm": 180,
+        "nutWidth": 43.05,
+        "neckWidth12f": 52.5,
+        "frets": 22,
+        "neckJointFret": 16
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 559 137.5 C 561 96 590 50 642 50 C 684 50 698 73 724 73 C 766 73 802 0 868 0 C 944 0 1005 68 1005 165 C 1005 262 944 330 868 330 C 802 330 766 257 724 257 C 694 257 672 280 636 276 C 608 273 590 264 590 250 C 590 240 606 239 616 226 C 624 214 614 193 580 192.5 L 559 192.5 Z",
+      "headstockContourSvgPath": "M 180 143.5 C 168 143.5 162 135 148 133 L 12 123 C 4 123 0 132 0 144 C 0 156 5 161 9 165 C 5 169 0 174 0 186 C 0 198 4 207 12 207 L 148 197 C 162 195 168 186.5 180 186.5 Z",
+      "pickguardSvgPath": "M 636 202 L 786 202 C 790 226 786 256 774 264 C 758 272 738 250 704 252 C 668 254 636 244 632 224 C 630 212 633 206 636 202 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 135,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 138,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 141,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 195,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 192,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 189,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 664,
+          "yMm": 165,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 762,
+          "yMm": 165,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "switch",
+          "xMm": 640,
+          "yMm": 84,
+          "diameterMm": 16
+        },
+        {
+          "type": "volume",
+          "xMm": 822,
+          "yMm": 238,
+          "diameterMm": 24
+        },
+        {
+          "type": "volume",
+          "xMm": 864,
+          "yMm": 220,
+          "diameterMm": 24
+        },
+        {
+          "type": "tone",
+          "xMm": 856,
+          "yMm": 282,
+          "diameterMm": 24
+        },
+        {
+          "type": "tone",
+          "xMm": 898,
+          "yMm": 264,
+          "diameterMm": 24
+        },
+        {
+          "type": "jack",
+          "xMm": 946,
+          "yMm": 286,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "tune-o-matic",
+        "xMm": 808,
+        "yMm": 165,
+        "widthMm": 46,
+        "heightMm": 84
+      },
+      "sourceUrls": [
+        "https://www.gibson.com/collections/gibson-les-paul-electric-guitars"
+      ]
+    }
+  },
+  {
+    "guitarId": "gibson-sg-std",
+    "brand": "Gibson",
+    "model": "SG Standard",
+    "blueprintSpec": {
+      "accuracySource": "template_fallback",
+      "confidence": 0.84,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 1010,
+        "bodyLength": 414,
+        "bodyWidth": 332,
+        "bodyThickness": 34.9,
+        "scaleLength": 628,
+        "nutXMm": 180,
+        "nutWidth": 43.05,
+        "neckWidth12f": 52.5,
+        "frets": 22,
+        "neckJointFret": 20
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 612 138 C 640 138 656 114 642 90 C 630 72 596 74 596 62 C 596 48 638 36 686 42 C 714 45 724 60 744 60 C 782 60 814 0 882 0 C 954 0 1010 68 1010 166 C 1010 264 954 332 882 332 C 814 332 782 272 744 272 C 724 272 714 287 688 290 C 646 293 606 278 606 266 C 606 254 634 252 646 236 C 660 216 644 194 612 194 Z",
+      "headstockContourSvgPath": "M 180 144.5 C 168 144.5 162 136 148 134 L 12 124 C 4 124 0 133 0 145 C 0 157 5 162 9 166 C 5 170 0 175 0 187 C 0 199 4 208 12 208 L 148 198 C 162 196 168 187.5 180 187.5 Z",
+      "pickguardSvgPath": "M 636 138 C 650 124 656 102 646 82 C 662 80 686 92 712 96 C 742 100 768 98 788 112 L 788 228 C 786 248 776 266 756 268 C 730 270 710 254 684 254 C 664 254 652 248 652 238 C 660 222 652 206 636 194 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 136,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 139,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 142,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 196,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 193,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 190,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 668,
+          "yMm": 166,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 762,
+          "yMm": 166,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 826,
+          "yMm": 236,
+          "diameterMm": 22
+        },
+        {
+          "type": "volume",
+          "xMm": 868,
+          "yMm": 224,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 844,
+          "yMm": 276,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 886,
+          "yMm": 264,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 914,
+          "yMm": 232,
+          "diameterMm": 15
+        },
+        {
+          "type": "jack",
+          "xMm": 936,
+          "yMm": 268,
+          "diameterMm": 15
+        }
+      ],
+      "bridge": {
+        "type": "tune-o-matic",
+        "xMm": 808,
+        "yMm": 166,
+        "widthMm": 46,
+        "heightMm": 84
+      },
+      "sourceUrls": [
+        "https://www.gibson.com/collections/gibson-sg-electric-guitars"
+      ]
+    }
+  },
+  {
+    "guitarId": "ibanez-az2402",
+    "brand": "Ibanez",
+    "model": "AZ2402 Prestige",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 978,
+        "bodyLength": 452,
+        "bodyWidth": 312,
+        "bodyThickness": 44,
+        "scaleLength": 648,
+        "nutXMm": 192,
+        "nutWidth": 42,
+        "neckWidth12f": 52,
+        "frets": 24,
+        "neckJointFret": 18
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 614 128 C 612 96 598 72 572 64 C 550 58 526 62 526 48 C 526 32 554 23 586 23.5 C 628 24 672 49 714 51 C 760 52 806 8 866 1.5 C 922 0 968 38 977 124 C 978 144 978 168 977 188 C 968 274 922 312 872 312 C 816 312 770 267 736 267.5 C 700 268 674 294 640 294 C 620 294 608 286 608 275 C 608 264 632 260 652 246 C 674 232 680 206 672 190 C 666 184 646 184 614 184 Z",
+      "headstockContourSvgPath": "M 192 135 C 178 135 170 120 158 117 L 18 160 C 6 165 0 176 0 188 C 0 196 10 198 28 197 L 124 195 C 140 195 144 200 150 200 C 158 200 166 182 178 178 C 184 177 188 177 192 177 Z",
+      "tuners": [
+        {
+          "xMm": 150,
+          "yMm": 134,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 126,
+          "yMm": 141,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 103,
+          "yMm": 148,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 79,
+          "yMm": 156,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 55,
+          "yMm": 163,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 31,
+          "yMm": 170,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "humbucker",
+          "xMm": 706,
+          "yMm": 156,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "humbucker",
+          "xMm": 790,
+          "yMm": 156,
+          "widthMm": 38,
+          "heightMm": 70,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 806,
+          "yMm": 226,
+          "diameterMm": 22
+        },
+        {
+          "type": "tone",
+          "xMm": 858,
+          "yMm": 281,
+          "diameterMm": 22
+        },
+        {
+          "type": "switch",
+          "xMm": 790,
+          "yMm": 265,
+          "diameterMm": 14
+        },
+        {
+          "type": "switch",
+          "xMm": 830,
+          "yMm": 254,
+          "diameterMm": 10
+        },
+        {
+          "type": "jack",
+          "xMm": 900,
+          "yMm": 294,
+          "diameterMm": 14
+        }
+      ],
+      "bridge": {
+        "type": "2-point-tremolo",
+        "xMm": 840,
+        "yMm": 156,
+        "widthMm": 42,
+        "heightMm": 82
+      },
+      "sourceUrls": [
+        "https://www.ibanez.com/jp/products/detail/az2402_5x_01.html",
+        "https://www.ibanez.com/common/product_artist_file/file/p_region_AZ2402_PPK_5X_01.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "fender-player2-jazzmaster",
+    "brand": "Fender",
+    "model": "Player II Jazzmaster",
+    "blueprintSpec": {
+      "accuracySource": "image_estimated",
+      "confidence": 0.94,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 1025,
+        "bodyLength": 482,
+        "bodyWidth": 345,
+        "bodyThickness": 44.5,
+        "scaleLength": 648,
+        "nutXMm": 191,
+        "nutWidth": 42,
+        "neckWidth12f": 52,
+        "frets": 22,
+        "neckJointFret": 16
+      },
+      "headstockStyle": "6-in-line-stepped",
+      "bodyContourSvgPath": "M 594 145 C 594 114 584 96 566 82 C 550 70 543 66 543 54 C 543 40 564 36 588 36 C 628 36 668 58 708 59 C 754 60 806 6 876 0 C 948 0 1004 52 1019 154 C 1025 196 1025 248 1012 292 C 996 332 968 345 942 344.5 C 896 344 850 288 802 288 C 766 288 738 312 698 312 C 662 312 642 300 642 276 C 642 252 652 232 644 210 C 638 199 620 199 594 199 Z",
+      "headstockContourSvgPath": "M 191 151.5 C 178 151.5 172 139 160 139 L 30 178 C 12 183 0 194 0 208 C 0 224 14 234 30 234 C 46 234 52 213 66 213 C 88 213 118 227 142 227 C 154 227 160 202 174 194 C 182 193.5 186 193.5 191 193.5 Z",
+      "pickguardSvgPath": "M 656 145 L 656 199 C 662 220 658 248 654 274 C 650 294 666 303 696 303 C 734 303 760 278 800 278 C 844 278 880 314 912 328 C 924 332 930 322 922 306 C 908 278 880 250 854 228 C 844 218 832 212 826 206 L 826 126 C 816 114 786 114 748 100 C 696 82 646 72 606 72 C 594 72 590 80 598 92 C 610 110 618 128 618 145 Z",
+      "tuners": [
+        {
+          "xMm": 154,
+          "yMm": 155,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 130,
+          "yMm": 162,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 105,
+          "yMm": 169,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 81,
+          "yMm": 176,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 56,
+          "yMm": 183,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 32,
+          "yMm": 190,
+          "side": "top",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "neck",
+          "type": "single",
+          "xMm": 688,
+          "yMm": 172.5,
+          "widthMm": 42,
+          "heightMm": 92,
+          "tiltDeg": 0
+        },
+        {
+          "slot": "bridge",
+          "type": "single",
+          "xMm": 788,
+          "yMm": 172.5,
+          "widthMm": 42,
+          "heightMm": 92,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "switch",
+          "xMm": 694,
+          "yMm": 276,
+          "diameterMm": 16
+        },
+        {
+          "type": "volume",
+          "xMm": 802,
+          "yMm": 254,
+          "diameterMm": 20
+        },
+        {
+          "type": "tone",
+          "xMm": 853,
+          "yMm": 268,
+          "diameterMm": 20
+        },
+        {
+          "type": "jack",
+          "xMm": 904,
+          "yMm": 302,
+          "diameterMm": 15
+        }
+      ],
+      "bridge": {
+        "type": "jazzmaster-tremolo",
+        "xMm": 839,
+        "yMm": 172.5,
+        "widthMm": 36,
+        "heightMm": 84
+      },
+      "sourceUrls": [
+        "https://www.fender.com/products/player-ii-jazzmaster",
+        "https://www.fmicassets.com/Damroot/eCommPNG/10121/0140590530_fen_ins_frt_1_rr.png"
+      ]
+    }
+  },
+  {
+    "guitarId": "gibson-gibson-custom-shop-j-45-50s-original-with-hifi-dna",
+    "brand": "Gibson",
+    "model": "Custom Shop J-45 50s Original with HiFi DNA",
+    "blueprintSpec": {
+      "accuracySource": "template_fallback",
+      "confidence": 0.78,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 1034,
+        "bodyLength": 508,
+        "bodyWidth": 406,
+        "bodyThickness": 118,
+        "scaleLength": 629,
+        "nutXMm": 178,
+        "nutWidth": 43.8,
+        "neckWidth12f": 54,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 526 174 C 530 116 574 56 642 56 C 684 56 700 68 726 68 C 766 68 802 0 886 0 C 972 0 1034 78 1034 203 C 1034 328 972 406 886 406 C 802 406 766 338 726 338 C 700 338 684 350 642 350 C 574 350 530 290 526 232 Z",
+      "headstockContourSvgPath": "M 178 181.1 C 166 181.1 160 172 146 170 L 12 162 C 4 162 0 170 0 182 C 0 194 5 199 9 203 C 5 207 0 212 0 224 C 0 236 4 244 12 244 L 146 236 C 160 234 166 224.9 178 224.9 Z",
+      "pickguardSvgPath": "M 622 238 C 636 254 654 261 674 261 C 698 261 718 246 730 226 C 750 230 770 242 776 258 C 782 276 774 316 752 324 C 728 332 706 318 682 318 C 656 318 632 326 608 310 C 584 294 584 252 622 238 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 174,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 176,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 179,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 232,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 230,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 227,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 674,
+          "yMm": 203,
+          "widthMm": 100,
+          "heightMm": 100,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 664,
+          "yMm": 158,
+          "diameterMm": 10
+        },
+        {
+          "type": "tone",
+          "xMm": 686,
+          "yMm": 160,
+          "diameterMm": 10
+        },
+        {
+          "type": "jack",
+          "xMm": 1024,
+          "yMm": 203,
+          "diameterMm": 12
+        }
+      ],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 807,
+        "yMm": 203,
+        "widthMm": 36,
+        "heightMm": 152
+      },
+      "sourceUrls": [
+        "https://www.gibson.com/products/gibson-custom-select-j-45-50s-hifi-dna-gloss-tangerine-burst"
+      ]
+    }
+  },
+  {
+    "guitarId": "lineup-cort-modern-black",
+    "brand": "Cort",
+    "model": "Modern Black",
+    "blueprintSpec": {
+      "accuracySource": "template_fallback",
+      "confidence": 0.78,
+      "coordinateSpace": "mm_top_down_v1",
+      "dimensionsMm": {
+        "totalLength": 1028,
+        "bodyLength": 492,
+        "bodyWidth": 384,
+        "bodyThickness": 104,
+        "scaleLength": 648,
+        "nutXMm": 176,
+        "nutWidth": 45,
+        "neckWidth12f": 55.5,
+        "frets": 20,
+        "neckJointFret": 14
+      },
+      "headstockStyle": "3+3-angled",
+      "bodyContourSvgPath": "M 536 163 C 540 108 580 48 638 48 C 678 48 694 76 724 76 C 768 76 804 0 884 0 C 966 0 1028 76 1028 192 C 1028 308 966 384 884 384 C 804 384 768 308 724 308 C 694 308 672 324 636 318 C 608 314 596 296 596 274 C 596 250 584 234 562 226 C 548 222 536 223 536 221 Z",
+      "headstockContourSvgPath": "M 176 169.5 C 164 169.5 158 160 144 158 L 16 152 C 6 152 0 164 0 176 C 0 184 4 189 8 192 C 4 195 0 200 0 208 C 0 220 6 232 16 232 L 144 226 C 158 224 164 214.5 176 214.5 Z",
+      "tuners": [
+        {
+          "xMm": 44,
+          "yMm": 164,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 166,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 168,
+          "side": "top",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 44,
+          "yMm": 220,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 80,
+          "yMm": 218,
+          "side": "bottom",
+          "diameterMm": 14
+        },
+        {
+          "xMm": 116,
+          "yMm": 216,
+          "side": "bottom",
+          "diameterMm": 14
+        }
+      ],
+      "pickups": [
+        {
+          "slot": "soundhole",
+          "type": "soundhole",
+          "xMm": 684,
+          "yMm": 192,
+          "widthMm": 96,
+          "heightMm": 96,
+          "tiltDeg": 0
+        }
+      ],
+      "controls": [
+        {
+          "type": "volume",
+          "xMm": 674,
+          "yMm": 148,
+          "diameterMm": 10
+        },
+        {
+          "type": "tone",
+          "xMm": 694,
+          "yMm": 150,
+          "diameterMm": 10
+        },
+        {
+          "type": "jack",
+          "xMm": 1018,
+          "yMm": 192,
+          "diameterMm": 12
+        }
+      ],
+      "bridge": {
+        "type": "acoustic-saddle",
+        "xMm": 824,
+        "yMm": 192,
+        "widthMm": 34,
+        "heightMm": 148
+      },
+      "sourceUrls": [
+        "https://www.cortguitars.com/dp/modern-black/"
+      ]
+    }
+  }
+]
