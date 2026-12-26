@@ -543,6 +543,202 @@
     return { minX, maxX, minY, maxY };
   }
 
+  function pointInPolygon2D(px, py, polyPts) {
+    if (!polyPts || polyPts.length < 3) return false;
+    let inside = false;
+    for (let i = 0, j = polyPts.length - 1; i < polyPts.length; j = i++) {
+      const xi = polyPts[i][0], yi = polyPts[i][1];
+      const xj = polyPts[j][0], yj = polyPts[j][1];
+      const intersect = ((yi > py) !== (yj > py)) &&
+        (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function polygonSignedArea2D(polyPts) {
+    if (!polyPts || polyPts.length < 3) return 0;
+    let area = 0;
+    for (let i = 0; i < polyPts.length; i++) {
+      const a = polyPts[i];
+      const b = polyPts[(i + 1) % polyPts.length];
+      area += a[0] * b[1] - b[0] * a[1];
+    }
+    return area * 0.5;
+  }
+
+  function isFloydRoseGuitar(spec, guitar) {
+    const raw = `${(spec && spec.bridge && spec.bridge.type) || ''} ${(guitar && guitar.bridgeType) || ''} ${(guitar && guitar.bridge) || ''}`;
+    return /(floyd|double[- ]?locking|edge[- ]?pro|fr-?ii|kahler)/i.test(raw);
+  }
+
+  function resolveBridgeKind(spec, guitar) {
+    if (isAcousticSpec(spec, guitar)) return 'acoustic-saddle';
+    const bType = String((spec && spec.bridge && spec.bridge.type) || '').toLowerCase();
+    const bridgeMeta = `${bType} ${(guitar && guitar.bridgeType) || ''} ${(guitar && guitar.bridge) || ''}`;
+    const modelMeta = `${(guitar && guitar.bodyShape) || ''} ${(guitar && guitar.model) || ''}`;
+    if (bType === 'acoustic-saddle') return 'acoustic-saddle';
+    if (isFloydRoseGuitar(spec, guitar)) return 'floyd-rose';
+    if (bType.includes('jazzmaster') || /jazzmaster|floating\s*tremolo/i.test(`${bridgeMeta} ${modelMeta}`)) {
+      return 'jazzmaster-tremolo';
+    }
+    if (bType === 'tune-o-matic' || /tune-?o-?matic|stopbar|gotoh\s*locking/i.test(bridgeMeta)) {
+      return 'tune-o-matic';
+    }
+    if (bType === 'tele-ashtray' || /tele/i.test(`${bridgeMeta} ${modelMeta}`)) {
+      return 'tele-ashtray';
+    }
+    return 'strat-tremolo';
+  }
+
+  function isBoltOnGuitar(guitar, headStyle, isAcoustic) {
+    if (isAcoustic) return false;
+    const joint = String((guitar && (guitar.neckJoint || guitar.construction)) || '').toLowerCase();
+    if (joint) {
+      if (/bolt/i.test(joint)) return true;
+      if (/(set|thru|through|neck-through)/i.test(joint)) return false;
+    }
+    const brand = String((guitar && guitar.brand) || '');
+    const model = String((guitar && guitar.model) || '');
+    const shape = String((guitar && guitar.bodyShape) || '');
+    const full = `${brand} ${model} ${shape}`;
+
+    // Explicit set-neck / neck-through families
+    if (/(gibson|epiphone|gretsch|rickenbacker|guild|martin|taylor|lowden|orangewood|cort)/i.test(brand)) {
+      return false;
+    }
+    if (/(semi-hollow|hollow|les paul|sg\b|eclipse|ec-?1000|horizon\s*fr|american\s*series\s*rhoads)/i.test(full)) {
+      return false;
+    }
+    if (/prs/i.test(brand)) {
+      return /silver\s*sky/i.test(model);
+    }
+    // Classic bolt-on families
+    if (/(fender|squier|ibanez|yamaha|pacifica|charvel|sire|hex|bacchus|g&l|suhr|music\s*man|dinky|king\s*v|strat|tele|jazzmaster)/i.test(full)) {
+      return true;
+    }
+    return headStyle !== '3+3-angled';
+  }
+
+  function resolveKnobStyle(guitar, headStyle, isTele) {
+    const full = `${(guitar && guitar.brand) || ''} ${(guitar && guitar.model) || ''} ${(guitar && guitar.bodyShape) || ''}`;
+    if (isTele) return 'knurled-dome';
+    if (/silver\s*sky/i.test(full)) return 'bell';
+    if (/(gibson|epiphone|les paul|sg\b|eclipse|ec-?1000|prs|custom\s*24|semi-hollow)/i.test(full) || headStyle === '3+3-angled') {
+      return 'top-hat';
+    }
+    if (/(jackson|esp|ltd|ibanez|charvel|yamaha|pacifica|rhoads|king\s*v|dinky|horizon)/i.test(full)) {
+      return 'knurled-dome';
+    }
+    return 'bell';
+  }
+
+  function computePickguardScrewPositions(pgPtsMm, spec, dim, isCarvedTop, isAcoustic) {
+    if (isAcoustic || !Array.isArray(pgPtsMm) || pgPtsMm.length < 8) return [];
+    const cy = dim.centerY;
+    const signedArea = polygonSignedArea2D(pgPtsMm);
+    // In SVG (+X right, +Y down), positive signed area is CW; inward normal of (dx, dy) is (-dy, dx) for area > 0
+    const inwardSign = signedArea >= 0 ? 1 : -1;
+
+    let perim = 0;
+    for (let k = 0; k < pgPtsMm.length; k++) {
+      const p0 = pgPtsMm[k];
+      const p1 = pgPtsMm[(k + 1) % pgPtsMm.length];
+      perim += Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    }
+    if (perim < 30) return [];
+
+    const positions = [];
+    const minSpacing = isCarvedTop ? 50 : 42;
+
+    function isClear(sx, sy) {
+      if (!pointInPolygon2D(sx, sy, pgPtsMm)) return false;
+      if (Array.isArray(spec.pickups)) {
+        for (let pi = 0; pi < spec.pickups.length; pi++) {
+          const pk = spec.pickups[pi];
+          if (Math.abs(sx - num(pk.xMm, 0)) < num(pk.widthMm, 20) * 0.68 + 4.5 &&
+              Math.abs(sy - num(pk.yMm, 0)) < num(pk.heightMm, 80) * 0.56 + 4.5) {
+            return false;
+          }
+        }
+      }
+      if (Array.isArray(spec.controls)) {
+        for (let ci = 0; ci < spec.controls.length; ci++) {
+          const ctrl = spec.controls[ci];
+          const minR = ctrl.type === 'switch' ? 18 : num(ctrl.diameterMm, 20) * 0.68 + 6;
+          if (Math.hypot(sx - num(ctrl.xMm, 0), sy - num(ctrl.yMm, 0)) < minR) {
+            return false;
+          }
+        }
+      }
+      if (spec.bridge) {
+        if (Math.abs(sx - num(spec.bridge.xMm, 0)) < num(spec.bridge.widthMm, 42) * 0.62 + 5 &&
+            Math.abs(sy - num(spec.bridge.yMm, 0)) < num(spec.bridge.heightMm, 74) * 0.56 + 5) {
+          return false;
+        }
+      }
+      if (sx > dim.neckJointXMm - 48 && Math.abs(sy - cy) < dim.neckWidth12f * 0.64) {
+        return false;
+      }
+      for (let m = 0; m < positions.length; m++) {
+        if (Math.hypot(sx - positions[m][0], sy - positions[m][1]) < minSpacing) return false;
+      }
+      return true;
+    }
+
+    if (isCarvedTop) {
+      // Les Paul floating pickguard: 1 upper-neck mounting screw near max-X + 1 bracket screw near max-Y treble edge
+      let neckTip = null;
+      let trebleEdge = null;
+      for (let k = 0; k < pgPtsMm.length; k++) {
+        const pt = pgPtsMm[k];
+        if (!neckTip || pt[0] > neckTip[0]) neckTip = pt;
+        if (!trebleEdge || pt[1] > trebleEdge[1]) trebleEdge = pt;
+      }
+      if (neckTip) {
+        const sx = neckTip[0] - 8.5;
+        const sy = neckTip[1] + 2.5;
+        if (pointInPolygon2D(sx, sy, pgPtsMm)) positions.push([sx, sy]);
+      }
+      if (trebleEdge) {
+        const sx = trebleEdge[0] + 2.0;
+        const sy = trebleEdge[1] - 6.5;
+        if (pointInPolygon2D(sx, sy, pgPtsMm)) positions.push([sx, sy]);
+      }
+      return positions;
+    }
+
+    const targetCount = Math.max(8, Math.min(13, Math.round(perim / 62)));
+    const stepDist = perim / targetCount;
+    let accum = stepDist * 0.35;
+
+    for (let k = 0; k < pgPtsMm.length; k++) {
+      const p0 = pgPtsMm[k];
+      const p1 = pgPtsMm[(k + 1) % pgPtsMm.length];
+      const dx = p1[0] - p0[0];
+      const dy = p1[1] - p0[1];
+      const segLen = Math.hypot(dx, dy);
+      if (segLen < 1e-4) continue;
+
+      const nx = (-dy / segLen) * inwardSign;
+      const ny = (dx / segLen) * inwardSign;
+
+      while (accum <= segLen) {
+        const frac = accum / segLen;
+        const px = p0[0] + dx * frac;
+        const py = p0[1] + dy * frac;
+        const sx = px + nx * 4.4;
+        const sy = py + ny * 4.4;
+        if (isClear(sx, sy)) {
+          positions.push([sx, sy]);
+        }
+        accum += stepDist;
+      }
+      accum -= segLen;
+    }
+    return positions;
+  }
+
   function inferHeadstockStyle(rawSpec, guitar) {
     const spec = normalizeSpecToV2(rawSpec);
     const raw = spec && typeof spec.headstockStyle === 'string' ? spec.headstockStyle.trim() : '';
@@ -803,8 +999,15 @@
     }
 
     const bezel = type === 'humbucker'
-      ? `<rect x="${(left - 3.5).toFixed(2)}" y="${(top - 4.5).toFixed(2)}" width="${(w + 7).toFixed(2)}" height="${(h + 9).toFixed(2)}" rx="2.5" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.95" />`
-      : '';
+      ? `<rect x="${(left - 3.8).toFixed(2)}" y="${(top - 5.2).toFixed(2)}" width="${(w + 7.6).toFixed(2)}" height="${(h + 10.4).toFixed(2)}" rx="2.5" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.95" />
+         <circle cx="${(left - 1.6).toFixed(2)}" cy="${(top - 3.0).toFixed(2)}" r="1.25" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.7" />
+         <circle cx="${(left + w + 1.6).toFixed(2)}" cy="${(top - 3.0).toFixed(2)}" r="1.25" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.7" />
+         <circle cx="${(left - 1.6).toFixed(2)}" cy="${(top + h + 3.0).toFixed(2)}" r="1.25" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.7" />
+         <circle cx="${(left + w + 1.6).toFixed(2)}" cy="${(top + h + 3.0).toFixed(2)}" r="1.25" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.7" />
+         <circle cx="${x.toFixed(2)}" cy="${(top - 2.6).toFixed(2)}" r="1.45" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.7" />
+         <circle cx="${x.toFixed(2)}" cy="${(top + h + 2.6).toFixed(2)}" r="1.45" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.7" />`
+      : `<circle cx="${x.toFixed(2)}" cy="${(top + 3.8).toFixed(2)}" r="1.35" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.75" />
+         <circle cx="${x.toFixed(2)}" cy="${(top + h - 3.8).toFixed(2)}" r="1.35" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.75" />`;
     const midDivider = type === 'humbucker'
       ? `<line x1="${x.toFixed(2)}" y1="${(top + 2).toFixed(2)}" x2="${x.toFixed(2)}" y2="${(top + h - 2).toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.9" />`
       : '';
@@ -819,22 +1022,46 @@
       </g>`;
   }
 
-  function buildControlSvg(c, palette, showLabels) {
+  function buildControlSvg(c, palette, showLabels, ctx) {
+    ctx = ctx || {};
     const x = num(c.xMm, 0);
     const y = num(c.yMm, 0);
     const dia = Math.max(6, num(c.diameterMm, 18));
     const r = dia / 2;
     const type = String(c.type || 'volume').toLowerCase();
+    const knobStyle = ctx.knobStyle || 'bell';
+    const headStyle = ctx.headStyle || '6-in-line-stepped';
+    const cy = num(ctx.centerY, 162.5);
 
     if (type === 'switch') {
-      const slotLen = Math.max(18, dia * 1.35);
-      const slotW = Math.max(5, dia * 0.34);
+      const isToggle = headStyle === '3+3-angled' || y < cy - 30;
+      if (isToggle) {
+        // Gibson-style 3-Way Toggle with Poker Chip ring (R / T)
+        const chipR = Math.max(12.5, r * 1.48);
+        return `
+          <g class="tp-svg-control" data-type="switch" data-switch-kind="toggle">
+            <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${chipR.toFixed(2)}" fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.25" />
+            <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(chipR * 0.72).toFixed(2)}" fill="none" stroke="${palette.subtleStroke}" stroke-width="0.65" stroke-dasharray="2 1.5" />
+            <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.56).toFixed(2)}" fill="${palette.partFill}" stroke="${palette.accentStroke}" stroke-width="1.05" />
+            <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.28).toFixed(2)}" fill="${palette.accentStroke}" />
+            <text x="${x.toFixed(2)}" y="${(y - chipR * 0.60).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="4.4" font-weight="700">R</text>
+            <text x="${x.toFixed(2)}" y="${(y + chipR * 0.84).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="4.4" font-weight="700">T</text>
+          </g>`;
+      }
+      // Blade selector slot + 2 mounting screws + tilted blade tip
+      const slotLen = Math.max(24, dia * 1.85);
+      const slotW = Math.max(4.6, dia * 0.30);
+      const screwOff = slotLen * 0.5 + 4.8;
       return `
-        <g class="tp-svg-control" data-type="switch">
+        <g class="tp-svg-control" data-type="switch" data-switch-kind="blade">
           <rect x="${(x - slotLen / 2).toFixed(2)}" y="${(y - slotW / 2).toFixed(2)}" width="${slotLen.toFixed(2)}" height="${slotW.toFixed(2)}" rx="${(slotW / 2).toFixed(2)}"
-            fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.2" />
-          <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${Math.max(2.6, slotW * 0.6).toFixed(2)}"
-            fill="${palette.accentStroke}" fill-opacity="0.35" stroke="${palette.stroke}" stroke-width="1.1" />
+            fill="${palette.holeFill}" stroke="${palette.stroke}" stroke-width="1.15" />
+          <line x1="${(x - slotLen * 0.40).toFixed(2)}" y1="${y.toFixed(2)}" x2="${(x + slotLen * 0.40).toFixed(2)}" y2="${y.toFixed(2)}"
+            stroke="${palette.mutedStroke}" stroke-width="1.1" />
+          <circle cx="${(x - screwOff).toFixed(2)}" cy="${y.toFixed(2)}" r="1.65" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.85" />
+          <circle cx="${(x + screwOff).toFixed(2)}" cy="${y.toFixed(2)}" r="1.65" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.85" />
+          <rect x="${(x - 2.6).toFixed(2)}" y="${(y - slotW * 0.82).toFixed(2)}" width="7.2" height="${(slotW * 1.64).toFixed(2)}" rx="2.0"
+            fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="1.05" />
         </g>`;
     }
 
@@ -842,21 +1069,47 @@
       return `
         <g class="tp-svg-control" data-type="jack">
           <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(2)}" fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.2" />
-          <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.45).toFixed(2)}" fill="none" stroke="${palette.accentStroke}" stroke-width="1.0" />
+          <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.45).toFixed(2)}" fill="${palette.holeFill}" stroke="${palette.accentStroke}" stroke-width="1.0" />
         </g>`;
     }
 
     const shortLabel = type === 'volume' ? 'V' : (type === 'tone' ? 'T' : '');
+    let knobTicks = '';
+    if (knobStyle === 'top-hat' || knobStyle === 'bell') {
+      const tickCount = 10;
+      for (let i = 0; i < tickCount; i++) {
+        const a = (i / tickCount) * Math.PI * 2;
+        const rIn = r * (knobStyle === 'top-hat' ? 0.70 : 0.72);
+        const rOut = r * 0.96;
+        knobTicks += `<line x1="${(x + Math.cos(a) * rIn).toFixed(2)}" y1="${(y + Math.sin(a) * rIn).toFixed(2)}" x2="${(x + Math.cos(a) * rOut).toFixed(2)}" y2="${(y + Math.sin(a) * rOut).toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.7" />`;
+      }
+    }
+
+    let innerDetail = '';
+    if (knobStyle === 'knurled-dome') {
+      innerDetail = `
+        <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.88).toFixed(2)}" fill="none" stroke="${palette.mutedStroke}" stroke-width="1.15" stroke-dasharray="1.8 1.4" />
+        <circle cx="${(x + r * 0.45).toFixed(2)}" cy="${(y - r * 0.25).toFixed(2)}" r="1.45" fill="${palette.accentStroke}" />`;
+    } else if (knobStyle === 'top-hat') {
+      innerDetail = `
+        <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.66).toFixed(2)}" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.9" />
+        <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.42).toFixed(2)}" fill="none" stroke="${palette.subtleStroke}" stroke-width="0.65" />`;
+    } else {
+      innerDetail = `
+        <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.68).toFixed(2)}" fill="none" stroke="${palette.stroke}" stroke-width="0.9" />
+        <line x1="${x.toFixed(2)}" y1="${y.toFixed(2)}" x2="${(x + r * 0.56).toFixed(2)}" y2="${(y - r * 0.30).toFixed(2)}" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+    }
+
     return `
-      <g class="tp-svg-control" data-type="${escapeHtml(type)}">
+      <g class="tp-svg-control" data-type="${escapeHtml(type)}" data-knob-style="${escapeHtml(knobStyle)}">
         <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(2)}" fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.3" />
-        <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(r * 0.62).toFixed(2)}" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.85" />
-        <line x1="${x.toFixed(2)}" y1="${y.toFixed(2)}" x2="${(x + r * 0.65).toFixed(2)}" y2="${(y - r * 0.35).toFixed(2)}" stroke="${palette.accentStroke}" stroke-width="1.0" />
+        ${knobTicks}
+        ${innerDetail}
         ${showLabels && shortLabel ? `<text x="${x.toFixed(2)}" y="${(y + r + 10).toFixed(2)}" text-anchor="middle" fill="${palette.dimText}" font-size="8.5" font-weight="600">${shortLabel}</text>` : ''}
       </g>`;
   }
 
-  function buildBridgeSvg(b, dim, palette) {
+  function buildBridgeSvg(b, dim, palette, spec, guitar) {
     if (!b || typeof b !== 'object') return '';
     const x = num(b.xMm, dim.bridgeSaddleX);
     const y = num(b.yMm, dim.centerY);
@@ -864,30 +1117,147 @@
     // widthMm = X-axis (string direction), heightMm = Y-axis (perpendicular to strings)
     const w = Math.max(10, num(b.widthMm, 42));
     const h = Math.max(30, num(b.heightMm, 74));
-    const type = String(b.type || '2-point-tremolo').toLowerCase();
+    const kind = resolveBridgeKind(spec, guitar);
     const left = x - w / 2;
     const top = y - h / 2;
     const saddleX = dim.bridgeSaddleX;
     const stringSpread = Math.min(h * 0.72, 54);
 
     let details = '';
-    if (type === 'tune-o-matic') {
+    if (kind === 'tune-o-matic') {
       // mm_top_down_v2: stopbar tailpiece is toward body tail (-X, left of saddle)
-      const tomW = Math.min(14, w * 0.34);
-      const tailW = Math.min(16, w * 0.38);
+      const tomW = Math.min(14.5, w * 0.36);
+      const tailW = Math.min(16.5, w * 0.40);
       const tomX = saddleX - tomW / 2;
-      const tailX = saddleX - Math.max(22, w * 0.62) - tailW / 2;
+      const tailCenterX = saddleX - Math.max(24, w * 0.65);
+      const tailX = tailCenterX - tailW / 2;
+      let vSaddles = '';
+      for (let i = 0; i < 6; i++) {
+        const py = y - stringSpread / 2 + (stringSpread * i) / 5;
+        const off = (i - 2.5) * 0.45;
+        vSaddles += `<rect x="${(saddleX - 2.8 + off).toFixed(2)}" y="${(py - 2.5).toFixed(2)}" width="5.6" height="5.0" rx="0.8" fill="none" stroke="${palette.accentStroke}" stroke-width="0.85" />`;
+        vSaddles += `<line x1="${(saddleX + off).toFixed(2)}" y1="${(py - 2.2).toFixed(2)}" x2="${(saddleX + off).toFixed(2)}" y2="${(py + 2.2).toFixed(2)}" stroke="${palette.stroke}" stroke-width="0.7" />`;
+      }
       details = `
-        <rect x="${tomX.toFixed(2)}" y="${top.toFixed(2)}" width="${tomW.toFixed(2)}" height="${h.toFixed(2)}" rx="2.5"
+        <rect x="${tomX.toFixed(2)}" y="${top.toFixed(2)}" width="${tomW.toFixed(2)}" height="${h.toFixed(2)}" rx="2.8"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.35" />
-        <rect x="${tailX.toFixed(2)}" y="${(top + 3).toFixed(2)}" width="${tailW.toFixed(2)}" height="${(h - 6).toFixed(2)}" rx="4"
-          fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.25" />
-        <circle cx="${saddleX.toFixed(2)}" cy="${(top + 5).toFixed(2)}" r="2.8" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
-        <circle cx="${saddleX.toFixed(2)}" cy="${(top + h - 5).toFixed(2)}" r="2.8" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
-        <circle cx="${(tailX + tailW / 2).toFixed(2)}" cy="${(top + 7).toFixed(2)}" r="3.4" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
-        <circle cx="${(tailX + tailW / 2).toFixed(2)}" cy="${(top + h - 7).toFixed(2)}" r="3.4" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
+        ${vSaddles}
+        <!-- Thumbwheel height posts -->
+        <circle cx="${saddleX.toFixed(2)}" cy="${(top + 5.5).toFixed(2)}" r="4.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.85" stroke-dasharray="1.6 1.2" />
+        <circle cx="${saddleX.toFixed(2)}" cy="${(top + 5.5).toFixed(2)}" r="2.4" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
+        <circle cx="${saddleX.toFixed(2)}" cy="${(top + h - 5.5).toFixed(2)}" r="4.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.85" stroke-dasharray="1.6 1.2" />
+        <circle cx="${saddleX.toFixed(2)}" cy="${(top + h - 5.5).toFixed(2)}" r="2.4" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
+        <!-- Stopbar tailpiece with slotted studs -->
+        <rect x="${tailX.toFixed(2)}" y="${(top + 3).toFixed(2)}" width="${tailW.toFixed(2)}" height="${(h - 6).toFixed(2)}" rx="5.5"
+          fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.3" />
+        <circle cx="${tailCenterX.toFixed(2)}" cy="${(top + 8).toFixed(2)}" r="4.2" fill="${palette.partFill}" stroke="${palette.accentStroke}" stroke-width="1.05" />
+        <line x1="${(tailCenterX - 3.2).toFixed(2)}" y1="${(top + 8).toFixed(2)}" x2="${(tailCenterX + 3.2).toFixed(2)}" y2="${(top + 8).toFixed(2)}" stroke="${palette.stroke}" stroke-width="0.9" />
+        <circle cx="${tailCenterX.toFixed(2)}" cy="${(top + h - 8).toFixed(2)}" r="4.2" fill="${palette.partFill}" stroke="${palette.accentStroke}" stroke-width="1.05" />
+        <line x1="${(tailCenterX - 3.2).toFixed(2)}" y1="${(top + h - 8).toFixed(2)}" x2="${(tailCenterX + 3.2).toFixed(2)}" y2="${(top + h - 8).toFixed(2)}" stroke="${palette.stroke}" stroke-width="0.9" />
       `;
-    } else if (type === 'acoustic-saddle') {
+    } else if (kind === 'floyd-rose') {
+      // Floyd Rose Double-Locking: front knife-edge studs + 6 block saddles + 6 locking screws + 6 fine tuners + arm collar
+      const frontX = saddleX + 16;
+      const backX = Math.max(12, saddleX - 42);
+      const plateW = frontX - backX;
+      const plateH = Math.max(h, 86);
+      const pTop = y - plateH / 2;
+      let rows = '';
+      for (let i = 0; i < 6; i++) {
+        const py = y - stringSpread / 2 + (stringSpread * i) / 5;
+        const stag = (i % 3) * 1.0 - 1.0;
+        // Block saddle
+        rows += `<rect x="${(saddleX - 6 + stag).toFixed(2)}" y="${(py - 3.9).toFixed(2)}" width="13.5" height="7.8" rx="1.0" fill="none" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+        // String locking screw extending behind saddle (-X)
+        rows += `<line x1="${(saddleX - 6 + stag).toFixed(2)}" y1="${py.toFixed(2)}" x2="${(saddleX - 24).toFixed(2)}" y2="${py.toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="1.4" />`;
+        // Fine tuner thumbscrew circle at rear lip
+        rows += `<circle cx="${(backX + 7.5).toFixed(2)}" cy="${py.toFixed(2)}" r="3.1" fill="${palette.partFill}" stroke="${palette.accentStroke}" stroke-width="1.0" />`;
+        rows += `<circle cx="${(backX + 7.5).toFixed(2)}" cy="${py.toFixed(2)}" r="1.2" fill="${palette.accentStroke}" />`;
+      }
+      details = `
+        <rect x="${backX.toFixed(2)}" y="${pTop.toFixed(2)}" width="${plateW.toFixed(2)}" height="${plateH.toFixed(2)}" rx="4"
+          fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.4" />
+        <line x1="${(backX + 14.5).toFixed(2)}" y1="${(pTop + 4).toFixed(2)}" x2="${(backX + 14.5).toFixed(2)}" y2="${(pTop + plateH - 4).toFixed(2)}"
+          stroke="${palette.mutedStroke}" stroke-width="0.9" />
+        <!-- Heavy pivot posts on front knife edge (+X) -->
+        <circle cx="${(frontX - 3.5).toFixed(2)}" cy="${(pTop + 10).toFixed(2)}" r="4.0" fill="${palette.partFill}" stroke="${palette.accentStroke}" stroke-width="1.1" />
+        <circle cx="${(frontX - 3.5).toFixed(2)}" cy="${(pTop + plateH - 10).toFixed(2)}" r="4.0" fill="${palette.partFill}" stroke="${palette.accentStroke}" stroke-width="1.1" />
+        ${rows}
+        <!-- Slip-in tremolo arm socket -->
+        <circle cx="${(saddleX + 4).toFixed(2)}" cy="${(pTop + plateH - 8).toFixed(2)}" r="3.6" fill="none" stroke="${palette.accentStroke}" stroke-width="1.15" />
+      `;
+    } else if (kind === 'jazzmaster-tremolo') {
+      // Separated Jazzmaster bridge (at saddleX) + long floating tremolo tailpiece behind (-X)
+      const bridgeW = 20;
+      const bridgeLeft = saddleX - bridgeW / 2;
+      let saddles = '';
+      for (let i = 0; i < 6; i++) {
+        const py = y - stringSpread / 2 + (stringSpread * i) / 5;
+        saddles += `<rect x="${(saddleX - 4.2).toFixed(2)}" y="${(py - 3.4).toFixed(2)}" width="8.4" height="6.8" rx="1.8" fill="none" stroke="${palette.accentStroke}" stroke-width="0.9" />`;
+      }
+      const tailW = 62;
+      const tailH = 92;
+      const tailCenterX = Math.max(tailW * 0.5 + 22, saddleX - 92);
+      const tailLeft = tailCenterX - tailW / 2;
+      const tailTop = y - tailH / 2;
+      let anchors = '';
+      const anchorX = tailCenterX + 8;
+      for (let i = 0; i < 6; i++) {
+        const py = y - stringSpread / 2 + (stringSpread * i) / 5;
+        anchors += `<circle cx="${anchorX.toFixed(2)}" cy="${py.toFixed(2)}" r="1.75" fill="${palette.holeFill}" stroke="${palette.accentStroke}" stroke-width="0.85" />`;
+      }
+      const screws = [
+        [tailLeft + 8, tailTop + 8], [tailLeft + tailW - 8, tailTop + 8],
+        [tailLeft + 8, y], [tailLeft + tailW - 8, y],
+        [tailLeft + 8, tailTop + tailH - 8], [tailLeft + tailW - 8, tailTop + tailH - 8]
+      ].map(([sx, sy]) => `<circle cx="${sx.toFixed(2)}" cy="${sy.toFixed(2)}" r="1.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />`).join('');
+      details = `
+        <!-- Independent Threaded-Saddle Bridge -->
+        <rect x="${bridgeLeft.toFixed(2)}" y="${top.toFixed(2)}" width="${bridgeW.toFixed(2)}" height="${h.toFixed(2)}" rx="3"
+          fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.35" />
+        <circle cx="${saddleX.toFixed(2)}" cy="${(top + 6).toFixed(2)}" r="3.0" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
+        <circle cx="${saddleX.toFixed(2)}" cy="${(top + h - 6).toFixed(2)}" r="3.0" fill="none" stroke="${palette.accentStroke}" stroke-width="1" />
+        ${saddles}
+        <!-- Floating Tremolo Tailpiece Plate (-X) -->
+        <rect x="${tailLeft.toFixed(2)}" y="${tailTop.toFixed(2)}" width="${tailW.toFixed(2)}" height="${tailH.toFixed(2)}" rx="10"
+          fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.4" />
+        <line x1="${(anchorX + 6).toFixed(2)}" y1="${(tailTop + 12).toFixed(2)}" x2="${(anchorX + 6).toFixed(2)}" y2="${(tailTop + tailH - 12).toFixed(2)}"
+          stroke="${palette.mutedStroke}" stroke-width="1.0" />
+        ${anchors}
+        <!-- Slide Lock Button -->
+        <rect x="${(tailCenterX - 14).toFixed(2)}" y="${(y - 5.5).toFixed(2)}" width="12" height="11" rx="1.8"
+          fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="1.0" />
+        <!-- Tremolo Arm Collet Socket -->
+        <circle cx="${(tailCenterX + 10).toFixed(2)}" cy="${(tailTop + tailH - 15).toFixed(2)}" r="3.6" fill="${palette.holeFill}" stroke="${palette.accentStroke}" stroke-width="1.15" />
+        ${screws}
+      `;
+    } else if (kind === 'tele-ashtray') {
+      // Telecaster Ashtray: 3-sided raised rim + 3 compensated brass barrel saddles + pickup mount plate extension
+      const bridgePk = Array.isArray(spec && spec.pickups)
+        ? spec.pickups.find((p) => String(p.slot || '').toLowerCase() === 'bridge')
+        : null;
+      const plateRight = bridgePk ? Math.max(left + w, num(bridgePk.xMm, x + 46) + num(bridgePk.widthMm, 18) * 0.5 + 7) : (left + w);
+      const fullW = plateRight - left;
+      let barrels = '';
+      for (let pair = 0; pair < 3; pair++) {
+        const py = y - stringSpread / 2 + stringSpread * ((pair * 2 + 0.5) / 5);
+        const bLen = (stringSpread / 3) * 0.88;
+        barrels += `<rect x="${(saddleX - 3.8).toFixed(2)}" y="${(py - bLen / 2).toFixed(2)}" width="7.6" height="${bLen.toFixed(2)}" rx="2.4" fill="none" stroke="${palette.accentStroke}" stroke-width="1.05" />`;
+        barrels += `<line x1="${(left + 4).toFixed(2)}" y1="${py.toFixed(2)}" x2="${(saddleX - 3.8).toFixed(2)}" y2="${py.toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.9" />`;
+      }
+      details = `
+        <rect x="${left.toFixed(2)}" y="${top.toFixed(2)}" width="${fullW.toFixed(2)}" height="${h.toFixed(2)}" rx="4"
+          fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.45" />
+        <!-- Ashtray inner rim line -->
+        <path d="M ${(left + w).toFixed(2)} ${(top + 3.2).toFixed(2)} L ${(left + 3.2).toFixed(2)} ${(top + 3.2).toFixed(2)} L ${(left + 3.2).toFixed(2)} ${(top + h - 3.2).toFixed(2)} L ${(left + w).toFixed(2)} ${(top + h - 3.2).toFixed(2)}"
+          fill="none" stroke="${palette.mutedStroke}" stroke-width="1.0" />
+        ${barrels}
+        <circle cx="${(left + 10).toFixed(2)}" cy="${(top + 7).toFixed(2)}" r="1.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />
+        <circle cx="${(left + 10).toFixed(2)}" cy="${(top + h - 7).toFixed(2)}" r="1.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />
+        <circle cx="${(plateRight - 7).toFixed(2)}" cy="${(top + 7).toFixed(2)}" r="1.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />
+        <circle cx="${(plateRight - 7).toFixed(2)}" cy="${(top + h - 7).toFixed(2)}" r="1.6" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />
+      `;
+    } else if (kind === 'acoustic-saddle') {
       // mm_top_down_v2: flat front edge toward neck (+X, right), belly + 6 bridge pins toward tail (-X, left)
       const wingH = h;
       const right = left + w;
@@ -912,26 +1282,32 @@
         ${pins}
       `;
     } else {
+      // Strat 2-Point / Vintage Tremolo: 6 individually separated saddles + intonation screws + 2 pivot posts + arm socket
       let saddles = '';
-      const saddleBoxW = Math.min(14, w * 0.35);
-      const saddleBoxH = (stringSpread / 6) * 0.82;
+      const saddleBoxW = Math.min(15, w * 0.36);
+      const saddleBoxH = (stringSpread / 6) * 0.80;
       for (let i = 0; i < 6; i++) {
         const py = y - stringSpread / 2 + (stringSpread * i) / 5;
-        saddles += `<rect x="${(saddleX - saddleBoxW * 0.6).toFixed(2)}" y="${(py - saddleBoxH / 2).toFixed(2)}" width="${saddleBoxW.toFixed(2)}" height="${saddleBoxH.toFixed(2)}" rx="1.2" fill="none" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+        const stag = (i - 2.5) * 0.55;
+        const sx = saddleX - saddleBoxW * 0.55 + stag;
+        saddles += `<rect x="${sx.toFixed(2)}" y="${(py - saddleBoxH / 2).toFixed(2)}" width="${saddleBoxW.toFixed(2)}" height="${saddleBoxH.toFixed(2)}" rx="1.2" fill="none" stroke="${palette.accentStroke}" stroke-width="0.95" />`;
+        saddles += `<line x1="${(left + 2.5).toFixed(2)}" y1="${py.toFixed(2)}" x2="${sx.toFixed(2)}" y2="${py.toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.8" />`;
       }
-      const tremSocket = (type.includes('tremolo') || type.includes('vibrato'))
-        ? `<circle cx="${(left + w * 0.72).toFixed(2)}" cy="${(top + h - 8).toFixed(2)}" r="3.1" fill="none" stroke="${palette.accentStroke}" stroke-width="1.1" />`
-        : '';
+      const posts = `
+        <circle cx="${(left + w - 5).toFixed(2)}" cy="${(top + 9).toFixed(2)}" r="3.1" fill="none" stroke="${palette.accentStroke}" stroke-width="1.05" />
+        <circle cx="${(left + w - 5).toFixed(2)}" cy="${(top + h - 9).toFixed(2)}" r="3.1" fill="none" stroke="${palette.accentStroke}" stroke-width="1.05" />`;
+      const tremSocket = `<circle cx="${(left + w * 0.72).toFixed(2)}" cy="${(top + h - 8).toFixed(2)}" r="3.1" fill="${palette.holeFill}" stroke="${palette.accentStroke}" stroke-width="1.1" />`;
       details = `
         <rect x="${left.toFixed(2)}" y="${top.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="3.5"
           fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.4" />
+        ${posts}
         ${saddles}
         ${tremSocket}
       `;
     }
 
     return `
-      <g class="tp-svg-bridge" data-type="${escapeHtml(type)}">
+      <g class="tp-svg-bridge" data-type="${escapeHtml(kind)}">
         ${details}
         <line x1="${saddleX.toFixed(2)}" y1="${(top - 7).toFixed(2)}" x2="${saddleX.toFixed(2)}" y2="${(top + h + 7).toFixed(2)}"
           stroke="${palette.accentStroke}" stroke-width="1.0" stroke-dasharray="3 2" />
@@ -1063,12 +1439,19 @@
       headDetailSvg = `<circle cx="${(dim.nutXMm + 72).toFixed(2)}" cy="${(cy + 4.5).toFixed(2)}" r="2.3" fill="${palette.tunerFill}" stroke="${palette.tunerStroke}" stroke-width="0.8" />`;
     }
 
-    // 6 Strings: Bridge Saddle (+ Tailpiece for TOM toward -X) -> Nut -> Mapped Tuner Posts (+X)
+    // 6 Strings: Bridge Saddle (+ Tailpiece for TOM / Jazzmaster toward -X) -> Nut -> Mapped Tuner Posts (+X)
     const nutSpread = wNut * 0.80;
     const bridgeH = spec.bridge && num(spec.bridge.heightMm, 74) ? num(spec.bridge.heightMm, 74) : 74;
     const bridgeSpread = Math.min(bridgeH * 0.72, 54);
-    const isTom = spec.bridge && String(spec.bridge.type || '').toLowerCase() === 'tune-o-matic';
-    const tomTailX = isTom ? dim.bridgeSaddleX - Math.max(22, num(spec.bridge.widthMm, 46) * 0.62) : dim.bridgeSaddleX;
+    const bridgeKind = resolveBridgeKind(spec, guitar);
+    const isTom = bridgeKind === 'tune-o-matic';
+    const isJmTrem = bridgeKind === 'jazzmaster-tremolo';
+    const isFloyd = bridgeKind === 'floyd-rose';
+    const isTele = bridgeKind === 'tele-ashtray';
+    const isCarvedTop = !acoustic && dim.bodyThickness >= 49;
+    const knobStyle = resolveKnobStyle(guitar, headStyle, isTele);
+    const tomTailX = isTom ? dim.bridgeSaddleX - Math.max(24, num(spec.bridge && spec.bridge.widthMm, 46) * 0.65) : dim.bridgeSaddleX;
+    const jmAnchorX = isJmTrem ? Math.max(53, dim.bridgeSaddleX - 92) + 8 : dim.bridgeSaddleX;
 
     let stringsSvg = '';
     for (let s = 0; s < 6; s++) {
@@ -1084,10 +1467,45 @@
       }
       // Main speaking scale (bridge saddle -> nut)
       stringsSvg += `<line x1="${dim.bridgeSaddleX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${yNut.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" />`;
-      // Tune-o-matic tailpiece extension (-X toward body tail)
+      // Tailpiece extension (-X toward body tail) for TOM or Jazzmaster
       if (isTom) {
         stringsSvg += `<line x1="${tomTailX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" stroke-opacity="0.7" />`;
+      } else if (isJmTrem) {
+        stringsSvg += `<line x1="${jmAnchorX.toFixed(2)}" y1="${yBridge.toFixed(2)}" x2="${dim.bridgeSaddleX.toFixed(2)}" y2="${yBridge.toFixed(2)}" stroke="${palette.stringStroke}" stroke-width="${sw}" stroke-opacity="0.68" />`;
       }
+    }
+
+    // Nut detail: Floyd Rose Locking Nut (3 clamp blocks + 3 hex bolts) OR slotted bone nut
+    let nutSvg = '';
+    if (isFloyd) {
+      const lnW = 14.5;
+      const lnLeft = dim.nutXMm - 1.5;
+      const lnTop = cy - wNut / 2;
+      const padH = (wNut - 4) / 3;
+      let pads = '';
+      for (let k = 0; k < 3; k++) {
+        const py = lnTop + 1.5 + k * (padH + 0.5);
+        pads += `<rect x="${(lnLeft + 2.2).toFixed(2)}" y="${py.toFixed(2)}" width="9.8" height="${(padH - 1.2).toFixed(2)}" rx="1.0" fill="${palette.inlayFill}" stroke="${palette.accentStroke}" stroke-width="0.85" />`;
+        pads += `<circle cx="${(lnLeft + 7.1).toFixed(2)}" cy="${(py + (padH - 1.2) / 2).toFixed(2)}" r="1.9" fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="0.8" />`;
+      }
+      nutSvg = `
+        <g class="tp-svg-nut tp-svg-locking-nut" data-nut="floyd-locking">
+          <rect x="${lnLeft.toFixed(2)}" y="${(lnTop - 1).toFixed(2)}" width="${lnW.toFixed(2)}" height="${(wNut + 2).toFixed(2)}" rx="1.6"
+            fill="${palette.partFill}" stroke="${palette.stroke}" stroke-width="1.25" />
+          ${pads}
+        </g>`;
+    } else {
+      let slots = '';
+      for (let s = 0; s < 6; s++) {
+        const yNut = cy - nutSpread / 2 + (nutSpread * s) / 5;
+        slots += `<line x1="${(dim.nutXMm - 1.5).toFixed(2)}" y1="${yNut.toFixed(2)}" x2="${(dim.nutXMm + 1.5).toFixed(2)}" y2="${yNut.toFixed(2)}" stroke="${palette.holeFill}" stroke-width="0.7" />`;
+      }
+      nutSvg = `
+        <g class="tp-svg-nut">
+          <line x1="${dim.nutXMm.toFixed(2)}" y1="${(cy - wNut / 2 - 1.5).toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${(cy + wNut / 2 + 1.5).toFixed(2)}"
+            stroke="${palette.accentStroke}" stroke-width="3.2" stroke-linecap="round" />
+          ${slots}
+        </g>`;
     }
 
     const allPickups = Array.isArray(spec.pickups) ? spec.pickups : [];
@@ -1099,10 +1517,38 @@
       .filter((p) => String(p.type || '').toLowerCase() !== 'soundhole')
       .map((p) => buildPickupSvg(p, palette))
       .join('');
-    const controlsSvg = Array.isArray(spec.controls)
-      ? spec.controls.map((c) => buildControlSvg(c, palette, !!opts.showControlLabels)).join('')
-      : '';
-    const bridgeSvg = buildBridgeSvg(spec.bridge, dim, palette);
+
+    // Optional Telecaster metal control plate underneath inline switch/vol/tone
+    let teleCtrlPlateSvg = '';
+    if (isTele && Array.isArray(spec.controls)) {
+      const plateCtrls = spec.controls.filter((c) => c && c.type !== 'jack');
+      if (plateCtrls.length >= 2) {
+        let minCx = Infinity, maxCx = -Infinity, sumCy = 0;
+        plateCtrls.forEach((c) => {
+          const cx = num(c.xMm, 0);
+          if (cx < minCx) minCx = cx;
+          if (cx > maxCx) maxCx = cx;
+          sumCy += num(c.yMm, 260);
+        });
+        const avgCy = sumCy / plateCtrls.length;
+        const pLeft = minCx - 22;
+        const pW = (maxCx - minCx) + 46;
+        const pH = 34;
+        teleCtrlPlateSvg = `
+          <g class="tp-svg-tele-control-plate">
+            <rect x="${pLeft.toFixed(2)}" y="${(avgCy - pH / 2).toFixed(2)}" width="${pW.toFixed(2)}" height="${pH.toFixed(2)}" rx="15"
+              fill="${palette.pickguardFill}" stroke="${palette.stroke}" stroke-width="1.25" />
+            <circle cx="${(pLeft + 8).toFixed(2)}" cy="${avgCy.toFixed(2)}" r="1.7" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />
+            <circle cx="${(pLeft + pW - 8).toFixed(2)}" cy="${avgCy.toFixed(2)}" r="1.7" fill="none" stroke="${palette.mutedStroke}" stroke-width="0.8" />
+          </g>`;
+      }
+    }
+
+    const ctrlCtx = { knobStyle, headStyle, centerY: cy };
+    const controlsSvg = teleCtrlPlateSvg + (Array.isArray(spec.controls)
+      ? spec.controls.map((c) => buildControlSvg(c, palette, !!opts.showControlLabels, ctrlCtx)).join('')
+      : '');
+    const bridgeSvg = buildBridgeSvg(spec.bridge, dim, palette, spec, guitar);
     const tunersSvg = buildTunersSvg(tuners, headStyle, palette);
 
     // Body inner binding detail for acoustic / carved-top bodies
@@ -1110,14 +1556,27 @@
       ? `<path class="tp-svg-body-binding" d="${bodyPath}" fill="none" stroke="${palette.subtleStroke}" stroke-width="4.2" stroke-linejoin="round" stroke-opacity="0.45" />`
       : '';
 
+    let pickguardScrewsSvg = '';
+    if (pickguardPath && !acoustic) {
+      const pgPts = sampleSvgPathPoints(spec.pickguardSvgPath, 8);
+      const screwPos = computePickguardScrewPositions(pgPts, spec, dim, isCarvedTop, acoustic);
+      if (screwPos.length) {
+        pickguardScrewsSvg = '<g class="tp-svg-pg-screws">' + screwPos.map(([sx, sy]) =>
+          `<circle cx="${sx.toFixed(2)}" cy="${sy.toFixed(2)}" r="1.8" fill="${palette.partFill}" stroke="${palette.mutedStroke}" stroke-width="0.75" />` +
+          `<line x1="${(sx - 1.1).toFixed(2)}" y1="${sy.toFixed(2)}" x2="${(sx + 1.1).toFixed(2)}" y2="${sy.toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.55" />` +
+          `<line x1="${sx.toFixed(2)}" y1="${(sy - 1.1).toFixed(2)}" x2="${sx.toFixed(2)}" y2="${(sy + 1.1).toFixed(2)}" stroke="${palette.mutedStroke}" stroke-width="0.55" />`
+        ).join('') + '</g>';
+      }
+    }
+
     const pickguardSvg = pickguardPath
-      ? `<path class="tp-svg-pickguard" d="${pickguardPath}" fill="${palette.pickguardFill}" stroke="${palette.pickguardStroke}" stroke-width="1.25" stroke-linejoin="round" />`
+      ? `<path class="tp-svg-pickguard" d="${pickguardPath}" fill="${palette.pickguardFill}" stroke="${palette.pickguardStroke}" stroke-width="1.25" stroke-linejoin="round" />${pickguardScrewsSvg}`
       : '';
 
     // Clean rendering layer order:
-    // 1. Centerline -> 2. Body/Binding -> 3. Soundhole -> 4. Pickguard
+    // 1. Centerline -> 2. Body/Binding -> 3. Soundhole -> 4. Pickguard & Screws
     // -> 5. Headstock & Neck -> 6. Fretboard/Inlays/Frets/Nut
-    // -> 7. Pickups/Bridge/Controls -> 8. Tuners -> 9. Strings
+    // -> 7. Bridge/Pickups/Controls -> 8. Tuners -> 9. Strings
     return `
       <g class="tp-svg-guitar-root">
         <line x1="0" y1="${cy.toFixed(2)}" x2="${dim.totalLength.toFixed(2)}" y2="${cy.toFixed(2)}"
@@ -1132,10 +1591,9 @@
         ${jointMarkerSvg}
         ${inlaysSvg}
         ${fretsSvg}
-        <line class="tp-svg-nut" x1="${dim.nutXMm.toFixed(2)}" y1="${(cy - wNut / 2 - 1.5).toFixed(2)}" x2="${dim.nutXMm.toFixed(2)}" y2="${(cy + wNut / 2 + 1.5).toFixed(2)}"
-          stroke="${palette.accentStroke}" stroke-width="2.8" stroke-linecap="round" />
-        ${pickupsSvg}
+        ${nutSvg}
         ${bridgeSvg}
+        ${pickupsSvg}
         ${controlsSvg}
         ${tunersSvg}
         <g class="tp-svg-strings">${stringsSvg}</g>
@@ -1392,6 +1850,13 @@
     neckWidthAtDist,
     sampleSvgPathPoints,
     getContourYBoundsAtX,
+    pointInPolygon2D,
+    polygonSignedArea2D,
+    isFloydRoseGuitar,
+    resolveBridgeKind,
+    isBoltOnGuitar,
+    resolveKnobStyle,
+    computePickguardScrewPositions,
     inferHeadstockStyle,
     resolveTuners,
     mapStringsToTuners,
