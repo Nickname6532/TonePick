@@ -24,17 +24,81 @@ import base64
 import io
 import json
 import math
+import os
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple
 
-import cv2
-import numpy as np
-from PIL import Image, ImageDraw
+if TYPE_CHECKING:
+    import cv2
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+cv2: Any = None
+np: Any = None
+Image: Any = None
+ImageDraw: Any = None
+
+DEFAULT_VENV_PYTHON = "/Users/BDH/orca/.venv-tonepick-cv/bin/python"
+REEXEC_GUARD_ENV = "_TONEPICK_CV_REEXEC"
+
+
+def ensure_cv_runtime() -> None:
+    """Lazy-import cv2/numpy/PIL; auto-reexec via external CV venv if missing."""
+    global cv2, np, Image, ImageDraw
+    if cv2 is not None and np is not None and Image is not None and ImageDraw is not None:
+        return
+    try:
+        import cv2 as _cv2
+        import numpy as _np
+        from PIL import Image as _Image, ImageDraw as _ImageDraw
+
+        cv2 = _cv2
+        np = _np
+        Image = _Image
+        ImageDraw = _ImageDraw
+        return
+    except ImportError as exc:
+        if os.environ.get(REEXEC_GUARD_ENV) != "1":
+            candidates: List[str] = []
+            env_py = os.environ.get("TONEPICK_CV_PYTHON", "").strip()
+            if env_py:
+                candidates.append(env_py)
+            if DEFAULT_VENV_PYTHON not in candidates:
+                candidates.append(DEFAULT_VENV_PYTHON)
+
+            cur_abs = os.path.abspath(sys.executable)
+            for cand in candidates:
+                cand_abs = os.path.abspath(cand)
+                if cand_abs == cur_abs:
+                    continue
+                if os.path.isfile(cand_abs) and os.access(cand_abs, os.X_OK):
+                    print(
+                        f"[tonepick] Missing CV/PIL dependency ({exc}) in {sys.executable}; "
+                        f"re-executing via {cand_abs}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    os.environ[REEXEC_GUARD_ENV] = "1"
+                    os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
+                    os.execv(cand_abs, [cand_abs, *sys.argv])
+
+        print(
+            "[tonepick] ERROR: Required CV/image packages (cv2, numpy, Pillow) are not available.\n"
+            f"  Current Python : {sys.executable}\n"
+            f"  ImportError    : {exc}\n"
+            f"  TONEPICK_CV_PYTHON : {os.environ.get('TONEPICK_CV_PYTHON') or '(unset)'}\n"
+            f"  Default venv   : {DEFAULT_VENV_PYTHON}\n"
+            "  Fix: set TONEPICK_CV_PYTHON=/path/to/venv/bin/python or install "
+            "'opencv-python-headless numpy Pillow' into an external venv outside the repository.",
+            file=sys.stderr,
+            flush=True,
+        )
+        sys.exit(2)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "backend" / "data"
@@ -1093,9 +1157,6 @@ def resolve_headstock_style_v2(
     vlm: Dict[str, Any], rec: Dict[str, Any], guitar_type: str, head_poly_mm: np.ndarray, cal: Dict[str, Any]
 ) -> str:
     raw = str(vlm.get("headstockStyle") or "").strip()
-    if guitar_type == "acoustic":
-        return "3+3-angled"
-
     brand_model = f"{rec.get('brand', '')} {rec.get('model', '')}".lower()
     d = cal["dimensionsMm"]
     cy = d["bodyWidth"] / 2.0
@@ -1118,14 +1179,19 @@ def resolve_headstock_style_v2(
     if tip_y_offset > 18:
         sil_is_asymmetric = True
 
-    if any(k in brand_model for k in ("jackson", "esp e-ii horizon", "esp horizon", "alexi", "ibanez rg", "ibanez s", "solar")):
+    if guitar_type == "acoustic":
+        if any(k in brand_model for k in ("fender", "squier")) and sil_is_asymmetric and not sil_is_3x3:
+            return "6-in-line-stepped"
+        return "3+3-angled"
+
+    if any(k in brand_model for k in ("jackson", "esp e-ii horizon", "esp horizon", "alexi", "ibanez rg", "ibanez s", "solar", "ormsby")):
         return "6-in-line-angled"
     if any(k in brand_model for k in ("ec-1000", "eclipse")):
         return "3+3-angled" if sil_is_3x3 else "6-in-line-angled"
-    if any(k in brand_model for k in ("gibson", "epiphone", "prs", "revstar", "gretsch", "rickenbacker", "nlc")):
+    if any(k in brand_model for k in ("gibson", "epiphone", "prs", "revstar", "gretsch", "rickenbacker", "nlc", "guild", "cadillac", "schecter c-1", "schecter hellraiser", "schecter damien", "sire larry carlton l", "sire larry carlton h", "sire larry carlton q", "bacchus duke")):
         return "3+3-angled"
     if any(k in brand_model for k in ("fender", "squier", "suhr", "sire", "pacifica", "charvel", "cort g", "hex e", "fgn nte", "g&l", "bacchus")):
-        return "6-in-line-stepped"
+        return "3+3-angled" if sil_is_3x3 else "6-in-line-stepped"
 
     if raw in VALID_HEADSTOCK_STYLES:
         if raw == "3+3-angled" and sil_is_asymmetric and not sil_is_3x3:
@@ -1345,9 +1411,9 @@ def resolve_pickups_v2(
             if sl in ("neck", "middle", "bridge") and tp in ("single", "humbucker", "p90"):
                 tilt = 10 if (item.get("tilted") and tp == "single") else 0
                 parsed_slots.append((sl, tp, tilt))
-        # Guard: if VLM accidentally added a middle slot on a known 2-pickup single-cut/V/semi-hollow without middle, keep only valid slots
+        # Guard: if VLM accidentally added a middle slot on a known 2-pickup single-cut/V/semi-hollow/offset without middle, keep only valid slots
         bm_low = f"{rec.get('brand', '')} {rec.get('model', '')} {rec.get('bodyShape', '')}".lower()
-        if any(k in bm_low for k in ("les paul", "es-335", "dg-335", "revstar", "ec-1000", "eclipse", "rhoads", "king v", "telecaster", "t7", "nte", "nlc", "g5420", "custom 24", "horizon")):
+        if any(k in bm_low for k in ("les paul", "es-335", "dg-335", "revstar", "ec-1000", "eclipse", "rhoads", "king v", "telecaster", "t7", "nte", "nlc", "g5420", "custom 24", "horizon", "jaguar", "jazzmaster", "mustang", "cadillac", "ormsby", "starcaster", "starfire", "gretsch")):
             parsed_slots = [x for x in parsed_slots if x[0] != "middle"]
 
     if not parsed_slots:
@@ -1841,6 +1907,8 @@ def main() -> int:
     parser.add_argument("--skip-report", type=str, default="/tmp/tonepick_bp_batch_skip.json", help="Skip report JSON path")
     parser.add_argument("--write", action="store_true", help="Append accepted blueprints to backend/data/blueprints.official.json")
     args = parser.parse_args()
+    ensure_cv_runtime()
+    print(f"[tonepick] Runtime Python: {sys.executable}", flush=True)
 
     existing = load_existing_blueprints()
     existing_snapshot = json.dumps(existing, ensure_ascii=False, sort_keys=True)
